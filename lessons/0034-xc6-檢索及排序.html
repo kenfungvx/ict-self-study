@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>檢索及排序｜ICT 自學課程</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main class="wrap">
+
+  <div class="crumb">ICT 自學課程 · 選修部分 C 算法與程式編寫 · 第 34 / 36 課</div>
+  <h1>選C6　檢索及排序</h1>
+
+  <div class="goals">
+    <div class="label">📌 學習重點</div>
+    <ul>
+      <li>掌握線性搜尋與二分搜尋的算法、適用條件與效率。</li>
+      <li>運用 temp 變量進行交換。</li>
+      <li>追蹤選擇排序、插入排序與冒泡排序的每輪結果。</li>
+      <li>合併兩個已排序列表。</li>
+      <li>比較各排序算法的時間複雜度 O(N²) 與 O(N log N)。</li>
+    </ul>
+  </div>
+
+  <h2>1. 檢索算法</h2>
+  <h3>線性搜尋（Linear Search）</h3>
+  <div class="callout">
+    <span class="label">定義</span>
+    線性搜尋從頭逐項比較，直至找到目標值或到達列表末端。適用於<strong>未排序</strong>的列表。
+  </div>
+<pre><code># 方法二：while 循環（找到即停，較高效）
+mark = [79, 50, 85, 64, 97, 88, 80, 75, 50, 65]
+target = int(input())
+found = False
+i = 0
+while i < len(mark) and found == False:
+    if target == mark[i]:
+        found = True
+    i = i + 1
+print(found)</code></pre>
+  <table>
+    <tr><th>情況</th><th>線性搜尋比較次數</th></tr>
+    <tr><td>最好（Best Case）</td><td>1 次（目標在第一個）</td></tr>
+    <tr><td>平均（Average Case）</td><td>(N+1)/2 ≈ N/2 次</td></tr>
+    <tr><td>最壞（Worst Case）</td><td>N 次（目標在最後或不存在）</td></tr>
+  </table>
+  <p>使用 <code>while</code> 循環在找到後立即停止，平均比較次數較 <code>for</code> 循環少。</p>
+
+  <h3>二分搜尋（Binary Search）</h3>
+  <div class="callout">
+    <span class="label">定義</span>
+    二分搜尋每次比較中間項目，將搜尋範圍減半。只適用於<strong>已排序</strong>的列表。
+  </div>
+  <p>算法步驟：設 <code>start=0</code>、<code>end=N-1</code>；計算 <code>mid=(start+end)//2</code>；比較 <code>mark[mid]</code> 與目標，相等即找到，目標較小則 <code>end=mid-1</code>，目標較大則 <code>start=mid+1</code>；重複直至找到或 <code>start &gt; end</code>。</p>
+<pre><code># 列表由小至大排序，目標 = 80
+mark = [50, 51, 64, 65, 75, 79, 80, 85, 88, 97]
+#         0   1   2   3   4   5   6   7   8   9
+# 第1次：start=0, end=9, mid=4, mark[4]=75 < 80 → start=5
+# 第2次：start=5, end=9, mid=7, mark[7]=85 > 80 → end=6
+# 第3次：start=5, end=6, mid=5, mark[5]=79 < 80 → start=6
+# 第4次：start=6, end=6, mid=6, mark[6]=80 == 80 → 找到！</code></pre>
+<pre><code>start = 0
+end = len(mark) - 1
+target = int(input())
+found = False
+while start <= end and found == False:
+    mid = int((start + end) / 2)
+    if mark[mid] == target:
+        found = True
+    else:
+        if target < mark[mid]:
+            end = mid - 1       # 目標在前半
+        else:
+            start = mid + 1     # 目標在後半</code></pre>
+  <p>二分搜尋每次把範圍減半，最壞情況比較次數為 ⌈log₂N⌉。例如 N=10，最多 ⌈log₂10⌉ = 4 次。</p>
+  <table>
+    <tr><th>特性</th><th>線性搜尋</th><th>二分搜尋</th></tr>
+    <tr><td>列表要求</td><td>無需排序</td><td>必須已排序</td></tr>
+    <tr><td>最多比較次數</td><td>N</td><td>log₂N</td></tr>
+    <tr><td>平均比較次數</td><td>(N+1)/2</td><td>約 log₂N</td></tr>
+    <tr><td>適用情況</td><td>項目較少的列表</td><td>項目較多的列表</td></tr>
+  </table>
+  <div class="callout">
+    <span class="label">必記</span>
+    二分搜尋只能用於<strong>已排序</strong>列表。列表若經常加入新項目，維持排序的成本較高，此時項目少的話可改用線性搜尋。
+  </div>
+
+  <h2>2. 交換（Swapping）</h2>
+<pre><code>A = 1
+B = 2
+temp = A    # 暫存 A
+A = B       # A 取 B 的值
+B = temp    # B 取暫存的 A
+# Python 特殊語法（無需 temp）
+A, B = B, A</code></pre>
+
+  <h2>3. 排序算法</h2>
+  <p>以下以陣列 <code>[45, 70, 66, 82, 55, 95, 60]</code> 由大至小排序示範三種算法。</p>
+
+  <h3>選擇排序（Selection Sort）</h3>
+  <p>重複在未排序部分線性搜尋最大值，與未排序部分的首項交換：</p>
+<pre><code>mark = [45, 70, 66, 82, 55, 95, 60]
+for i in range(0, len(mark)):
+    max_index = i
+    for j in range(i+1, len(mark)):
+        if mark[j] > mark[max_index]:
+            max_index = j        # 更新最大值索引
+    temp = mark[i]               # 交換
+    mark[i] = mark[max_index]
+    mark[max_index] = temp
+print(mark)    # [95, 82, 70, 66, 60, 55, 45]</code></pre>
+
+  <h3>插入排序（Insertion Sort）</h3>
+  <p>逐一取出未排序部分的關鍵值，把它插入已排序部分的正確位置；左側較小的項目往後移：</p>
+<pre><code>mark = [45, 70, 66, 82, 55, 95, 60]
+for i in range(1, len(mark)):
+    key = mark[i]                 # 取出關鍵值
+    j = i - 1
+    while j >= 0 and key > mark[j]:
+        mark[j+1] = mark[j]       # 往後移
+        j = j - 1
+    mark[j+1] = key               # 插入
+print(mark)    # [95, 82, 70, 66, 60, 55, 45]</code></pre>
+  <div class="callout">
+    <span class="label">必記</span>
+    插入排序在列表已排序時最好（比較次數 N−1）；最壞情況比較次數為 N(N−1)/2。注意關鍵值取出後左側項目是「往後移」，不是與右側交換。
+  </div>
+
+  <h3>冒泡排序（Bubble Sort）</h3>
+  <p>從首端開始比較相鄰兩項，順序錯誤就交換，使最小（或最大）值逐輪「沉」到末端：</p>
+<pre><code>mark = [45, 70, 66, 82, 55, 95, 60]
+for i in range(0, len(mark)-1):
+    for j in range(0, len(mark)-1-i):   # 每輪比較次數遞減
+        if mark[j] < mark[j+1]:         # 由大至小：左小於右則交換
+            temp = mark[j]
+            mark[j] = mark[j+1]
+            mark[j+1] = temp
+print(mark)    # [95, 82, 70, 66, 60, 55, 45]</code></pre>
+  <div class="callout">
+    <span class="label">常見錯誤</span>
+    冒泡排序交換條件決定方向：<code>mark[j] &lt; mark[j+1]</code> 是由大至小，<code>mark[j] &gt; mark[j+1]</code> 是由小至大。內循環用 <code>range(0, len(mark)-1-i)</code> 使比較次數遞減，較有效率。
+  </div>
+
+  <h2>4. 合併兩個已排序列表</h2>
+  <p>比較兩個已排序列表的首項，把較小者複製到結果列表，重複至全部合併：</p>
+<pre><code>class4A = [45, 55, 66, 70, 82, 95]   # 已排序（由小至大）
+class4B = [43, 69, 85, 91]            # 已排序
+form4 = [None] * (len(class4A) + len(class4B))
+i = 0
+j = 0
+for k in range(0, len(class4A) + len(class4B)):
+    if i < len(class4A) and (j == len(class4B) or class4A[i] < class4B[j]):
+        form4[k] = class4A[i]
+        i = i + 1
+    else:
+        form4[k] = class4B[j]
+        j = j + 1
+print(form4)    # [43, 45, 55, 66, 69, 70, 82, 85, 91, 95]</code></pre>
+
+  <h2>5. 效率比較</h2>
+  <p>合併排序（Merge Sort）以分而治之把列表不斷分半再兩兩合併；快速排序（Quick Sort）選取樞軸（Pivot）分組後遞歸排序。兩者都遠快於三種基本排序。</p>
+  <table>
+    <tr><th>算法</th><th>最壞比較次數</th><th>時間複雜度</th></tr>
+    <tr><td>選擇排序</td><td>N(N−1)/2</td><td>O(N²)</td></tr>
+    <tr><td>插入排序</td><td>N(N−1)/2</td><td>O(N²)</td></tr>
+    <tr><td>冒泡排序</td><td>N(N−1)/2</td><td>O(N²)</td></tr>
+    <tr><td>合併排序</td><td>N log₂N</td><td>O(N log N)</td></tr>
+    <tr><td>快速排序</td><td>N log₂N（平均）</td><td>O(N log N)</td></tr>
+  </table>
+  <p>以 N=100 為例：O(N²) 約需 100×99/2 = 4950 次，O(N log N) 約需 100×log₂100 ≈ 664 次。N 越大，差距越懸殊。</p>
+
+  <h2>關鍵詞</h2>
+  <p class="keywords">
+    <a href="../reference/glossary-選C.html#linear-search">線性搜尋</a>
+    <a href="../reference/glossary-選C.html#binary-search">二分搜尋</a>
+    <a href="../reference/glossary-選C.html#swapping">交換</a>
+    <a href="../reference/glossary-選C.html#selection-sort">選擇排序</a>
+    <a href="../reference/glossary-選C.html#insertion-sort">插入排序</a>
+    <a href="../reference/glossary-選C.html#bubble-sort">冒泡排序</a>
+    <a href="../reference/glossary-選C.html#merge-sort">合併排序</a>
+    <a href="../reference/glossary-選C.html#big-o">時間複雜度</a>
+  </p>
+
+  <section class="quiz">
+    <h2>🧠 即時測驗</h2>
+
+    <div class="q">
+      <div class="stem">二分搜尋必須滿足哪一個前提條件？</div>
+      <button class="opt" data-correct="false">列表內項目數為偶數</button>
+      <button class="opt" data-correct="true">列表必須已經排好序</button>
+      <button class="opt" data-correct="false">列表只可含正整數值</button>
+      <button class="opt" data-correct="false">列表項目須各不相同</button>
+      <div class="explain">二分搜尋靠中間值縮減範圍，前提是列表已排序；否則無法判斷目標在前半還是後半。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">對 N 個項目的列表，線性搜尋最壞情況需比較多少次？</div>
+      <button class="opt" data-correct="false">約 log₂N 次比較</button>
+      <button class="opt" data-correct="true">需要 N 次的比較</button>
+      <button class="opt" data-correct="false">只需 1 次的比較</button>
+      <button class="opt" data-correct="false">需 N² 次的比較</button>
+      <div class="explain">最壞情況下目標在最後或不存在，需逐項比較共 N 次；二分搜尋才是約 log₂N 次。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">三種基本排序（選擇、插入、冒泡）的時間複雜度是？</div>
+      <button class="opt" data-correct="false">時間複雜度 O(log N)</button>
+      <button class="opt" data-correct="true">時間複雜度 O(N²) 級</button>
+      <button class="opt" data-correct="false">時間複雜度 O(N log N)</button>
+      <button class="opt" data-correct="false">時間複雜度 O(1) 級</button>
+      <div class="explain">三者最壞比較次數均為 N(N−1)/2，屬 O(N²)；合併與快速排序才是 O(N log N)。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">插入排序中，取出關鍵值後對左側已排序項目的處理是？</div>
+      <button class="opt" data-correct="false">與右側項目互相交換</button>
+      <button class="opt" data-correct="true">把較小項目逐一後移</button>
+      <button class="opt" data-correct="false">直接刪除多餘的項目</button>
+      <button class="opt" data-correct="false">複製到新的列表內</button>
+      <div class="explain">插入排序把左側不符合次序的項目往後移，騰出位置後再插入關鍵值，不是交換。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">N=10 時，二分搜尋最多需要比較多少次？</div>
+      <button class="opt" data-correct="false">需要 10 次的比較</button>
+      <button class="opt" data-correct="true">需要 4 次的比較</button>
+      <button class="opt" data-correct="false">需要 5 次的比較</button>
+      <button class="opt" data-correct="false">需要 2 次的比較</button>
+      <div class="explain">最多比較次數 = ⌈log₂10⌉ = ⌈3.32⌉ = 4 次。</div>
+    </div>
+  </section>
+
+  <h2>延伸閱讀</h2>
+  <p class="muted">
+    原文細節可閱讀教科書：《明德資訊及通訊科技 — 算法與程式編寫（選修部分 C）》第 6 章；
+    備考重點可參考 ICT Vault 的 <em>選修C6_檢索及排序</em>、entities 中的 <em>bubble-sort</em>、<em>insertion-sort</em>、<em>linear-search</em>、<em>binary-search</em>，及比較頁 <em>linear-vs-binary-search</em>、<em>bubble-vs-insertion-sort</em>。
+  </p>
+
+  <nav class="nav">
+    <a href="./0033-xc5-數據結構.html">← 選C5 數據結構</a>
+    <a href="../index.html">課程目錄</a>
+    <a href="./0035-xc7-文字檔案處理.html">選C7 文字檔案處理 →</a>
+  </nav>
+
+  <div class="ask">💬 有不明白？可以叫「<strong>自學課程agent</strong>」幫你再講深入一點或出多一些練習。</div>
+
+</main>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

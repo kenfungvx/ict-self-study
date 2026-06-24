@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQL運算符與函數｜ICT 自學課程</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main class="wrap">
+
+  <div class="crumb">ICT 自學課程 · 選修部分 A 數據庫 · 第 25 / 36 課</div>
+  <h1>選A2　SQL 運算符與函數</h1>
+
+  <div class="goals">
+    <div class="label">📌 學習重點</div>
+    <ul>
+      <li>掌握三類 SQL 運算符：算術運算符、比較運算符與邏輯運算符。</li>
+      <li>運用 LIKE 萬用字符、BETWEEN、IN、IS NULL 篩選數據，並正確處理 NULL 值。</li>
+      <li>使用字串函數（LENGTH、MID、UPPER、CONCAT）與時間函數（YEAR、MONTH、DAY）。</li>
+      <li>運用聚合函數（COUNT、SUM、AVG、MAX、MIN）對多行數據作計算。</li>
+      <li>配合 GROUP BY 分組及 HAVING 篩選分組結果，並分辨 WHERE 與 HAVING 的差別。</li>
+    </ul>
+  </div>
+
+  <h2>一、SQL 運算符</h2>
+  <p>查詢數據時，常常要做計算或設定條件，這就需要<strong>運算符</strong>。可以把運算符想像成篩選工具：算術運算符用來計數，比較運算符用來「對照」，邏輯運算符則把多個條件「拼合」起來。</p>
+
+  <div class="callout">
+    <span class="label">必記定義</span>
+    <strong>SQL 運算符（Operator）</strong>：用於算式中，幫助修改或篩選數據庫中的數據。共分三類：<strong>算術運算符</strong>、<strong>比較運算符</strong>、<strong>邏輯運算符</strong>。
+  </div>
+
+  <h3>A 算術運算符</h3>
+  <p>算術運算符用於數值計算，運算優先順序與數學相同（先乘除後加減），可用括號 <code>()</code> 改變優先次序。</p>
+  <table>
+    <tr><th>運算符</th><th>意義</th><th>例子</th></tr>
+    <tr><td><code>+</code></td><td>加法</td><td>score1 + score2</td></tr>
+    <tr><td><code>-</code></td><td>減法</td><td>price - discount</td></tr>
+    <tr><td><code>*</code></td><td>乘法</td><td>score1 * 0.4</td></tr>
+    <tr><td><code>/</code></td><td>除法</td><td>total / count</td></tr>
+  </table>
+  <pre><code>-- 計算加權總分（第一次 40%、第二次 60%）
+SELECT name, score1*0.4 + score2*0.6 AS total_score
+FROM student;
+
+-- 篩選加權總分達 80 分的學生
+SELECT name, score1*0.4 + score2*0.6 AS total
+FROM student
+WHERE score1*0.4 + score2*0.6 >= 80;</code></pre>
+
+  <h3>B 比較運算符</h3>
+  <p>比較運算符用於 WHERE 子句，比對欄位的值是否符合條件，結果為真（TRUE）或假（FALSE）。</p>
+  <table>
+    <tr><th>運算符</th><th>意義</th><th>例子</th></tr>
+    <tr><td><code>=</code></td><td>等於</td><td>class = '3A'</td></tr>
+    <tr><td><code>!=</code> 或 <code>&lt;&gt;</code></td><td>不等於</td><td>class != '3A'</td></tr>
+    <tr><td><code>&gt;</code> / <code>&lt;</code></td><td>大於 / 小於</td><td>score &gt; 60</td></tr>
+    <tr><td><code>&gt;=</code> / <code>&lt;=</code></td><td>大於等於 / 小於等於</td><td>score &gt;= 80</td></tr>
+    <tr><td><code>BETWEEN a AND b</code></td><td>在範圍內（含兩端）</td><td>score BETWEEN 60 AND 80</td></tr>
+    <tr><td><code>LIKE pattern</code></td><td>符合字串模式</td><td>name LIKE 'A%'</td></tr>
+    <tr><td><code>IS NULL</code> / <code>IS NOT NULL</code></td><td>值是否為 NULL</td><td>cid IS NULL</td></tr>
+    <tr><td><code>IN (list)</code></td><td>值在列表之中</td><td>class IN ('3A','3B')</td></tr>
+  </table>
+
+  <h4>LIKE 萬用字符</h4>
+  <table>
+    <tr><th>萬用字符</th><th>意義</th><th>例子</th></tr>
+    <tr><td><code>%</code></td><td>代替任意數量字符（含零個）</td><td>'A%' 匹配 'Ada'、'Apple'</td></tr>
+    <tr><td><code>_</code></td><td>代替單一字符</td><td>'1_' 匹配 '1A'，但不匹配 '10A'</td></tr>
+  </table>
+  <pre><code>-- 找出班別以 '1' 開頭，且後接單一字符的學生（1A、1B…）
+SELECT * FROM student WHERE class LIKE '1_';
+
+-- 找出名字中含有 'an' 的學生
+SELECT * FROM student WHERE name LIKE '%an%';
+
+-- 找出分數在 70 至 90 之間的學生（含 70 與 90）
+SELECT * FROM student WHERE score BETWEEN 70 AND 90;
+
+-- 找出加入學會 1 或學會 2 的學生
+SELECT * FROM student WHERE cid IN (1, 2);</code></pre>
+
+  <div class="callout">
+    <span class="label">必考點：LIKE 與 BETWEEN</span>
+    <code>LIKE '1_'</code> 只匹配兩個字符（'1' 加任意一個字符）；<code>LIKE '1%'</code> 匹配以 '1' 開頭、任意長度的字串。<code>BETWEEN a AND b</code> <strong>包含</strong> a 與 b 兩個端點值。
+  </div>
+
+  <h3>C 邏輯運算符</h3>
+  <p>邏輯運算符用來組合多個條件。</p>
+  <table>
+    <tr><th>運算符</th><th>意義</th><th>例子</th></tr>
+    <tr><td><code>AND</code></td><td>兩個條件都要符合</td><td>class = '3A' AND score &gt;= 80</td></tr>
+    <tr><td><code>OR</code></td><td>任一條件符合即可</td><td>class = '3A' OR class = '3B'</td></tr>
+    <tr><td><code>NOT</code></td><td>條件取反</td><td>NOT (score &lt; 60)</td></tr>
+  </table>
+  <h4>真值表</h4>
+  <table>
+    <tr><th>A</th><th>B</th><th>A AND B</th><th>A OR B</th><th>NOT A</th></tr>
+    <tr><td>TRUE</td><td>TRUE</td><td>TRUE</td><td>TRUE</td><td>FALSE</td></tr>
+    <tr><td>TRUE</td><td>FALSE</td><td>FALSE</td><td>TRUE</td><td>FALSE</td></tr>
+    <tr><td>FALSE</td><td>TRUE</td><td>FALSE</td><td>TRUE</td><td>TRUE</td></tr>
+    <tr><td>FALSE</td><td>FALSE</td><td>FALSE</td><td>FALSE</td><td>TRUE</td></tr>
+  </table>
+  <pre><code>-- 找出 1A 或 1B 班，且分數達 80 分的學生
+SELECT * FROM student
+WHERE (class = '1A' OR class = '1B') AND score >= 80;
+
+-- 等同寫法（用 IN 取代 OR）
+SELECT * FROM student
+WHERE class IN ('1A', '1B') AND score >= 80;</code></pre>
+
+  <div class="callout">
+    <span class="label">必考點：NULL 的處理</span>
+    NULL 表示「沒有值」，<strong>不能</strong>用 <code>=</code> 比較，必須用 <code>IS NULL</code> 或 <code>IS NOT NULL</code>。任何與 NULL 的算術運算結果都是 NULL。例如 <code>WHERE cid = NULL</code> 是錯誤的，正確寫法為 <code>WHERE cid IS NULL</code>。
+  </div>
+
+  <h2>二、SQL 函數</h2>
+  <h3>字串函數</h3>
+  <table>
+    <tr><th>函數</th><th>意義</th><th>例子</th><th>結果</th></tr>
+    <tr><td>LENGTH(str)</td><td>字串長度</td><td>LENGTH('Hello')</td><td>5</td></tr>
+    <tr><td>MID(str, pos, len)</td><td>截取子字串</td><td>MID('Hello', 2, 3)</td><td>'ell'</td></tr>
+    <tr><td>UPPER(str)</td><td>轉大寫</td><td>UPPER('hello')</td><td>'HELLO'</td></tr>
+    <tr><td>LOWER(str)</td><td>轉小寫</td><td>LOWER('HELLO')</td><td>'hello'</td></tr>
+    <tr><td>CONCAT(s1, s2)</td><td>連接字串</td><td>CONCAT('He', 'llo')</td><td>'Hello'</td></tr>
+  </table>
+  <pre><code>-- 找出名字長度超過 5 的學生
+SELECT * FROM student WHERE LENGTH(name) > 5;
+
+-- 按產品識別碼首字母（類別）分組統計
+SELECT MID(pid, 1, 1) AS category, COUNT(*)
+FROM product GROUP BY MID(pid, 1, 1);</code></pre>
+
+  <h3>時間函數</h3>
+  <table>
+    <tr><th>函數</th><th>意義</th><th>例子</th><th>結果</th></tr>
+    <tr><td>YEAR(date)</td><td>年份</td><td>YEAR('2025-05-02')</td><td>2025</td></tr>
+    <tr><td>MONTH(date)</td><td>月份</td><td>MONTH('2025-05-02')</td><td>5</td></tr>
+    <tr><td>DAY(date)</td><td>日期</td><td>DAY('2025-05-02')</td><td>2</td></tr>
+    <tr><td>DATE(str)</td><td>轉換為日期</td><td>DATE('2025-05-02')</td><td>'2025-05-02'</td></tr>
+  </table>
+  <pre><code>-- 找出 2010 年出生的學生
+SELECT * FROM student WHERE YEAR(dob) = 2010;
+
+-- 找出 5 月生日的學生
+SELECT * FROM student WHERE MONTH(dob) = 5;</code></pre>
+
+  <h2>三、聚合函數</h2>
+  <div class="callout">
+    <span class="label">必記定義</span>
+    <strong>聚合函數（Aggregation Function）</strong>：對<strong>多行</strong>數據進行計算，並返回<strong>單一值</strong>的函數，包括 COUNT、SUM、AVG、MAX、MIN。
+  </div>
+  <table>
+    <tr><th>函數</th><th>意義</th><th>對 NULL 的處理</th></tr>
+    <tr><td>COUNT(*)</td><td>計算記錄數</td><td>包含 NULL 的記錄</td></tr>
+    <tr><td>COUNT(field)</td><td>計算非 NULL 的值數量</td><td>不計 NULL</td></tr>
+    <tr><td>SUM(field)</td><td>計算總和</td><td>忽略 NULL</td></tr>
+    <tr><td>AVG(field)</td><td>計算平均值</td><td>忽略 NULL</td></tr>
+    <tr><td>MAX(field)</td><td>最大值</td><td>忽略 NULL</td></tr>
+    <tr><td>MIN(field)</td><td>最小值</td><td>忽略 NULL</td></tr>
+  </table>
+  <pre><code>-- 以 CONTESTANT 數據表（egg：找到的復活蛋數量）為例
+SELECT COUNT(*) FROM contestant;   -- 參賽者人數：9
+SELECT MAX(egg) FROM contestant;   -- 最多：5
+SELECT MIN(egg) FROM contestant;   -- 最少：0
+SELECT SUM(egg) FROM contestant;   -- 總數：19
+SELECT AVG(egg) FROM contestant;   -- 平均：2.1111</code></pre>
+
+  <div class="callout">
+    <span class="label">必考點：COUNT(*) 與 COUNT(field)</span>
+    <code>COUNT(*)</code> 計算所有記錄（即使整行有 NULL 也計算）；<code>COUNT(field)</code> 只計算該欄位<strong>非 NULL</strong> 的值。兩者結果可能不同。
+  </div>
+
+  <h2>四、GROUP BY 與 HAVING</h2>
+  <div class="callout">
+    <span class="label">必記定義</span>
+    <strong>GROUP BY</strong>：將數據按指定欄位分組，再對每組應用聚合函數。<br>
+    <strong>HAVING</strong>：篩選分組後的結果，可使用聚合函數作為條件。
+  </div>
+  <pre><code>-- 按性別統計人數
+SELECT sex, COUNT(*) AS num
+FROM contestant
+GROUP BY sex;
+
+-- 按隊伍統計復活蛋總數，只顯示總數大於 5 的隊伍
+SELECT team, SUM(egg) AS total
+FROM contestant
+GROUP BY team
+HAVING total > 5;</code></pre>
+
+  <h3>WHERE 與 HAVING 的區別</h3>
+  <pre><code>FROM      指定數據表
+   ↓
+WHERE     篩選個別記錄（分組前；不可用聚合函數）
+   ↓
+GROUP BY  按欄位分組
+   ↓
+HAVING    篩選分組結果（分組後；可用聚合函數）
+   ↓
+SELECT    輸出</code></pre>
+  <table>
+    <tr><th>特性</th><th>WHERE</th><th>HAVING</th></tr>
+    <tr><td>執行時機</td><td>分組前</td><td>分組後</td></tr>
+    <tr><td>作用對象</td><td>個別記錄</td><td>分組結果</td></tr>
+    <tr><td>可用聚合函數</td><td>不可以</td><td>可以</td></tr>
+  </table>
+
+  <div class="callout">
+    <span class="label">必考點：WHERE 不能用聚合函數</span>
+    <code>WHERE AVG(score) >= 70</code> 是<strong>錯誤</strong>的，因為 WHERE 在分組前執行，此時尚未計算聚合值。要篩選聚合結果，必須使用 HAVING。
+  </div>
+
+  <h3>完整 SELECT 語句結構與綜合例題</h3>
+  <pre><code>SELECT [DISTINCT] field1, aggregate_function(field2)
+FROM table
+[WHERE condition]
+[GROUP BY field1]
+[HAVING aggregate_condition]
+[ORDER BY field [ASC|DESC]];
+
+-- 綜合例題：按班別統計人數與加權平均分，
+-- 只顯示人數 >= 5 且平均分 >= 60 的班別，按平均分降序排列
+SELECT class,
+       COUNT(*) AS student_count,
+       AVG(score1*0.4 + score2*0.6) AS avg_total
+FROM student
+WHERE score1 IS NOT NULL AND score2 IS NOT NULL
+GROUP BY class
+HAVING student_count >= 5 AND avg_total >= 60
+ORDER BY avg_total DESC;</code></pre>
+
+  <h2>關鍵詞</h2>
+  <p class="keywords">
+    <a href="../reference/glossary-選A.html#operator">運算符</a>
+    <a href="../reference/glossary-選A.html#like">LIKE 與萬用字符</a>
+    <a href="../reference/glossary-選A.html#between">BETWEEN</a>
+    <a href="../reference/glossary-選A.html#in">IN</a>
+    <a href="../reference/glossary-選A.html#is-null">IS NULL</a>
+    <a href="../reference/glossary-選A.html#aggregate">聚合函數</a>
+    <a href="../reference/glossary-選A.html#group-by">GROUP BY</a>
+    <a href="../reference/glossary-選A.html#having">HAVING</a>
+  </p>
+
+  <section class="quiz">
+    <h2>🧠 即時測驗</h2>
+
+    <div class="q">
+      <div class="stem">下列哪一個 WHERE 條件能正確找出 cid 為 NULL 的記錄？</div>
+      <button class="opt" data-correct="false">WHERE cid = NULL</button>
+      <button class="opt" data-correct="false">WHERE cid == NULL</button>
+      <button class="opt" data-correct="true">WHERE cid IS NULL</button>
+      <button class="opt" data-correct="false">WHERE cid LIKE NULL</button>
+      <div class="explain">NULL 不能用 = 比較，必須用 IS NULL（或 IS NOT NULL）才能正確判斷。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem"><code>class LIKE '1_'</code> 會匹配下列哪一個值？</div>
+      <button class="opt" data-correct="false">匹配 '10A' 班別</button>
+      <button class="opt" data-correct="true">匹配 '1A' 班別</button>
+      <button class="opt" data-correct="false">匹配 '21B' 班別</button>
+      <button class="opt" data-correct="false">匹配 '100' 班別</button>
+      <div class="explain">底線 _ 只代替單一字符，故 '1_' 只匹配剛好兩個字符、以 '1' 開頭的值，如 '1A'。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem"><code>score BETWEEN 60 AND 80</code> 的範圍包含哪些值？</div>
+      <button class="opt" data-correct="false">大於 60 且小於 80</button>
+      <button class="opt" data-correct="true">60 至 80（含兩端）</button>
+      <button class="opt" data-correct="false">只包含 60 與 80</button>
+      <button class="opt" data-correct="false">小於 60 或大於 80</button>
+      <div class="explain">BETWEEN a AND b 包含兩個端點，即 60 ≤ score ≤ 80。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">某欄位有 9 筆記錄，其中 2 筆為 NULL，<code>COUNT(field)</code> 的結果是？</div>
+      <button class="opt" data-correct="false">結果為 9</button>
+      <button class="opt" data-correct="false">結果為 2</button>
+      <button class="opt" data-correct="false">結果為 0</button>
+      <button class="opt" data-correct="true">結果為 7</button>
+      <div class="explain">COUNT(field) 只計算非 NULL 的值，9 減去 2 個 NULL 等於 7；若用 COUNT(*) 則為 9。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">要篩選「平均分達 70 的班別」，應使用哪個子句？</div>
+      <button class="opt" data-correct="true">用 HAVING AVG(score)</button>
+      <button class="opt" data-correct="false">用 WHERE AVG(score)</button>
+      <button class="opt" data-correct="false">用 ORDER BY 子句</button>
+      <button class="opt" data-correct="false">用 SELECT 子句</button>
+      <div class="explain">聚合結果的篩選必須用 HAVING；WHERE 在分組前執行，不能使用聚合函數。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">關於 WHERE 與 HAVING，下列哪項描述正確？</div>
+      <button class="opt" data-correct="false">兩者都在分組後執行</button>
+      <button class="opt" data-correct="true">WHERE 分組前，HAVING 分組後</button>
+      <button class="opt" data-correct="false">WHERE 分組後執行運算</button>
+      <button class="opt" data-correct="false">兩者皆可用聚合函數</button>
+      <div class="explain">WHERE 在 GROUP BY 之前篩選個別記錄，HAVING 在 GROUP BY 之後篩選分組，只有 HAVING 可用聚合函數。</div>
+    </div>
+
+  </section>
+
+  <h2>延伸閱讀</h2>
+  <p class="muted">
+    原文細節可參閱教科書：《明德資訊及通訊科技 — 數據庫（選修部分 A）》第 2 章；
+    備考重點可參考 ICT Vault 的 <em>選修A2_SQL運算符與函數</em> 源頁，以及 <em>entities/sql-select-syntax</em>。
+  </p>
+
+  <nav class="nav">
+    <a href="./0024-xa1-運用SQL管理數據.html">← 上一課：選A1 運用SQL管理數據</a>
+    <a href="../index.html">課程目錄</a>
+    <a href="./0026-xa3-數據表之間的SQL操作.html">下一課：選A3 數據表之間的SQL操作 →</a>
+  </nav>
+
+  <div class="ask">💬 有不明白？可以叫「<strong>自學課程agent</strong>」幫你再講深入一點或出多些練習。</div>
+
+</main>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

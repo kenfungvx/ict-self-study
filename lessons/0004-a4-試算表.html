@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>試算表｜ICT 自學課程</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main class="wrap">
+
+  <div class="crumb">ICT 自學課程 · 單元 A 資訊處理 · 第 4 / 36 課</div>
+  <h1>A4　試算表</h1>
+
+  <div class="goals">
+    <div class="label">📌 學習重點</div>
+    <ul>
+      <li>認識儲存格、工作表、工作簿等基本概念，以及數字格式只影響顯示的原則。</li>
+      <li>掌握公式與運算符，以及相對、絕對、混合三種儲存格參照。</li>
+      <li>熟習常用函數：SUM、IF、VLOOKUP、COUNT 系列等的語法。</li>
+      <li>區分篩選與排序，並能按情境選擇合適圖表。</li>
+      <li>了解目標搜尋、分析藍本管理員及樞紐分析表的用途。</li>
+    </ul>
+  </div>
+
+  <h2>試算表基本概念</h2>
+  <table>
+    <tr><th>元素</th><th>說明</th></tr>
+    <tr><td>儲存格（Cell）</td><td>試算表的最小單位，以欄標（字母）和行號（數字）標識，如 A1、B3</td></tr>
+    <tr><td>工作表（Worksheet）</td><td>試算表中的一個頁面，由行和欄組成</td></tr>
+    <tr><td>工作簿（Workbook）</td><td>包含一個或多個工作表的試算表檔案</td></tr>
+    <tr><td>名稱框（Name Box）</td><td>顯示目前選中的儲存格地址</td></tr>
+    <tr><td>公式欄（Formula Bar）</td><td>顯示及編輯儲存格的內容</td></tr>
+  </table>
+  <div class="callout">
+    <span class="label">重要提示</span>
+    數字格式只影響<strong>顯示方式</strong>，不會改變儲存格的<strong>實際值</strong>。例如值為 0.123，設為百分比後顯示 12.3%，但實際值仍是 0.123。<strong>凍結窗格</strong>則可鎖定特定行或欄，使其在捲動時保持可見。
+  </div>
+
+  <h2>公式與運算符</h2>
+  <p>所有公式以「=」開頭，可包含常數、儲存格參照、函數和運算符。運算符的優先順序如下：</p>
+  <table>
+    <tr><th>優先級</th><th>運算符</th><th>說明</th></tr>
+    <tr><td>1（最高）</td><td>^</td><td>次方</td></tr>
+    <tr><td>2</td><td>* /</td><td>乘、除</td></tr>
+    <tr><td>3</td><td>+ −</td><td>加、減</td></tr>
+    <tr><td>4（最低）</td><td>&amp;</td><td>文字串連</td></tr>
+  </table>
+  <p>比較運算符包括 =、&lt;&gt;（不等於）、&gt;、&lt;、&gt;=、&lt;=。可用括號改變優先順序：<code>=2+3*4</code> 結果為 14，<code>=(2+3)*4</code> 結果為 20。</p>
+
+  <h2>儲存格參照</h2>
+  <table>
+    <tr><th>類型</th><th>符號</th><th>複製到其他儲存格時</th><th>適用情況</th></tr>
+    <tr><td>相對參照</td><td>A1</td><td>行列都自動調整</td><td>一般計算（如求和列）</td></tr>
+    <tr><td>絕對參照</td><td>$A$1</td><td>行列都不改變</td><td>固定費率、匯率</td></tr>
+    <tr><td>混合參照（固定欄）</td><td>$A1</td><td>欄不變、行調整</td><td>乘法表的欄標題</td></tr>
+    <tr><td>混合參照（固定行）</td><td>A$1</td><td>行不變、欄調整</td><td>乘法表的行標題</td></tr>
+  </table>
+  <div class="callout">
+    <span class="label">必記</span>
+    在公式中點擊儲存格參照後按 <strong>F4</strong>，可循環切換：A1 → $A$1 → A$1 → $A1 → A1。需要在複製公式時固定某儲存格（如稅率）時，便要使用絕對參照。
+  </div>
+
+  <h2>常用函數</h2>
+  <h3>數學與統計函數</h3>
+  <table>
+    <tr><th>函數</th><th>語法</th><th>說明</th></tr>
+    <tr><td>SUM</td><td>=SUM(範圍)</td><td>求和</td></tr>
+    <tr><td>SUMIF</td><td>=SUMIF(條件範圍, 條件, 求和範圍)</td><td>有條件求和</td></tr>
+    <tr><td>AVERAGE</td><td>=AVERAGE(範圍)</td><td>計算平均值</td></tr>
+    <tr><td>COUNT</td><td>=COUNT(範圍)</td><td>計算數字儲存格的數量</td></tr>
+    <tr><td>COUNTA</td><td>=COUNTA(範圍)</td><td>計算非空儲存格的數量</td></tr>
+    <tr><td>COUNTIF</td><td>=COUNTIF(範圍, 條件)</td><td>有條件計數</td></tr>
+    <tr><td>MAX／MIN</td><td>=MAX(範圍)</td><td>最大值／最小值</td></tr>
+    <tr><td>RANK.EQ</td><td>=RANK.EQ(值, 範圍, 排序)</td><td>求排名（0 或省略＝降序）</td></tr>
+  </table>
+  <div class="callout">
+    <span class="label">必記</span>
+    <strong>COUNT</strong> 只計算數字儲存格；<strong>COUNTA</strong> 計算所有非空儲存格（包括文字）；<strong>COUNTBLANK</strong> 計算空白儲存格。RANK.EQ 第三個參數為 0 或省略時是降序排名（大數排前）。
+  </div>
+  <h3>邏輯函數 IF</h3>
+  <p><strong>IF 函數</strong>語法為 <code>=IF(條件, 真值, 假值)</code>，可嵌套使用以分多個等級：</p>
+  <pre><code>=IF(A1&gt;=90,"A",IF(A1&gt;=80,"B",IF(A1&gt;=70,"C",IF(A1&gt;=60,"D","F"))))</code></pre>
+  <p>另有 AND（所有條件為真才返回 TRUE）、OR（任一條件為真即返回 TRUE）、NOT（反轉邏輯值）。</p>
+  <h3>查閱函數 VLOOKUP</h3>
+  <p><strong>VLOOKUP（垂直查閱）</strong>語法為 <code>=VLOOKUP(查閱值, 表格範圍, 列號, 近似匹配)</code>，按查閱值在表格第一欄搜尋，返回同一列指定欄的值。</p>
+  <pre><code>=VLOOKUP(A1, $D$1:$F$100, 2, FALSE)</code></pre>
+  <div class="callout">
+    <span class="label">常見錯誤</span>
+    查閱值必須在表格範圍的<strong>第一欄</strong>，不能在中間或右邊。第四個參數 <strong>FALSE</strong>（或 0）為精確匹配、<strong>TRUE</strong>（或 1）為近似匹配；使用近似匹配時，表格須按第一欄升序排列。
+  </div>
+
+  <h2>篩選與排序</h2>
+  <div class="callout">
+    <span class="label">必記</span>
+    <strong>篩選（Filter）</strong>只顯示符合條件的數據行，隱藏其餘行，不改變數據的順序；<strong>排序（Sort）</strong>則重新排列所有數據的順序（升序或降序），不會隱藏任何數據。
+  </div>
+  <p>排序可分為單準則（按一個欄位）與多準則（按多個欄位依次排序，例如先按班別再按成績）。</p>
+
+  <h2>圖表選擇</h2>
+  <table>
+    <tr><th>圖表類型</th><th>適合情況</th><th>例子</th></tr>
+    <tr><td>直條圖／柱形圖</td><td>比較不同類別的數值（離散數據）</td><td>各班學生人數比較</td></tr>
+    <tr><td>折線圖</td><td>顯示隨時間變化的趨勢（連續數據）</td><td>每月銷售額變化</td></tr>
+    <tr><td>圓形圖</td><td>顯示各部分佔整體的比例</td><td>各科分數佔比</td></tr>
+    <tr><td>散點圖</td><td>顯示兩個變量之間的關係</td><td>身高與體重的關係</td></tr>
+  </table>
+  <div class="callout">
+    <span class="label">圖表選擇原則</span>
+    圓形圖只適合數據加總為 100% 或顯示比例時，<strong>不適合</strong>顯示時間趨勢（應用折線圖）；直條圖最適合比較不同類別的數值。
+  </div>
+
+  <h2>數據分析工具</h2>
+  <table>
+    <tr><th>工具</th><th>用途</th></tr>
+    <tr><td>目標搜尋（Goal Seek）</td><td>反向計算：已知想達到的目標結果，自動求出所需的輸入值</td></tr>
+    <tr><td>分析藍本管理員（Scenario Manager）</td><td>建立多個「假設」情境，比較不同輸入值下的計算結果</td></tr>
+    <tr><td>樞紐分析表（Pivot Table）</td><td>對大量數據快速分組匯總、計算和分析</td></tr>
+  </table>
+  <p>舉例：要知道「每月供款不超過 $5000 時應以多少利率借款」，用<strong>目標搜尋</strong>；要比較利率 3%、5%、7% 三種情境下的供款，用<strong>分析藍本管理員</strong>；要快速算出各班各科平均分，用<strong>樞紐分析表</strong>。</p>
+
+  <h2>關鍵詞</h2>
+  <p class="keywords">
+    <a href="../reference/glossary-A.html#儲存格">儲存格</a>
+    <a href="../reference/glossary-A.html#工作表">工作表</a>
+    <a href="../reference/glossary-A.html#工作簿">工作簿</a>
+    <a href="../reference/glossary-A.html#相對參照">相對參照</a>
+    <a href="../reference/glossary-A.html#絕對參照">絕對參照</a>
+    <a href="../reference/glossary-A.html#混合參照">混合參照</a>
+    <a href="../reference/glossary-A.html#VLOOKUP">VLOOKUP</a>
+    <a href="../reference/glossary-A.html#IF函數">IF 函數</a>
+    <a href="../reference/glossary-A.html#篩選">篩選</a>
+    <a href="../reference/glossary-A.html#排序">排序</a>
+    <a href="../reference/glossary-A.html#目標搜尋">目標搜尋</a>
+    <a href="../reference/glossary-A.html#分析藍本">分析藍本管理員</a>
+    <a href="../reference/glossary-A.html#樞紐分析表">樞紐分析表</a>
+  </p>
+
+  <section class="quiz">
+    <h2>🧠 即時測驗</h2>
+
+    <div class="q">
+      <div class="stem">把儲存格格式由一般改為百分比後，下列哪項正確？</div>
+      <button class="opt" data-correct="false">儲存格的實際值會被改變</button>
+      <button class="opt" data-correct="true">只改變顯示，實際值不變</button>
+      <button class="opt" data-correct="false">公式會自動刪除原有內容</button>
+      <button class="opt" data-correct="false">數值會永久乘以一百倍</button>
+      <div class="explain">數字格式只影響顯示方式，不改變儲存格的實際值，例如值 0.123 仍是 0.123。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">複製公式時希望某參照固定不變，應使用哪種參照？</div>
+      <button class="opt" data-correct="false">相對參照寫法 A1</button>
+      <button class="opt" data-correct="true">絕對參照寫法 $A$1</button>
+      <button class="opt" data-correct="false">混合參照寫法 A$1</button>
+      <button class="opt" data-correct="false">混合參照寫法 $A1</button>
+      <div class="explain">絕對參照 $A$1 在複製時行列都不改變，適用於固定費率、匯率等。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">關於 VLOOKUP，下列哪項說法正確？</div>
+      <button class="opt" data-correct="true">查閱值必須在表格第一欄</button>
+      <button class="opt" data-correct="false">查閱值可放在表格任一欄</button>
+      <button class="opt" data-correct="false">第四參數 TRUE 為精確匹配</button>
+      <button class="opt" data-correct="false">只能用於橫向表格的查閱</button>
+      <div class="explain">VLOOKUP 的查閱值必須在表格範圍第一欄；FALSE 為精確匹配，TRUE 為近似匹配。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">COUNT 與 COUNTA 的分別是甚麼？</div>
+      <button class="opt" data-correct="false">COUNT 計非空，COUNTA 計數字</button>
+      <button class="opt" data-correct="true">COUNT 計數字，COUNTA 計非空</button>
+      <button class="opt" data-correct="false">兩者作用完全相同沒分別</button>
+      <button class="opt" data-correct="false">兩者都只計算空白儲存格</button>
+      <div class="explain">COUNT 只計算數字儲存格；COUNTA 計算所有非空儲存格（包括文字）。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">篩選與排序的分別，下列哪項正確？</div>
+      <button class="opt" data-correct="true">篩選隱藏行，排序重排順序</button>
+      <button class="opt" data-correct="false">篩選重排順序，排序隱藏行</button>
+      <button class="opt" data-correct="false">兩者都會隱藏不合條件行</button>
+      <button class="opt" data-correct="false">兩者都會重排所有的順序</button>
+      <div class="explain">篩選只顯示符合條件的行、隱藏其餘行；排序重排所有數據順序，不隱藏任何數據。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">已知目標供款金額，想反推所需利率，應使用哪種工具？</div>
+      <button class="opt" data-correct="false">使用樞紐分析表工具</button>
+      <button class="opt" data-correct="true">使用目標搜尋這工具</button>
+      <button class="opt" data-correct="false">使用分析藍本管理員</button>
+      <button class="opt" data-correct="false">使用自動篩選的功能</button>
+      <div class="explain">目標搜尋是反向計算工具：設定目標結果，自動求出所需的輸入值（如利率）。</div>
+    </div>
+
+  </section>
+
+  <h2>延伸閱讀</h2>
+  <p class="muted">
+    原文細節可參考教科書：《明德資訊及通訊科技 — 資訊處理（必修部分 A2）》第 4 章；
+    備考重點可參考 ICT Vault 的 <em>單元 A 資訊處理 · A4 試算表</em> 源頁。
+  </p>
+
+  <nav class="nav">
+    <a href="./0003-a3-數據表示.html">← 上一課：A3 數據表示</a>
+    <a href="../index.html">課程目錄</a>
+    <a href="./0005-a5-數據庫應用.html">下一課：A5 數據庫應用 →</a>
+  </nav>
+
+  <div class="ask">💬 有不明白的地方？可以請「<strong>自學課程agent</strong>」再講解詳細一點，或多出一些練習。</div>
+
+</main>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>進階控制結構｜ICT 自學課程</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main class="wrap">
+
+  <div class="crumb">ICT 自學課程 · 選修部分 C 算法與程式編寫 · 第 31 / 36 課</div>
+  <h1>選C3　進階控制結構</h1>
+
+  <div class="goals">
+    <div class="label">📌 學習重點</div>
+    <ul>
+      <li>理解嵌套結構的概念，並掌握嵌套 if-else 與 elif 的等價關係。</li>
+      <li>運用嵌套循環，並計算內循環體重複的總次數。</li>
+      <li>以嵌套循環繪製圖形，以及遍歷與初始化二維陣列。</li>
+      <li>從執行步數、資源運用、正確程度與適合程度四方面比較算法。</li>
+    </ul>
+  </div>
+
+  <h2>1. 嵌套條件語句</h2>
+  <div class="callout">
+    <span class="label">定義</span>
+    嵌套結構（Nested Structure）是指將一個結構放進另一個結構之內，例如在 if 分支內再放一個 if，或在循環內再放一個循環。
+  </div>
+  <p>多重分支可以用 <code>if-elif-else</code> 撰寫，也可以用嵌套的 <code>if-else</code> 撰寫，兩者完全等價。以下兩段程式運作相同：</p>
+<pre><code># 方式一：if-elif-else（較推薦，較易閱讀）
+if condition1:
+    part1
+elif condition2:
+    part2
+else:
+    else_part
+
+# 方式二：等價的嵌套 if-else
+if condition1:
+    part1
+else:
+    if condition2:
+        part2
+    else:
+        else_part</code></pre>
+
+  <h3>條件語句簡化</h3>
+  <p>若多個條件都會執行相同動作，可用布爾運算符 <code>or</code> 或 <code>and</code> 合併，使算法更簡潔。例如以下偽代碼，<code>X &gt; 10</code> 與 <code>Y &gt; 10</code> 兩種情況都執行 <code>Z ← X + Y</code>：</p>
+<pre><code>如果 X &gt; 10 則
+    Z ← X + Y
+否則 如果 Y &gt; 10 則
+    Z ← X + Y
+否則
+    Z ← Z + 10</code></pre>
+  <p>可用 <code>or</code> 合併成更簡潔的版本：</p>
+<pre><code>如果 X &gt; 10 OR Y &gt; 10 則
+    Z ← X + Y
+否則
+    Z ← Z + 10</code></pre>
+
+  <h2>2. 嵌套循環</h2>
+  <div class="callout">
+    <span class="label">必記</span>
+    內循環體重複的總次數 = 外循環體重複的次數 × 內循環體每次重複的次數。
+  </div>
+  <p>下例外循環使 <code>i</code> 取 0、1，每次都會完整執行內循環一遍使 <code>j</code> 取 0、1、2：</p>
+<pre><code>for i in range(0, 2):     # 外循環：i = 0, 1
+    print(i)
+    for j in range(0, 3): # 內循環：j = 0, 1, 2
+        print(j)</code></pre>
+  <p>追蹤表如下，可見內循環一共執行了 2 × 3 = 6 次：</p>
+  <table>
+    <tr><th>i</th><th>j</th><th>輸出</th></tr>
+    <tr><td>0</td><td>—</td><td>0（i）</td></tr>
+    <tr><td>0</td><td>0</td><td>0（j）</td></tr>
+    <tr><td>0</td><td>1</td><td>1（j）</td></tr>
+    <tr><td>0</td><td>2</td><td>2（j）</td></tr>
+    <tr><td>1</td><td>—</td><td>1（i）</td></tr>
+    <tr><td>1</td><td>0</td><td>0（j）</td></tr>
+    <tr><td>1</td><td>1</td><td>1（j）</td></tr>
+    <tr><td>1</td><td>2</td><td>2（j）</td></tr>
+  </table>
+  <table>
+    <tr><th>嵌套循環範圍</th><th>外循環次數</th><th>內循環次數</th><th>內循環體總次數</th></tr>
+    <tr><td>range(0,2)／range(0,3)</td><td>2</td><td>3</td><td>6</td></tr>
+    <tr><td>range(0,5)／range(0,10)</td><td>5</td><td>10</td><td>50</td></tr>
+    <tr><td>range(0,10)／range(0,5)</td><td>10</td><td>5</td><td>50</td></tr>
+  </table>
+
+  <h3>嵌套循環繪製圖形</h3>
+  <p>嵌套循環常用於逐行逐列輸出圖案。外循環控制行數，內循環控制每行的字符數，每完成一行便輸出換行：</p>
+<pre><code># 繪製 L×L 正方形
+L = int(input())
+for i in range(0, L):           # 外循環：行
+    for j in range(0, L):       # 內循環：每行的列
+        print("*", end="")
+    print()                     # 換行
+# L=5 輸出：
+# *****
+# *****
+# *****
+# *****
+# *****</code></pre>
+<pre><code># 繪製 H 高的直角三角形：第 i 行有 i 個星號
+H = int(input())
+for i in range(1, H+1):
+    for j in range(1, i+1):
+        print("*", end="")
+    print()
+# H=4 輸出：
+# *
+# **
+# ***
+# ****</code></pre>
+
+  <h2>3. 嵌套循環與二維陣列</h2>
+  <p>二維陣列的每一個項目都用 <code>[行][列]</code> 索引存取，因此遍歷二維陣列需要兩重循環：外循環逐行、內循環逐列。</p>
+<pre><code># 計算二維陣列所有項目的總和
+B = [[5,9,6,5,3,4],[2,3,8,2,6,5],[8,3,5,3,9,9]]
+total = 0
+for i in range(0, 3):       # 行
+    for j in range(0, 6):   # 列
+        total = total + B[i][j]
+print(total)</code></pre>
+<pre><code># 建立並初始化 3×6 的二維列表，值為 i*j
+num = []
+for i in range(0, 3):
+    num = num + [[]]            # 新增一行
+    for j in range(0, 6):
+        num[i] = num[i] + [0]   # 初始化為 0
+        num[i][j] = i * j       # 賦值
+# i=0: [0, 0, 0, 0, 0, 0]
+# i=1: [0, 1, 2, 3, 4, 5]
+# i=2: [0, 2, 4, 6, 8, 10]</code></pre>
+  <p>賓果遊戲的判勝同樣是二維陣列遍歷的典型例子：以內循環檢查一列是否全部連上，外循環逐列檢查：</p>
+<pre><code>result = [[False, False, True, False, True],
+          [True, False, True, True, False],
+          [True, True, True, True, True],
+          [False, True, True, False, False],
+          [True, False, False, False, False]]
+win = False
+for i in range(0, 5):
+    row = True
+    for j in range(0, 5):
+        if result[i][j] == False:
+            row = False     # 該列有未連上的格
+    if row == True:
+        win = True          # 整列連上即勝
+print(win)    # True（第 3 列全為 True）</code></pre>
+
+  <h2>4. 綜合應用：找字遊戲</h2>
+  <p>找字遊戲需要在二維字母陣列中橫向搜尋一個目標單詞，運用了三重循環：兩重定位起始格，一重逐字比對：</p>
+<pre><code>puzzle = ["JGJGDDAOYD","IDGFHSPOSA","FGDIOSAFSC",
+          "INTERNETSO","FJKCOSAFSM","DJSGAPAHDP",
+          "HAUSTRFBFU","KDGFUCNSKT","WSJDYCFXDE","ODVFKXJVCR"]
+word = input()    # 例如：INTERNET
+found = False
+for i in range(0, 10):            # 逐行
+    for j in range(0, 10):        # 逐個起始位置
+        if puzzle[i][j] == word[0] and found == False:
+            found = True
+            for k in range(0, len(word)):
+                if j+k >= 10 or word[k] != puzzle[i][j+k]:
+                    found = False    # 超出範圍或字符不符
+print(found)</code></pre>
+
+  <h2>5. 算法比較</h2>
+  <p>解決同一問題往往有多種算法，比較優劣可從四個維度入手：</p>
+  <table>
+    <tr><th>維度</th><th>意義</th></tr>
+    <tr><td>執行步數</td><td>算法需要多少運算步驟，與時間複雜度相關</td></tr>
+    <tr><td>資源運用</td><td>算法佔用多少記憶體，與空間複雜度相關</td></tr>
+    <tr><td>正確程度</td><td>算法能否在所有情況下得出正確結果</td></tr>
+    <tr><td>適合程度</td><td>算法是否切合該問題的實際需要</td></tr>
+  </table>
+  <p>以「找出缺失貨物」為例：貨箱編號 A 至 A+9 缺少一件，從含 9 個元素的陣列 C 中找出缺失編號，可有三種算法：</p>
+<pre><code># 算法 1：理論總和 − 實際總和（步數少、記憶體少，但只能找一個缺失）
+weight = 0
+for i in range(A, A+10):
+    weight = weight + i
+total = 0
+for i in range(0, 9):
+    total = total + C[i]
+print(weight - total)
+
+# 算法 2：逐一比對（嵌套循環約 90 次，慢，但可找多個缺失）
+for i in range(A, A+10):
+    found = False
+    for j in range(0, 9):
+        if C[j] == i:
+            found = True
+    if found == False:
+        print(i)
+
+# 算法 3：用額外陣列標記（無嵌套，較快，但用更多記憶體）
+for i in range(A, A+10):
+    found[i] = False
+for i in range(0, 9):
+    found[C[i]] = True
+for i in range(A, A+10):
+    if found[i] == False:
+        print(i)</code></pre>
+  <table>
+    <tr><th>算法</th><th>執行步數</th><th>記憶體使用</th><th>能否處理多個缺失</th></tr>
+    <tr><td>算法 1</td><td>最少（約 20 次）</td><td>最少</td><td>否</td></tr>
+    <tr><td>算法 2</td><td>最多（約 90 次）</td><td>最少</td><td>是</td></tr>
+    <tr><td>算法 3</td><td>較少（約 30 次）</td><td>較多（額外陣列）</td><td>是</td></tr>
+  </table>
+  <div class="callout">
+    <span class="label">必記</span>
+    算法 3 是「以空間換取時間」的典型例子：用額外記憶體換取更少的執行步數。比較算法時須同時兼顧時間與空間兩方面。
+  </div>
+
+  <div class="callout">
+    <span class="label">常見錯誤</span>
+    嵌套循環的內循環必須正確縮排；二維陣列索引須記住先行後列 <code>[i][j]</code>；計算嵌套循環次數時不要忘記乘以外循環次數。
+  </div>
+
+  <h2>關鍵詞</h2>
+  <p class="keywords">
+    <a href="../reference/glossary-選C.html#nested-structure">嵌套結構</a>
+    <a href="../reference/glossary-選C.html#nested-loop">嵌套循環</a>
+    <a href="../reference/glossary-選C.html#2d-array">二維陣列</a>
+    <a href="../reference/glossary-選C.html#algorithm-comparison">算法比較</a>
+    <a href="../reference/glossary-選C.html#time-complexity">時間複雜度</a>
+    <a href="../reference/glossary-選C.html#space-complexity">空間複雜度</a>
+  </p>
+
+  <section class="quiz">
+    <h2>🧠 即時測驗</h2>
+
+    <div class="q">
+      <div class="stem">外循環 <code>range(0,4)</code> 內含內循環 <code>range(0,5)</code>，內循環體共執行多少次？</div>
+      <button class="opt" data-correct="false">共執行 9 次運算</button>
+      <button class="opt" data-correct="true">共執行 20 次運算</button>
+      <button class="opt" data-correct="false">共執行 5 次運算</button>
+      <button class="opt" data-correct="false">共執行 4 次運算</button>
+      <div class="explain">內循環體總次數 = 外循環次數 × 內循環次數 = 4 × 5 = 20。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">關於嵌套 if-else 與 if-elif-else，哪項陳述正確？</div>
+      <button class="opt" data-correct="true">兩種寫法運作完全等價</button>
+      <button class="opt" data-correct="false">嵌套寫法執行明顯更快</button>
+      <button class="opt" data-correct="false">elif 只能用於整數值</button>
+      <button class="opt" data-correct="false">兩者結果一定不相同</button>
+      <div class="explain">elif 是嵌套 if-else 的簡寫形式，兩者邏輯等價，只是 elif 較易閱讀。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">繪製直角三角形時，「第 i 行印 i 個星號」靠甚麼控制？</div>
+      <button class="opt" data-correct="false">由外循環的列數控制</button>
+      <button class="opt" data-correct="true">由內循環的範圍控制</button>
+      <button class="opt" data-correct="false">由 print 的引數控制</button>
+      <button class="opt" data-correct="false">由輸入的字串控制</button>
+      <div class="explain">內循環 <code>range(1, i+1)</code> 的上限隨外循環的 i 增加，使每行星號數遞增。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">「以空間換取時間」是指哪一種算法取捨？</div>
+      <button class="opt" data-correct="false">減少記憶體並減少步數</button>
+      <button class="opt" data-correct="true">用更多記憶體換更少步數</button>
+      <button class="opt" data-correct="false">用更多步數換更少記憶</button>
+      <button class="opt" data-correct="false">同時增加記憶與步數量</button>
+      <div class="explain">使用額外陣列（更多記憶體）以避免嵌套循環，從而減少執行步數，即以空間換取時間。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">遍歷二維陣列 <code>B[i][j]</code> 時，i 與 j 分別代表甚麼？</div>
+      <button class="opt" data-correct="true">i 是行、j 是列項目</button>
+      <button class="opt" data-correct="false">i 是列、j 是行項目</button>
+      <button class="opt" data-correct="false">兩者都是行的索引值</button>
+      <button class="opt" data-correct="false">兩者都是列的索引值</button>
+      <div class="explain">二維陣列索引先行後列：<code>[i]</code> 是行、<code>[j]</code> 是列，不可混淆。</div>
+    </div>
+  </section>
+
+  <h2>延伸閱讀</h2>
+  <p class="muted">
+    原文細節可閱讀教科書：《明德資訊及通訊科技 — 算法與程式編寫（選修部分 C）》第 3 章；
+    備考重點可參考 ICT Vault 的 <em>選修C3_進階控制結構</em>，並可與必修部分 <em>D2 算法設計一</em>、<em>D3 算法設計二</em> 互相對照。
+  </p>
+
+  <nav class="nav">
+    <a href="./0030-xc2-程式測試和除錯.html">← 選C2 程式測試和除錯</a>
+    <a href="../index.html">課程目錄</a>
+    <a href="./0032-xc4-子程式.html">選C4 子程式 →</a>
+  </nav>
+
+  <div class="ask">💬 有不明白？可以叫「<strong>自學課程agent</strong>」幫你再講深入一點或出多一些練習。</div>
+
+</main>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

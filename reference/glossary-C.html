@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>單元 C 詞彙速查｜ICT 自學課程</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main class="wrap">
+
+  <div class="crumb">ICT 自學課程 · 單元 C 互聯網及其應用 · 詞彙速查</div>
+  <h1>單元 C　詞彙速查表</h1>
+  <p class="muted">本表收錄單元 C（互聯網及其應用，C1–C6）的關鍵詞與定義，全部使用標準書面中文。各課的「關鍵詞」會連結到此表對應的詞條。</p>
+
+  <h2>C1　建網及互聯網基本知識</h2>
+
+  <h3 id="LAN">LAN（局部區域網絡）</h3>
+  <p>Local Area Network，覆蓋家庭、辦公室或學校等較小地理範圍的網絡。各裝置以有線或無線方式<strong>直接連接</strong>，無需經過互聯網服務供應商，設置成本低而數據傳輸速率高。</p>
+
+  <h3 id="WAN">WAN（寬廣區域網絡）</h3>
+  <p>Wide Area Network，由多個 LAN 經<strong>互聯網服務供應商（ISP）</strong>連接而成，覆蓋市鎮、國家以至全球的大範圍網絡。互聯網就是最大的 WAN。LAN 與 WAN 的分別取決於連接方式（是否經 ISP），而非單純的地理大小。</p>
+
+  <h3 id="ISP">ISP（互聯網服務供應商）</h3>
+  <p>Internet Service Provider，向用戶提供互聯網接達服務的公司，負責把用戶的 LAN 連接到互聯網。</p>
+
+  <h3 id="client-server">客戶機－伺服器網絡</h3>
+  <p>由一台或多台伺服器集中管理資源與服務，其他客戶機向伺服器請求服務的網絡架構。優點是較安全、容易管理、資源版本一致、容易備份；缺點是設置成本高、伺服器故障即停止服務、較難維護。</p>
+
+  <h3 id="p2p">對等網絡（P2P）</h3>
+  <p>Peer-to-Peer，網絡中各裝置地位平等，既可提供資源亦可請求資源，無需中央伺服器。優點是成本低、設置簡單、增減裝置靈活；缺點是缺乏集中管理，較不安全，資源版本難以控制。</p>
+
+  <h3 id="server">伺服器</h3>
+  <p>在網絡中提供特定服務的電腦，常見類型包括網頁伺服器、遊戲伺服器、列印伺服器、應用程式伺服器及網域控制伺服器。</p>
+
+  <h3 id="NIC">NIC（網絡介面卡）</h3>
+  <p>Network Interface Card，使裝置能連接網絡的硬件，每張網卡都有唯一的 MAC 位址，用於在區域網絡內識別裝置，運作於數據鏈路層。</p>
+
+  <h3 id="Hub">集線器（Hub）</h3>
+  <p>舊式網絡硬件，會把收到的數據<strong>廣播到所有端口</strong>，運作於實體層。因為所有裝置都會收到數據，安全性較低、效率亦較差。</p>
+
+  <h3 id="Switch">交換器（Switch）</h3>
+  <p>根據裝置的 <strong>MAC 位址</strong>，只把數據轉發給目的地裝置的網絡硬件，運作於數據鏈路層。相比集線器更有效率、更安全。</p>
+
+  <h3 id="Router">路由器（Router）</h3>
+  <p>根據 <strong>IP 位址</strong>在不同網絡之間轉發數據，連接 LAN 與 WAN 的網絡硬件，運作於網絡層。</p>
+
+  <h3 id="Modem">數據機（Modem）</h3>
+  <p>在數碼信號與模擬信號之間互相轉換的裝置，用於把家居網絡連接到 ISP 的線路，運作於實體層。</p>
+
+  <h3 id="WAP">無線存取點（WAP）</h3>
+  <p>Wireless Access Point，提供 Wi-Fi 無線網絡連接的硬件，運作於數據鏈路層。</p>
+
+  <h3 id="bandwidth">頻寬（Bandwidth）</h3>
+  <p>單位時間內可傳輸的數據量，以每秒位元數（bps）量度。頻寬越高，數據傳輸越快；視像會議的品質取決於頻寬。</p>
+
+  <h3 id="ADSL">ADSL（非對稱數位用戶線路）</h3>
+  <p>利用現有電話線提供互聯網接達的技術，下載速度通常快於上傳速度。</p>
+
+  <h2>C2　互聯網協定</h2>
+
+  <h3 id="protocol">協定（Protocol）</h3>
+  <p>網絡裝置之間通訊時共同遵守的規則，確保不同裝置能互相理解和正確傳輸數據。</p>
+
+  <h3 id="TCP-IP">TCP/IP</h3>
+  <p>互聯網的核心通訊協定套件。TCP 負責把數據<strong>分割</strong>成數據包並編號，接收方再<strong>重組</strong>；IP 負責為數據包加上來源及目的地位址，並選擇傳輸<strong>路徑</strong>。</p>
+
+  <h3 id="TCP">TCP（傳輸控制協定）</h3>
+  <p>Transmission Control Protocol，把數據分割成有編號的數據包，並在接收方按編號重新組合，確保數據完整可靠地傳送。</p>
+
+  <h3 id="IP">IP（互聯網協定）</h3>
+  <p>Internet Protocol，為每個數據包加上來源與目的地的 IP 位址，並負責路徑選擇（路由），使數據包能跨越不同網絡到達目的地。</p>
+
+  <h3 id="IP-address">IP 位址</h3>
+  <p>用於識別網絡中各個裝置的數字位址，由 ICANN 統一管理，分為 IPv4 與 IPv6 兩種格式。</p>
+
+  <h3 id="IPv4">IPv4</h3>
+  <p>32 位元的 IP 位址格式，以十進制表示、用點分隔（例如 192.168.1.1），共約 43 億個位址，現已耗盡。</p>
+
+  <h3 id="IPv6">IPv6</h3>
+  <p>128 位元的 IP 位址格式，以十六進制表示、用冒號分隔，提供約 3.4×10³⁸ 個位址。引入的主要原因是 <strong>IPv4 位址已耗盡</strong>。</p>
+
+  <h3 id="MAC-address">MAC 位址</h3>
+  <p>網卡的實體位址，由製造商燒錄，格式為 6 組十六進制數字（例如 41:85:c4:ae:9d:01），用於在區域網絡內識別裝置。</p>
+
+  <h3 id="DNS">DNS（網域名稱系統）</h3>
+  <p>Domain Name System，負責把人類可讀的域名轉換成對應的 IP 位址，這個過程稱為域名解析。若 DNS 故障，仍可直接輸入 IP 位址訪問網站。</p>
+
+  <h3 id="FQDN">FQDN（完整域名）</h3>
+  <p>Fully Qualified Domain Name，由主機名稱、登記名稱、頂級域名等部分組成的完整域名（例如 www.google.com.hk），唯一地標示互聯網上的一台主機。</p>
+
+  <h3 id="TLD">頂級域名（TLD）</h3>
+  <p>Top-Level Domain，域名最右邊的部分，分為通用頂級域名（gTLD，如 .com、.org、.edu）與地區頂級域名（ccTLD，如 .hk、.uk、.jp）。</p>
+
+  <h3 id="URL">URL（劃一資源定位）</h3>
+  <p>Uniform Resource Locator，標示資源在互聯網上的位置，由四個部分組成：網絡協定、完整域名／IP 位址、埠號碼及路徑。</p>
+
+  <h3 id="port">埠號碼（Port Number）</h3>
+  <p>用於識別主機上特定應用程式或服務的編號，例如 HTTP 用 80、HTTPS 用 443、DNS 用 53。省略埠號碼時，瀏覽器會使用預設值。</p>
+
+  <h3 id="HTTP">HTTP</h3>
+  <p>HyperText Transfer Protocol，用於在客戶端與網頁伺服器之間傳輸網頁的協定，預設使用埠 80，數據<strong>不加密</strong>。</p>
+
+  <h3 id="HTTPS">HTTPS</h3>
+  <p>HTTP Secure，在 HTTP 之上加入 SSL/TLS 加密的協定，預設使用埠 443，適用於網上交易等需要保護私人資訊的場合。</p>
+
+  <h3 id="SMTP">SMTP</h3>
+  <p>Simple Mail Transfer Protocol，負責把電郵<strong>發送</strong>到電郵伺服器，以及在電郵伺服器之間傳遞郵件。</p>
+
+  <h3 id="POP3">POP3</h3>
+  <p>Post Office Protocol version 3，把電郵從伺服器<strong>下載</strong>到本機電腦，下載後伺服器預設刪除該郵件。適合固定使用單一裝置的情況。</p>
+
+  <h3 id="IMAP">IMAP</h3>
+  <p>Internet Message Access Protocol，電郵<strong>保留在伺服器</strong>，支援多裝置同步，方便在不同裝置上閱讀與整理同一個信箱。</p>
+
+  <h2>C3　互聯網服務及應用</h2>
+
+  <h3 id="IoT">物聯網（IoT）</h3>
+  <p>Internet of Things，把家用電器、電子裝置、可穿戴技術及車輛等不同物件連接成網絡，使它們共享數據並提供新功能。</p>
+
+  <h3 id="wireless-tech">無線通訊技術</h3>
+  <p>物聯網常用的連接技術，包括 Wi-Fi（中等範圍）、藍牙（約 10 米）、RFID（短至中距離）及 NFC（少於 4 厘米，用於非接觸式支付）。</p>
+
+  <h3 id="NFC">NFC（近場通訊）</h3>
+  <p>Near Field Communication，極短距離（少於 4 厘米）的無線通訊技術，常用於非接觸式支付（如八達通）與裝置間快速配對。</p>
+
+  <h3 id="cloud">雲端服務</h3>
+  <p>把資料儲存在第三方的遠程伺服器，透過互聯網存取，無需自行升級硬件或安裝軟件。三大類型為儲存空間、託管應用程式及虛擬機器。</p>
+
+  <h3 id="smart-city">智慧城市</h3>
+  <p>運用資訊及通訊科技提升城市生活質素的概念，涵蓋智慧經濟、智慧生活、智慧出行、智慧環境、智慧市民及智慧政府六大範疇。</p>
+
+  <h3 id="FTP">FTP（檔案傳輸協定）</h3>
+  <p>File Transfer Protocol，用於在網絡上傳輸大型檔案，預設使用埠 21。</p>
+
+  <h3 id="CRAAP">資訊可信性評估（CRAAP）</h3>
+  <p>評估網上資訊是否可信的五項準則：時效性（Currency）、相關性（Relevance）、權威性（Authority）、準確性（Accuracy）及目的（Purpose）。</p>
+
+  <h3 id="lossy">有損壓縮</h3>
+  <p>刪除人類感官難以察覺的數據以減少檔案大小的壓縮方式，會降低質素且無法完整還原，例如 JPEG、MP3。</p>
+
+  <h3 id="lossless">無損壓縮</h3>
+  <p>不損失任何數據、可完整還原的壓縮方式，壓縮率較低，例如 PNG、WAV、FLAC。</p>
+
+  <h3 id="streaming">串流傳輸（Streaming）</h3>
+  <p>在下載媒體的過程中同時播放，無需等待完整下載。需要穩定的網絡連接，頻寬不足時會出現卡頓。</p>
+
+  <h2>C4　初級網頁創作</h2>
+
+  <h3 id="HTML">HTML（超文本標示語言）</h3>
+  <p>HyperText Markup Language，用於描述網頁<strong>結構和內容</strong>的標示語言（並非編程語言）。HTML 具跨平台特性，只要瀏覽器支援，便能在任何系統正常顯示。</p>
+
+  <h3 id="CSS">CSS（層疊樣式表）</h3>
+  <p>Cascading Style Sheets，用於定義網頁元件外觀樣式（如顏色、字體、排版）的語言，並非編程語言。</p>
+
+  <h3 id="JavaScript">JavaScript</h3>
+  <p>為網頁元件加入動態程式與互動效果的編程語言，是三大網頁核心技術中唯一的編程語言。</p>
+
+  <h3 id="HTML-tag">HTML 標記（Tag）</h3>
+  <p>用角括號包圍的指令（如 &lt;p&gt;、&lt;h1&gt;），用來標示網頁內容的結構，大多成對出現（開始標記與結束標記）。</p>
+
+  <h3 id="hyperlink">超連結（Hyperlink）</h3>
+  <p>用 &lt;a href="..."&gt; 標記建立、可點擊跳轉到其他網頁或資源的連結，是超文本的核心特性。</p>
+
+  <h3 id="alt-text">替代文字（Alt Text）</h3>
+  <p>圖像 &lt;img&gt; 標記的 alt 屬性所提供的文字描述，供讀屏軟件讀出，是無障礙網頁設計的必要元素。</p>
+
+  <h3 id="responsive">響應式網頁設計</h3>
+  <p>Responsive Web Design，根據用戶螢幕大小、平台和方向自動調整網頁排版，確保在任何裝置上都有最佳顯示效果。</p>
+
+  <h3 id="accessibility">無障礙網頁設計</h3>
+  <p>Web Accessibility，讓所有人（包括視障、聽障、肢體殘障人士）都能順利存取網站資訊的設計原則，措施包括替代文字、可調字體、高對比顏色等。</p>
+
+  <h3 id="web-hosting">網頁寄存</h3>
+  <p>把網頁檔案放在連接互聯網的伺服器上，使其他人能透過互聯網瀏覽。可使用商業寄存服務（如 Wix）、自架伺服器或以 FTP 上傳。</p>
+
+  <h2>C5　網絡安全和私隱威脅</h2>
+
+  <h3 id="malware">惡意軟件（Malware）</h3>
+  <p>泛指會損壞電腦功能、竊取數據、取得未授權存取或攻擊網絡的程式，包括病毒、蠕蟲、木馬、間諜軟件、廣告軟件及勒索軟件等。</p>
+
+  <h3 id="virus">電腦病毒（Virus）</h3>
+  <p>必須<strong>依附</strong>於其他可執行檔或文件、需<strong>用戶執行</strong>才會啟動的惡意軟件，能自我複製到同一電腦的其他檔案，主要威脅是破壞或刪除檔案。</p>
+
+  <h3 id="worm">蠕蟲（Worm）</h3>
+  <p><strong>不需依附</strong>任何檔案、能獨立存在並<strong>自動在網絡傳播</strong>的惡意軟件，常透過電郵附件擴散，主要威脅是耗盡網絡資源。</p>
+
+  <h3 id="trojan">木馬程式（Trojan）</h3>
+  <p>偽裝成實用應用程式吸引用戶下載、執行後建立後門讓黑客遠程控制的惡意軟件，<strong>不會自我複製</strong>，這是它與病毒、蠕蟲的主要分別。</p>
+
+  <h3 id="spyware">間諜軟件（Spyware）</h3>
+  <p>善於隱藏、低調竊取個人資料（如密碼、瀏覽記錄）的惡意軟件，本身不具破壞性，常嵌入免費軟件之中。</p>
+
+  <h3 id="adware">廣告軟件（Adware）</h3>
+  <p>強制顯示廣告以獲利的惡意軟件，會干擾用戶體驗，常嵌入免費軟件之中。</p>
+
+  <h3 id="ransomware">勒索軟件（Ransomware）</h3>
+  <p>加密受害者檔案並要求繳付贖金（常為比特幣）才解密的惡意軟件，例如 2017 年的 WannaCry。防範方法包括定期更新系統及定期備份檔案。</p>
+
+  <h3 id="phishing">網絡釣魚（Phishing）</h3>
+  <p>透過偽冒電郵或網站，欺騙用戶透露帳號、密碼、信用卡號碼等個人資料的攻擊手法。可疑寄件人、緊迫語氣與假連結是常見特徵。</p>
+
+  <h3 id="DoS">DoS／DDoS 攻擊</h3>
+  <p>拒絕服務攻擊。DoS 向目標伺服器發送大量請求耗盡其資源，使合法用戶無法使用服務；DDoS 則由多台殭屍電腦同時發動。</p>
+
+  <h3 id="cookie">Cookie</h3>
+  <p>網站儲存在用戶裝置上的小型文字檔案，可用於記錄登入狀態或追蹤瀏覽習慣，後者構成私隱威脅。</p>
+
+  <h2>C6　網絡保安措施</h2>
+
+  <h3 id="antivirus">防毒軟件</h3>
+  <p>掃描電腦資料、偵測並移除惡意軟件的工具，透過比對<strong>病毒識別碼</strong>與病毒數據庫來辨認已知威脅，故需定期更新。分主動式（實時掃描）與被動式（手動掃描）。</p>
+
+  <h3 id="virus-signature">病毒識別碼</h3>
+  <p>Virus Signature，識別已知病毒的特徵碼，作用如同指紋。防毒軟件把檔案與病毒數據庫比對，相符則判定為惡意軟件。</p>
+
+  <h3 id="firewall">防火牆（Firewall）</h3>
+  <p>在電腦或內部網絡與外部網絡之間建立屏障、根據預設規則允許或封鎖網絡流量的保安工具，可依 IP 位址、數據包類型及埠號碼過濾。分軟件型與硬件型。</p>
+
+  <h3 id="AAA">存取控制（AAA）</h3>
+  <p>由認證（Authentication，驗證身份）、授權（Authorisation，授予存取權限）及帳號管理（Accounting，監察存取記錄）三部分組成的存取控制模型。</p>
+
+  <h3 id="VPN">VPN（虛擬私有網絡）</h3>
+  <p>Virtual Private Network，在用戶裝置與 VPN 伺服器之間建立加密「隧道」，保護傳送的數據並隱藏真實 IP 位址。缺點是會降低連線速度。</p>
+
+  <h3 id="WPA2">Wi-Fi 加密協議</h3>
+  <p>保護無線網絡的加密標準，由已過時、易破解的 WEP，演進至使用動態密鑰的 WPA，再到現今主流的 WPA2。</p>
+
+  <h3 id="encryption">加密（Encryption）</h3>
+  <p>把明文（Plaintext）轉換為密文（Ciphertext），使未授權人士無法讀取的過程；反向過程稱為解密（Decryption）。</p>
+
+  <h3 id="symmetric">對稱加密</h3>
+  <p>加密與解密使用<strong>同一把密鑰</strong>的加密方式，速度快，但密鑰傳輸有風險、安全性較低，適合大量數據加密，例如 AES、DES。</p>
+
+  <h3 id="asymmetric">非對稱加密</h3>
+  <p>使用<strong>公鑰加密、私鑰解密</strong>（一對密鑰）的加密方式，速度較慢但安全性較高，因為私鑰不需傳輸，常用於 SSL/TLS 握手與數字簽署，例如 RSA。</p>
+
+  <h3 id="SSL">SSL／TLS</h3>
+  <p>Secure Sockets Layer／Transport Layer Security，在客戶端與伺服器之間建立加密連接的協定，確保數據傳輸的保密性與完整性，是 HTTPS 的基礎。</p>
+
+  <h3 id="digital-signature">數字簽署（Digital Signature）</h3>
+  <p>以發件人的<strong>私鑰</strong>對文件簽署，接收者用其<strong>公鑰</strong>驗證，可確認發件人身份、文件完整性（未被竄改）及不可否認性。</p>
+
+  <h3 id="digital-certificate">SSL 憑證</h3>
+  <p>由受信任的認證機構（CA）簽發、確認網站身份的數字文件，包含持有人資訊、公鑰、有效期、發行機構及 CA 的數字簽署。</p>
+
+  <h3 id="2FA">雙重認證（2FA）</h3>
+  <p>Two-Factor Authentication，要求使用兩種<strong>不同類型</strong>的認證方法（如密碼加手機 OTP），以提高安全性。</p>
+
+  <nav class="nav">
+    <span>&nbsp;</span>
+    <a href="../index.html">課程目錄</a>
+    <span>&nbsp;</span>
+  </nav>
+
+</main>
+</body>
+</html>

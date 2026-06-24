@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>算法設計二｜ICT 自學課程</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main class="wrap">
+
+  <div class="crumb">ICT 自學課程 · 單元 D 計算思維與程式編寫 · 第 17 / 36 課</div>
+  <h1>D3　算法設計（二）</h1>
+
+  <div class="goals">
+    <div class="label">📌 學習重點</div>
+    <ul>
+      <li>掌握追蹤表（Trace Table）的填寫技巧，能追蹤序列、for 循環、while 循環及含選擇結構的算法。</li>
+      <li>認識數據結構與陣列（Array），分清偽代碼索引由 1 起、Python 索引由 0 起。</li>
+      <li>熟記陣列的基本算法：存取、線性檢索、點算、找最大／最小值、排序檢查、加入及刪除項目。</li>
+      <li>認識邏輯錯誤的常見類型及除錯的概念。</li>
+      <li>理解模組化的三大優點：易於理解、便於重複使用、提升開發效率。</li>
+    </ul>
+  </div>
+
+  <h2>1. 追蹤表（Trace Table）</h2>
+  <p>追蹤表是一張記錄各變量在算法執行過程中如何變化的表格。它有助逐步深入理解算法、追蹤變量值及輸入輸出的情況，甚至能協助我們發現程式中的錯處。填寫時，只需更新有改變的變量值，留空沒有變化的格，並劃去被取代的舊值。</p>
+
+  <div class="callout">
+    <span class="label">必記</span>
+    追蹤表的技巧：只記錄<strong>改變了</strong>的變量值；遇到輸出語句時，要在「輸出」欄記下當時的數值。
+  </div>
+
+  <h3>序列算法的追蹤</h3>
+  <p>看以下算法，逐句追蹤 A 與 B 的值：</p>
+  <pre><code>A ← 2
+B ← 5
+A ← B - A
+A ← A * B
+B ← A - B
+輸出 A</code></pre>
+  <table>
+    <tr><th>A</th><th>B</th><th>輸出</th></tr>
+    <tr><td>2</td><td></td><td></td></tr>
+    <tr><td></td><td>5</td><td></td></tr>
+    <tr><td>3</td><td></td><td></td></tr>
+    <tr><td>15</td><td></td><td></td></tr>
+    <tr><td></td><td>10</td><td></td></tr>
+    <tr><td></td><td></td><td>15</td></tr>
+  </table>
+  <p>最終輸出：<strong>15</strong>。</p>
+
+  <h3>for 循環的追蹤</h3>
+  <pre><code>X ← 2
+Y ← 3
+設 i 由 1 至 6
+    X ← X + Y
+    Y ← X - Y
+    輸出 Y</code></pre>
+  <table>
+    <tr><th>i</th><th>X</th><th>Y</th><th>輸出</th></tr>
+    <tr><td>（進入循環前）</td><td>2</td><td>3</td><td></td></tr>
+    <tr><td>1</td><td>5</td><td>2</td><td>2</td></tr>
+    <tr><td>2</td><td>7</td><td>5</td><td>5</td></tr>
+    <tr><td>3</td><td>12</td><td>7</td><td>7</td></tr>
+    <tr><td>4</td><td>19</td><td>12</td><td>12</td></tr>
+    <tr><td>5</td><td>31</td><td>19</td><td>19</td></tr>
+    <tr><td>6</td><td>50</td><td>31</td><td>31</td></tr>
+  </table>
+  <p>輸出序列：2　5　7　12　19　31。</p>
+
+  <h3>while 循環的追蹤</h3>
+  <p>while 循環須在每次重複前判斷條件，所以追蹤表多一欄記錄條件結果。</p>
+  <pre><code>X ← 4
+Y ← 3
+當 Y < 10
+    Y ← X - Y
+    X ← X + Y
+    輸出 X</code></pre>
+  <table>
+    <tr><th>Y &lt; 10</th><th>X</th><th>Y</th><th>輸出 X</th></tr>
+    <tr><td>（進入前）</td><td>4</td><td>3</td><td></td></tr>
+    <tr><td>True</td><td>5</td><td>1</td><td>5</td></tr>
+    <tr><td>True</td><td>9</td><td>4</td><td>9</td></tr>
+    <tr><td>True</td><td>14</td><td>5</td><td>14</td></tr>
+    <tr><td>True</td><td>23</td><td>9</td><td>23</td></tr>
+    <tr><td>True</td><td>37</td><td>14</td><td>37</td></tr>
+    <tr><td><strong>False</strong></td><td></td><td></td><td></td></tr>
+  </table>
+  <p>輸出序列：5　9　14　23　37。當 Y 等於 14、不再小於 10 時，條件為 False，循環結束。</p>
+
+  <h3>含選擇結構的追蹤</h3>
+  <p>當算法內含選擇結構時，追蹤表要同時記錄條件判斷的結果，並只更新被執行的分支。</p>
+  <pre><code>X ← 2
+Y ← 3
+設 i 由 1 至 4
+    如果 i < 3 則
+        X ← X * 2
+        輸出 i
+    否則
+        Y ← Y * 2
+        Z ← X + Y
+輸出 Z</code></pre>
+  <table>
+    <tr><th>i</th><th>i &lt; 3</th><th>X</th><th>Y</th><th>Z</th><th>輸出</th></tr>
+    <tr><td>（進入前）</td><td></td><td>2</td><td>3</td><td></td><td></td></tr>
+    <tr><td>1</td><td>True</td><td>4</td><td></td><td></td><td>1</td></tr>
+    <tr><td>2</td><td>True</td><td>8</td><td></td><td></td><td>2</td></tr>
+    <tr><td>3</td><td>False</td><td></td><td>6</td><td>14</td><td></td></tr>
+    <tr><td>4</td><td>False</td><td></td><td>12</td><td>20</td><td></td></tr>
+    <tr><td>（離開後）</td><td></td><td></td><td></td><td></td><td>20</td></tr>
+  </table>
+  <p>輸出序列：1　2　20。</p>
+
+  <h2>2. 數據結構與陣列（Array）</h2>
+  <p><strong>數據結構</strong>（Data Structure）是整理數據的方式，方便程式運用。<strong>陣列</strong>（Array）是一種線性數據結構，把一組<strong>同類型</strong>的數據有次序地儲存在一連續的變量中。陣列中每個位置都有一個編號，稱為<strong>索引</strong>（Index）。</p>
+
+  <pre><code>age[] ← [8, 21, 16, 55, 80, 28, 49, 52, 17, 25]</code></pre>
+  <table>
+    <tr><th>索引</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr>
+    <tr><td>age[]</td><td>8</td><td>21</td><td>16</td><td>55</td><td>80</td><td>28</td><td>49</td><td>52</td><td>17</td><td>25</td></tr>
+  </table>
+  <p>例如 <code>age[1]</code> 是 8、<code>age[6]</code> 是 28。</p>
+
+  <div class="callout">
+    <span class="label">必記</span>
+    偽代碼陣列的索引由 <strong>1</strong> 開始；Python 列表的索引由 <strong>0</strong> 開始（<code>age[0]</code> 才是第一個項目）。這是最常見的錯誤來源。
+  </div>
+
+  <h2>3. 陣列的基本算法</h2>
+
+  <h3>A. 存取陣列項目</h3>
+  <pre><code>age[3] ← 16              # 賦值
+age[9] ← age[3] + 1      # 計算後賦值
+設 i 由 1 至 10
+    num[i] ← i * 10      # 用循環逐一賦值</code></pre>
+
+  <h3>B. 線性檢索（Linear Search）</h3>
+  <p>線性檢索由第一個索引開始逐一搜尋，直至到達最後一個索引或找到目標值為止。以下用 for 循環檢查目標值是否存在：</p>
+  <pre><code>輸入 target
+found ← False
+設 i 由 1 至 10
+    如果 target = height[i]
+        found ← True
+輸出 found</code></pre>
+  <p>若要找出目標值的索引，並在找到後立即停止，可改用 while 循環：</p>
+  <pre><code>輸入 target
+found ← False
+index ← -1
+i ← 1
+當 i <= 10 AND found = False
+    如果 target = height[i]
+        found ← True
+        index ← i
+    i ← i + 1
+輸出 index</code></pre>
+  <div class="callout">
+    <span class="label">旗標 Flag</span>
+    變量 <code>found</code> 是一個<strong>旗標</strong>（Flag），初始設為 False，找到目標後改為 True。旗標應使用布爾（Boolean）數據類型，既清晰又節省記憶體。
+  </div>
+
+  <h3>C. 點算項目（Count）</h3>
+  <p>逐一檢查每個項目，符合條件就把計數器加一。</p>
+  <pre><code>輸入 bound
+count ← 0
+設 k 由 1 至 10
+    如果 height[k] > bound
+        count ← count + 1
+輸出 count</code></pre>
+
+  <h3>D. 找最大值 / 最小值（打擂台法）</h3>
+  <p>先假設第一個項目為最大值，再逐一比較；遇到更大的就更新。這種方法稱為「打擂台法」。</p>
+  <pre><code>tallest ← height[1]
+設 i 由 2 至 10
+    如果 height[i] > tallest
+        tallest ← height[i]
+輸出 tallest</code></pre>
+  <p>若要找最小值，只需把條件改為 <code>height[i] < shortest</code>，並先把 shortest 設為第一個項目。</p>
+
+  <h3>E. 檢查陣列是否已排序</h3>
+  <p>檢查是否由小至大排列，只要相鄰兩項出現前大後小，就不是已排序。</p>
+  <pre><code>sorted_list ← True
+設 i 由 1 至 9
+    如果 height[i] > height[i+1]
+        sorted_list ← False
+輸出 sorted_list</code></pre>
+  <p>改用 while 循環的版本，一旦發現排序錯誤即可停止，效率更高：</p>
+  <pre><code>sorted_list ← True
+i ← 1
+當 i <= 9 AND sorted_list = True
+    如果 height[i] > height[i+1]
+        sorted_list ← False
+    i ← i + 1
+輸出 sorted_list</code></pre>
+
+  <h3>F. 刪除陣列項目</h3>
+  <p>刪除索引 P 的項目時，要把 P 後面的項目逐一往前移，最後把陣列大小減一。</p>
+  <pre><code>L ← 10           # L = 陣列大小
+輸入 P
+設 i 由 P 至 L-1
+    height[i] ← height[i+1]
+L ← L - 1</code></pre>
+  <div class="callout">
+    <span class="label">必記</span>
+    刪除項目時 for 循環的範圍是「由 P <strong>至 L-1</strong>」，不是至 L；否則會存取不存在的 <code>height[L+1]</code>，造成執行時錯誤。
+  </div>
+
+  <h3>G. 加入陣列項目</h3>
+  <p>在索引 P 加入新項目 H 時，要把 P 起的項目逐一往後移，騰出空位。移動次序必須由後向前（遞減）。</p>
+  <pre><code>L ← 9            # L = 陣列當前大小
+輸入 H, P
+L ← L + 1
+設 i 由 L 下至 P+1
+    height[i] ← height[i-1]
+height[P] ← H</code></pre>
+  <div class="callout">
+    <span class="label">常見錯誤</span>
+    加入項目時 for 循環必須<strong>遞減</strong>（由 L 下至 P+1）。若改為遞增，會把同一個值不斷往後覆蓋，使後面所有項目都變成同一數值。
+  </div>
+
+  <h2>4. 邏輯錯誤（Logic Error）</h2>
+  <p>邏輯錯誤指程式雖然能順利執行，但結果不正確。<strong>除錯</strong>（Debugging）就是找出並糾正程式錯誤的步驟。常見的邏輯錯誤如下：</p>
+  <table>
+    <tr><th>類型</th><th>例子</th><th>糾正方法</th></tr>
+    <tr><td>運算符用錯</td><td>應用 &gt; 卻用了 &gt;=</td><td>仔細檢查條件邊界</td></tr>
+    <tr><td>語句缺漏</td><td>忘記在循環內更新計數器</td><td>補上缺少的語句</td></tr>
+    <tr><td>序列出錯</td><td>先賦值才比較，次序顛倒</td><td>調整語句順序</td></tr>
+    <tr><td>循環類型選錯</td><td>應用後測循環卻用前測</td><td>分析是否需執行一次</td></tr>
+    <tr><td>無限循環出現</td><td>寫了 i ← i - 1 而非加一</td><td>確保條件最終不成立</td></tr>
+    <tr><td>嵌套條件次序錯</td><td>先判斷小範圍的條件</td><td>由大到小排列各條件</td></tr>
+  </table>
+  <p>例如以下查找最小值的算法，循環條件寫成 <code>k < N</code>，使最後一個項目 <code>AR[N]</code> 永遠不會被比較，這就是邏輯錯誤；應改為 <code>k <= N</code>。</p>
+
+  <h2>5. 模組化（Modularity）</h2>
+  <p>模組化是把程式或算法分拆成獨立而較易處理的<strong>模組</strong>（module）。在流程圖中，調用模組以帶有雙豎線的矩形表示。模組化有三大優點：</p>
+  <table>
+    <tr><th>優點</th><th>說明</th></tr>
+    <tr><td>易於理解</td><td>主程式更簡潔，每個模組有清晰目的</td></tr>
+    <tr><td>便於重複使用</td><td>同一模組可在不同地方重用，節省時間</td></tr>
+    <tr><td>提升開發效率</td><td>模組可獨立開發及測試，有利分工協作</td></tr>
+  </table>
+  <div class="callout">
+    <span class="label">延伸</span>
+    應用程式界面（API，Application Programming Interface）正是模組化系統設計的實例：把功能封裝成模組，供其他程式調用。
+  </div>
+
+  <h2>關鍵詞</h2>
+  <p class="keywords">
+    <a href="../reference/glossary-D.html#trace-table">追蹤表</a>
+    <a href="../reference/glossary-D.html#data-structure">數據結構</a>
+    <a href="../reference/glossary-D.html#array">陣列</a>
+    <a href="../reference/glossary-D.html#index">索引</a>
+    <a href="../reference/glossary-D.html#linear-search">線性檢索</a>
+    <a href="../reference/glossary-D.html#flag">旗標</a>
+    <a href="../reference/glossary-D.html#logic-error">邏輯錯誤</a>
+    <a href="../reference/glossary-D.html#debugging">除錯</a>
+    <a href="../reference/glossary-D.html#modularity">模組化</a>
+  </p>
+
+  <section class="quiz">
+    <h2>🧠 即時測驗</h2>
+
+    <div class="q">
+      <div class="stem">填寫追蹤表時，正確的做法是？</div>
+      <button class="opt" data-correct="false">每一行都重抄全部變量</button>
+      <button class="opt" data-correct="true">只更新有改變的變量值</button>
+      <button class="opt" data-correct="false">只記錄最後一行的結果</button>
+      <button class="opt" data-correct="false">只記錄輸入過的變量值</button>
+      <div class="explain">追蹤表只需更新有改變的變量值，留空不變的格，並在輸出語句時記下當時的數值。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">在偽代碼中，陣列的第一個項目對應哪個索引？</div>
+      <button class="opt" data-correct="true">索引由 1 起算</button>
+      <button class="opt" data-correct="false">索引由 0 起算</button>
+      <button class="opt" data-correct="false">索引由 2 起算</button>
+      <button class="opt" data-correct="false">索引由 9 起算</button>
+      <div class="explain">偽代碼陣列索引由 1 開始，Python 列表索引則由 0 開始，這是常見的混淆點。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">用「打擂台法」找陣列最大值時，第一步應該怎樣做？</div>
+      <button class="opt" data-correct="false">把最大值預設為零值</button>
+      <button class="opt" data-correct="true">把首項預設為最大值</button>
+      <button class="opt" data-correct="false">先把陣列排好次序</button>
+      <button class="opt" data-correct="false">先把末項預設為零</button>
+      <div class="explain">打擂台法先假設第一個項目為最大值，再由第二個項目起逐一比較和更新。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">在陣列中加入新項目時，移動項目的 for 循環方向應該是？</div>
+      <button class="opt" data-correct="false">遞增由前移到後方</button>
+      <button class="opt" data-correct="true">遞減由後移到前方</button>
+      <button class="opt" data-correct="false">隨機選擇任一方向</button>
+      <button class="opt" data-correct="false">不需要移動任何項目</button>
+      <div class="explain">加入項目要由後向前（遞減）移動；若遞增會把同一值不斷覆蓋，使後面項目全變相同。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">程式能執行，但輸出的結果不正確，這屬於哪種錯誤？</div>
+      <button class="opt" data-correct="false">屬於語法的錯誤</button>
+      <button class="opt" data-correct="true">屬於邏輯的錯誤</button>
+      <button class="opt" data-correct="false">屬於執行時錯誤</button>
+      <button class="opt" data-correct="false">屬於編譯的錯誤</button>
+      <div class="explain">邏輯錯誤指程式能執行但結果不正確；除錯就是找出並糾正這類錯誤的步驟。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">以下哪一項不是模組化的優點？</div>
+      <button class="opt" data-correct="false">使程式較易於理解</button>
+      <button class="opt" data-correct="false">模組可以重複使用</button>
+      <button class="opt" data-correct="true">保證程式不會出錯</button>
+      <button class="opt" data-correct="false">便於分工提升效率</button>
+      <div class="explain">模組化有助理解、重用和提升效率，但並不能保證程式不出錯，錯誤仍需測試及除錯。</div>
+    </div>
+
+  </section>
+
+  <h2>延伸閱讀</h2>
+  <p class="muted">
+    原文細節可閱讀教科書：《明德資訊及通訊科技 — 計算思維與程式編寫（必修部分 D1）》第 3 章；
+    備考重點可參考 ICT Vault 的 <em>D3_算法設計二</em> 源頁。
+  </p>
+
+  <nav class="nav">
+    <a href="./0016-d2-算法設計一.html">← 上一課：D2 算法設計一</a>
+    <a href="../index.html">課程目錄</a>
+    <a href="./0018-d4-Python編程入門.html">下一課：D4 Python 編程入門 →</a>
+  </nav>
+
+  <div class="ask">💬 有不明白？可以叫「<strong>自學課程agent</strong>」幫你再講深入一點或出多些練習。</div>
+
+</main>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

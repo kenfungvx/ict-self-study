@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>電腦軟件｜ICT 自學課程</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main class="wrap">
+
+  <div class="crumb">ICT 自學課程 · 單元 B 電腦系統基礎 · 第 8 / 36 課</div>
+  <h1>B3　電腦軟件</h1>
+
+  <div class="goals">
+    <div class="label">📌 學習重點</div>
+    <ul>
+      <li>分清系統軟件與應用軟件，理解硬件、軟件與用戶之間的層級關係。</li>
+      <li>掌握操作系統的主要功能、操作系統的分類，以及常見操作系統的特性。</li>
+      <li>認識各種實用程式（如病毒偵測、防火牆、磁碟重組、備份）和驅動程式的作用。</li>
+      <li>掌握應用軟件四大類別：生產力、通訊、媒體開發及教育軟件。</li>
+      <li>比較五種電腦運作方式：成批工件處理、實時處理、並行式處理、分布式處理及虛擬化。</li>
+    </ul>
+  </div>
+
+  <h2>電腦系統：硬件、軟件與用戶</h2>
+  <p>一個<strong>電腦系統</strong>包括<strong>硬件</strong>（實體部分）和<strong>軟件</strong>（數據或指令，用來協助電腦完成特定工作）。三者之間有清晰的層級關係：用戶使用應用軟件，應用軟件在系統軟件提供的平台上運作，系統軟件則控制硬件。可以用文字流程圖表示：</p>
+  <pre><code>用戶  →  應用軟件（例：Microsoft Word）
+        →  系統軟件（例：Microsoft Windows）
+        →  硬件（例：CPU、顯示器）</code></pre>
+  <p>軟件按功能分為兩大類：<strong>系統軟件</strong>負責控制硬件運作並為應用軟件提供平台；<strong>應用軟件</strong>則讓用戶進行特定工作。</p>
+  <table>
+    <tr><th>屬性</th><th>系統軟件</th><th>應用軟件</th></tr>
+    <tr><td>例子</td><td>Microsoft Windows、macOS</td><td>Microsoft Excel、Adobe Photoshop</td></tr>
+    <tr><td>用途</td><td>控制硬件運作</td><td>讓用戶進行特定工作</td></tr>
+    <tr><td>相依性</td><td>管理系統資源，為應用軟件提供平台</td><td>在系統軟件提供的平台上運作</td></tr>
+    <tr><td>程式語言</td><td>通常以低階語言編寫</td><td>通常以高階語言編寫</td></tr>
+  </table>
+  <div class="callout">
+    <span class="label">必記</span>
+    系統軟件控制硬件、為應用軟件提供平台、通常以低階語言編寫；應用軟件在平台上運作、處理特定工作、通常以高階語言編寫。
+  </div>
+
+  <h2>系統軟件</h2>
+  <p>系統軟件主要包括三類：操作系統、實用程式和驅動程式。</p>
+
+  <h3>A　操作系統（Operating System, OS）</h3>
+  <p><strong>操作系統（OS）</strong>控制硬件運作，並與驅動程式和應用軟件互動，是電腦最核心的系統軟件。操作系統有以下主要功能：</p>
+  <table>
+    <tr><th>功能</th><th>描述</th></tr>
+    <tr><td>處理程序管理</td><td>安排 CPU 要執行的處理程序，或取消處理程序</td></tr>
+    <tr><td>記憶體管理</td><td>為處理程序分配 RAM 記憶體</td></tr>
+    <tr><td>周邊設備管理</td><td>藉驅動程式控制周邊設備的輸入和輸出</td></tr>
+    <tr><td>檔案系統管理</td><td>建立檔案系統以整理資料夾和檔案</td></tr>
+    <tr><td>硬碟管理</td><td>控制檔案如何實體儲存於輔助儲存設備，包括格式化（刪去所有數據）及分區（分成多個部分）</td></tr>
+    <tr><td>用戶界面</td><td>於屏幕展示資訊，讓用戶與電腦互動</td></tr>
+    <tr><td>用戶管理</td><td>建立帳戶、提供保安、管理密碼和存取權限</td></tr>
+    <tr><td>多工處理</td><td>現時大部分操作系統都支援多工處理</td></tr>
+  </table>
+  <div class="callout">
+    <span class="label">必記</span>
+    操作系統八大功能：處理程序管理、記憶體管理、周邊設備管理、檔案系統管理、硬碟管理、用戶界面、用戶管理、多工處理。操作系統必須有某種用戶界面，但不一定是 GUI；數據庫管理不是操作系統的功能。
+  </div>
+
+  <h4>操作系統的分類</h4>
+  <p>操作系統可按三個角度分類。第一，按可同時使用的用戶數目：</p>
+  <table>
+    <tr><th>種類</th><th>描述</th></tr>
+    <tr><td>單用戶操作系統</td><td>每次只容許一個用戶使用（可設多個帳戶）</td></tr>
+    <tr><td>多用戶操作系統</td><td>容許多於一個用戶同時使用，並為不同用戶安排系統資源</td></tr>
+  </table>
+  <p>第二，按用途：</p>
+  <table>
+    <tr><th>種類</th><th>描述</th><th>例子</th></tr>
+    <tr><td>桌上電腦操作系統</td><td>用於桌上電腦和手提電腦，硬件和軟件兼容性高，通常為單用戶</td><td>Microsoft Windows</td></tr>
+    <tr><td>流動設備操作系統</td><td>用於平板電腦、智能電話、智能手錶，有更多硬件最佳化（如延長電池壽命），通常為單用戶</td><td>iOS、Android</td></tr>
+    <tr><td>網絡操作系統</td><td>用於伺服器，提供檔案分享、網頁寄存、數據庫管理等服務，通常為多用戶</td><td>Linux</td></tr>
+  </table>
+  <p>第三，按用戶界面，分為圖形用戶界面和命令行界面：</p>
+  <table>
+    <tr><th>屬性</th><th>圖形用戶界面（GUI）</th><th>命令行界面（CLI）</th></tr>
+    <tr><td>易用性</td><td>較易（適合新手）</td><td>較難（需學習指令）</td></tr>
+    <tr><td>所需資源</td><td>較多</td><td>較少</td></tr>
+    <tr><td>運作速度</td><td>較慢</td><td>較快</td></tr>
+    <tr><td>靈活性</td><td>較低</td><td>較高（適合有經驗者）</td></tr>
+    <tr><td>輸入設備</td><td>鍵盤加定點設備</td><td>只需鍵盤</td></tr>
+  </table>
+  <p>GUI 以視窗、圖示、選單、按鈕等圖形元素呈現，可用多媒體展示，對新用戶較易明白；CLI 則以一系列特定文字指令操作，佔用資源較少，對有經驗的用戶更靈活有效率。常見操作系統的特性如下：</p>
+  <table>
+    <tr><th>操作系統</th><th>用途</th><th>界面</th><th>開發者</th></tr>
+    <tr><td>Microsoft Windows</td><td>主要為桌上電腦操作系統</td><td>主要為 GUI</td><td>微軟</td></tr>
+    <tr><td>Apple macOS</td><td>桌上電腦操作系統</td><td>主要為 GUI</td><td>蘋果</td></tr>
+    <tr><td>Android</td><td>流動設備操作系統</td><td>主要為 GUI</td><td>開放源碼（以 Linux 為基礎）</td></tr>
+    <tr><td>iOS</td><td>流動設備操作系統</td><td>主要為 GUI</td><td>蘋果（並非開放源碼）</td></tr>
+    <tr><td>Linux</td><td>主要為網絡操作系統</td><td>支援 CLI，部分版本支援 GUI</td><td>開放源碼</td></tr>
+  </table>
+  <div class="callout">
+    <span class="label">常見錯誤</span>
+    GUI 不是操作系統的必備功能（CLI 是另一種用戶界面）；iOS 並非開放源碼（由蘋果擁有）；部分 Linux 版本（如 Ubuntu）支援 GUI，並非所有 Linux 都只有 CLI。
+  </div>
+
+  <h3>B　實用程式（Utility Programs）</h3>
+  <p><strong>實用程式</strong>是維護電腦系統並改善其效率的軟件，通常伴隨操作系統而來，亦有由第三方提供。常見的實用程式如下：</p>
+  <table>
+    <tr><th>實用程式</th><th>例子</th><th>功能</th></tr>
+    <tr><td>檔案管理程式</td><td>macOS Finder</td><td>展示、新增、複製或刪除檔案</td></tr>
+    <tr><td>系統監察軟件</td><td>Windows 工作管理員</td><td>監察運行中的處理程序，顯示 CPU 用量、記憶體用量、網絡流量，可中止無回應的處理程序</td></tr>
+    <tr><td>病毒偵測程式</td><td>Avast Antivirus</td><td>檢查並剷除電腦病毒，須時常更新以獲取最新資訊</td></tr>
+    <tr><td>防火牆軟件</td><td>macOS 防火牆</td><td>監察網絡流量，保護電腦免受網絡病毒侵害</td></tr>
+    <tr><td>數據壓縮程式</td><td>7zip</td><td>壓縮和解壓縮檔案，壓縮格式包括 zip、rar、7z</td></tr>
+    <tr><td>磁碟重組軟件</td><td>Windows 磁碟機最佳化程式</td><td>重新分配儲存設備的檔案位置，提升數據存取速度和儲存效率</td></tr>
+    <tr><td>備份軟件</td><td>macOS Time Machine</td><td>建立檔案和系統設定的備份，可復原至先前狀態</td></tr>
+    <tr><td>解除安裝程式</td><td>Windows 解除安裝程式</td><td>顯示電腦已安裝的軟件，並解除安裝特定軟件</td></tr>
+  </table>
+  <p><strong>碎片化（Fragmentation）</strong>是指檔案系統長時間使用後，大量檔案被建立、編輯及刪除，導致檔案以零散數據段的形式儲存，降低數據存取效率。<strong>磁碟重組（Defragmentation）</strong>則重新整理儲存設備中的數據，使數據段連續，達致更高的數據存取速度。文字流程圖如下：</p>
+  <pre><code>碎片化的儲存（數據分散）  —— 磁碟重組後 ——  重組後的儲存（數據連續）</code></pre>
+  <div class="callout">
+    <span class="label">常見錯誤</span>
+    SSD 一般不需要磁碟重組。SSD 不用移動部件存取數據，碎片化很少影響其高速存取；磁碟重組反而會因不必要地寫入而令 SSD 損耗（SSD 有寫入次數限制）。此外，磁碟重組不會騰出儲存空間，只重排數據段而不刪除數據。
+  </div>
+  <p>使用數據壓縮的好處包括：檔案變小後傳輸更容易；資料夾結構保持不變，解壓縮後立刻還原；壓縮檔還可受密碼保護。</p>
+
+  <h3>C　驅動程式（Driver）</h3>
+  <p><strong>驅動程式</strong>把請求翻譯成機器層面的指令，以控制周邊設備。每個驅動程式為特定操作系統而設計，令該系統可控制特定周邊設備，例如以不同驅動程式分別控制鍵盤、滑鼠和揚聲器。部分驅動程式支援<strong>熱插拔</strong>，使我們可在電腦運作時插入或切換設備。取得驅動程式有三種方法：</p>
+  <ol>
+    <li>已內置於操作系統（如滑鼠驅動程式，無須手動安裝）。</li>
+    <li>從設備生產商的網站下載。</li>
+    <li>儲存於伴隨設備的安裝光碟或 USB 快閃記憶體。</li>
+  </ol>
+  <div class="callout">
+    <span class="label">常見錯誤</span>
+    並非所有驅動程式都需要手動安裝，有些已內置於操作系統。
+  </div>
+
+  <h2>應用軟件（Application Software）</h2>
+  <p><strong>應用軟件</strong>讓用戶進行特定工作，在系統軟件提供的平台上運作，可分為四大類別。</p>
+
+  <h3>A　生產力軟件（Productivity Software）</h3>
+  <p><strong>生產力軟件</strong>目的為提升工作生產力，用來產生、分析或展示資訊。</p>
+  <table>
+    <tr><th>種類</th><th>功能</th><th>例子</th></tr>
+    <tr><td>文書處理器</td><td>編輯文件並套用文字格式</td><td>Microsoft Word、OpenOffice Writer</td></tr>
+    <tr><td>試算表軟件</td><td>計算公式並製作圖表作數據分析</td><td>Microsoft Excel、OpenOffice Calc</td></tr>
+    <tr><td>簡報軟件</td><td>製作匯報用的投影片</td><td>Microsoft PowerPoint、OpenOffice Impress</td></tr>
+    <tr><td>數據庫管理系統（DBMS）</td><td>定義並整理數據庫</td><td>Microsoft Access、OpenOffice Base</td></tr>
+  </table>
+  <p>不同種類的生產力軟件常以套裝形式發行，稱為<strong>辦公室套件（Office Suite）</strong>，它們有相似的用戶界面，設計上方便彼此互動，傳輸數據時只有少量數據損失。</p>
+
+  <h3>B　通訊軟件（Communication Software）</h3>
+  <p><strong>通訊軟件</strong>經由網絡於用戶之間交換資訊，方便用戶溝通。</p>
+  <table>
+    <tr><th>種類</th><th>功能</th><th>例子</th></tr>
+    <tr><td>網絡瀏覽器</td><td>瀏覽互聯網並與它互動</td><td>Google Chrome、Firefox、Safari</td></tr>
+    <tr><td>電子郵件用戶端</td><td>發送、接收和管理電郵</td><td>Microsoft Outlook、Thunderbird</td></tr>
+    <tr><td>即時通訊應用程式</td><td>發送、接收和管理實時訊息</td><td>WhatsApp、WeChat、Signal</td></tr>
+    <tr><td>網上會議軟件</td><td>舉辦實時會議，遙距連接多方</td><td>Zoom、Google Meet</td></tr>
+    <tr><td>檔案分享軟件</td><td>經互聯網傳輸並接收程式和多媒體內容</td><td>FileZilla、BitTorrent</td></tr>
+  </table>
+
+  <h3>C　媒體開發軟件（Media Development Software）</h3>
+  <p><strong>媒體開發軟件</strong>用來建立或編輯多媒體檔案。</p>
+  <table>
+    <tr><th>種類</th><th>例子</th></tr>
+    <tr><td>圖像編輯軟件</td><td>Paint.NET、Adobe Photoshop、Inkscape、Adobe Illustrator</td></tr>
+    <tr><td>音訊編輯軟件</td><td>Audacity、Adobe Audition</td></tr>
+    <tr><td>影片編輯軟件</td><td>會聲會影、Adobe Premiere</td></tr>
+  </table>
+
+  <h3>D　教育軟件（Educational Software）</h3>
+  <p><strong>教育軟件</strong>用來獲取知識、增加學習效能，或輔助教育工作者教導學生。</p>
+  <table>
+    <tr><th>種類</th><th>功能</th><th>例子</th></tr>
+    <tr><td>百科全書軟件</td><td>取得不同主題的基本知識</td><td>維基百科、大英百科全書</td></tr>
+    <tr><td>字典軟件</td><td>學習語言的字詞意思</td><td>牛津英漢辭書</td></tr>
+    <tr><td>科學計算機</td><td>計算數學算式，解決科學問題</td><td>WolframAlpha、Microsoft Math Solver</td></tr>
+    <tr><td>學習管理系統（LMS）</td><td>管理學習進度，供學生學習和溫習</td><td>Moodle、Edmodo、Google Classroom</td></tr>
+  </table>
+
+  <h2>運作方式（Mode of Operation）</h2>
+  <p>不同電腦有不同<strong>運作方式</strong>，可按「何時處理」和「如何處理」劃分為五種。</p>
+
+  <h3>A　成批工件處理（Batch Processing）</h3>
+  <p><strong>成批工件處理</strong>收集數據後不會即時處理，而是每隔一段特定時間作成批處理。優點是程序可編排至深夜處理，善用閒置的系統資源；可一次過處理大量類似的數據；因不須即時應答，設置和運作成本相對較低。例子包括銀行在非繁忙時間（清晨）製作月結單和進行自動轉賬、定期數據備份、學業成績表印刷。</p>
+
+  <h3>B　實時處理（Real-Time Processing）</h3>
+  <p><strong>實時處理</strong>一旦接收數據就馬上處理，使用戶得到最貼近現況的即時應答，因此需要強大的運算能力和主記憶體。例子包括自動櫃員機（ATM）交易、自動駕駛系統、餐廳預約系統、網上遊戲、網上購票系統。</p>
+  <div class="callout">
+    <span class="label">必記</span>
+    判斷使用成批還是實時處理的關鍵：需要即時回應的選實時處理；可定期處理而不須即時回應的選成批工件處理。
+  </div>
+
+  <h3>C　並行式處理（Parallel Processing）</h3>
+  <p><strong>並行式處理</strong>通常包含多個處理器，記憶體可供這些處理器共用。系統可以分配不同工作予每個處理器（多工處理），也可以將一項工作分為多個部分分配予每個處理器（加快單一工作）。</p>
+  <div class="callout">
+    <span class="label">常見錯誤</span>
+    有些工作就像接力賽，雖然可分成多個部分，但這些部分須以特定次序進行，這種情況下不能得益於並行式處理。
+  </div>
+
+  <h3>D　分布式處理（Distributed Processing）</h3>
+  <p><strong>分布式處理</strong>包含一個高速網絡和多部電腦，由一個程式或一部電腦負責管理電腦之間的互動。它的可擴縮性高（可按需要增減電腦數目），各電腦各有自己的記憶體，記憶體並不共用。並行式處理與分布式處理的分別如下：</p>
+  <table>
+    <tr><th>屬性</th><th>並行式處理</th><th>分布式處理</th></tr>
+    <tr><td>執行主體</td><td>多個處理器</td><td>多部電腦</td></tr>
+    <tr><td>記憶體</td><td>共用</td><td>不共用</td></tr>
+    <tr><td>連接</td><td>不需網絡</td><td>需要高速網絡</td></tr>
+    <tr><td>可擴縮性</td><td>較低</td><td>較高</td></tr>
+  </table>
+  <div class="callout">
+    <span class="label">必記</span>
+    並行式處理用多個處理器、記憶體共用、不需網絡；分布式處理用多部電腦、記憶體不共用、需要高速網絡。
+  </div>
+
+  <h3>E　虛擬化（Virtualisation）</h3>
+  <p><strong>虛擬化</strong>借助實用程式把電腦硬件分成多個虛擬部分，建立<strong>虛擬機器（Virtual Machine）</strong>。虛擬機器可如同獨立電腦般運作，因此可運行與主電腦不同的操作系統，也可安裝與主電腦操作系統不兼容的軟件。其優點是令電腦更靈活，並節省購買實體硬件設備的成本。常用工具有 Oracle VM VirtualBox、Windows Virtual PC。</p>
+  <p>五種運作方式總結比較如下：</p>
+  <table>
+    <tr><th>運作方式</th><th>何時處理</th><th>如何處理</th><th>例子</th></tr>
+    <tr><td>成批工件處理</td><td>每隔一段時間</td><td>成批</td><td>月結單、備份</td></tr>
+    <tr><td>實時處理</td><td>即時</td><td>個別</td><td>ATM、訂票系統</td></tr>
+    <tr><td>並行式處理</td><td>即時</td><td>多個處理器同時</td><td>影片渲染</td></tr>
+    <tr><td>分布式處理</td><td>即時</td><td>多部電腦經網絡</td><td>電影特效渲染</td></tr>
+    <tr><td>虛擬化</td><td>不適用</td><td>虛擬機器</td><td>運行不兼容的軟件</td></tr>
+  </table>
+
+  <h2>關鍵詞</h2>
+  <p class="keywords">
+    <a href="../reference/glossary-B.html#computer-system">電腦系統</a>
+    <a href="../reference/glossary-B.html#system-software">系統軟件</a>
+    <a href="../reference/glossary-B.html#application-software">應用軟件</a>
+    <a href="../reference/glossary-B.html#os">操作系統</a>
+    <a href="../reference/glossary-B.html#gui">GUI</a>
+    <a href="../reference/glossary-B.html#cli">CLI</a>
+    <a href="../reference/glossary-B.html#utility">實用程式</a>
+    <a href="../reference/glossary-B.html#defragmentation">磁碟重組</a>
+    <a href="../reference/glossary-B.html#driver">驅動程式</a>
+    <a href="../reference/glossary-B.html#productivity-software">生產力軟件</a>
+    <a href="../reference/glossary-B.html#communication-software">通訊軟件</a>
+    <a href="../reference/glossary-B.html#media-software">媒體開發軟件</a>
+    <a href="../reference/glossary-B.html#educational-software">教育軟件</a>
+    <a href="../reference/glossary-B.html#batch-processing">成批工件處理</a>
+    <a href="../reference/glossary-B.html#real-time">實時處理</a>
+    <a href="../reference/glossary-B.html#parallel-processing">並行式處理</a>
+    <a href="../reference/glossary-B.html#distributed-processing">分布式處理</a>
+    <a href="../reference/glossary-B.html#virtualisation">虛擬化</a>
+  </p>
+
+  <section class="quiz">
+    <h2>🧠 即時測驗</h2>
+
+    <div class="q">
+      <div class="stem">下列哪一項屬於系統軟件而非應用軟件？</div>
+      <button class="opt" data-correct="false">Microsoft Excel 試算表</button>
+      <button class="opt" data-correct="true">Microsoft Windows 系統</button>
+      <button class="opt" data-correct="false">Adobe Photoshop 軟件</button>
+      <button class="opt" data-correct="false">Google Chrome 瀏覽器</button>
+      <div class="explain">Windows 是操作系統，屬系統軟件；Excel、Photoshop、Chrome 都是讓用戶做特定工作的應用軟件。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">下列哪一項不是操作系統的功能？</div>
+      <button class="opt" data-correct="false">為處理程序分配記憶體</button>
+      <button class="opt" data-correct="false">管理檔案系統及硬碟</button>
+      <button class="opt" data-correct="true">定義並整理整個數據庫</button>
+      <button class="opt" data-correct="false">提供用戶界面與管理</button>
+      <div class="explain">定義並整理數據庫是數據庫管理系統（DBMS）的功能，不是操作系統的功能；其餘三項都屬操作系統功能。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">關於 GUI 與 CLI 的比較，下列哪項正確？</div>
+      <button class="opt" data-correct="false">GUI 所需系統資源較少</button>
+      <button class="opt" data-correct="true">CLI 所需系統資源較少</button>
+      <button class="opt" data-correct="false">CLI 對新手用戶較易用</button>
+      <button class="opt" data-correct="false">GUI 只需用鍵盤操作</button>
+      <div class="explain">CLI 以文字指令操作，佔用資源較少、速度較快；GUI 較易用但需要更多資源，並要鍵盤加定點設備。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">下列關於 SSD 與磁碟重組的說法，哪項正確？</div>
+      <button class="opt" data-correct="false">SSD 必須經常進行磁碟重組</button>
+      <button class="opt" data-correct="true">SSD 一般不需要磁碟重組</button>
+      <button class="opt" data-correct="false">磁碟重組可騰出儲存空間</button>
+      <button class="opt" data-correct="false">磁碟重組會刪除零散的數據</button>
+      <div class="explain">SSD 無移動部件，碎片化影響很小，重組反而損耗其寫入壽命；重組只重排數據段，不騰出空間也不刪除數據。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">銀行在清晨製作月結單，最適合採用哪種運作方式？</div>
+      <button class="opt" data-correct="true">成批工件處理（定期成批）</button>
+      <button class="opt" data-correct="false">實時處理（即時應答）</button>
+      <button class="opt" data-correct="false">虛擬化（建立虛擬機器）</button>
+      <button class="opt" data-correct="false">分布式處理（多部電腦）</button>
+      <div class="explain">月結單不須即時回應，可定期成批處理，並善用清晨閒置的系統資源，屬成批工件處理。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">關於並行式處理與分布式處理，下列哪項正確？</div>
+      <button class="opt" data-correct="true">分布式處理的記憶體並不共用</button>
+      <button class="opt" data-correct="false">並行式處理一定需要網絡</button>
+      <button class="opt" data-correct="false">並行式處理使用多部電腦</button>
+      <button class="opt" data-correct="false">分布式處理可擴縮性較低</button>
+      <div class="explain">分布式處理用多部電腦、記憶體不共用、需高速網絡、可擴縮性較高；並行式處理用多個處理器、記憶體共用、不需網絡。</div>
+    </div>
+
+  </section>
+
+  <h2>延伸閱讀</h2>
+  <p class="muted">
+    原文細節可參考教科書：《明德資訊及通訊科技 — 電腦系統基礎（必修部分 B）》第 3 章；
+    備考重點可參考 ICT Vault 的 <em>單元 B 電腦系統基礎 · B3 電腦軟件</em> 源頁。
+  </p>
+
+  <nav class="nav">
+    <a href="./0007-b2-電腦硬件.html">← 上一課：B2 電腦硬件</a>
+    <a href="../index.html">課程目錄</a>
+    <a href="./0009-c1-建網及互聯網基本知識.html">下一課：C1 建網及互聯網基本知識 →</a>
+  </nav>
+
+  <div class="ask">💬 有不明白的地方？可以請「<strong>自學課程agent</strong>」再講深入一點，或多出一些練習。</div>
+
+</main>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

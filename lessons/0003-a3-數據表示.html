@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>數據表示｜ICT 自學課程</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main class="wrap">
+
+  <div class="crumb">ICT 自學課程 · 單元 A 資訊處理 · 第 3 / 36 課</div>
+  <h1>A3　數據表示</h1>
+
+  <div class="goals">
+    <div class="label">📌 學習重點</div>
+    <ul>
+      <li>掌握位元、字節等數據單位，並分清儲存容量（1024）與位元速率（1000）的「k」。</li>
+      <li>能在二進制、十進制、十六進制之間互相轉換。</li>
+      <li>理解無符號整數、二進制補碼及溢出誤差。</li>
+      <li>認識 ASCII、Big-5、Unicode 等字符編碼，以及條碼與 QR 碼的分別。</li>
+      <li>了解模擬與數碼信號、數碼化過程，以及多媒體檔案大小與壓縮方式。</li>
+    </ul>
+  </div>
+
+  <h2>數據單位</h2>
+  <div class="callout">
+    <span class="label">必記</span>
+    <strong>位元（bit）</strong>是電腦最小的數據單位，只能是 0 或 1；<strong>8 個位元組成 1 個字節（byte）</strong>。
+  </div>
+  <p>儲存容量單位以 1024（即 2<sup>10</sup>）為進制：1 KB = 1024 B、1 MB = 1024 KB、1 GB = 1024 MB、1 TB = 1024 GB。</p>
+  <div class="callout">
+    <span class="label">重要區別</span>
+    談<strong>儲存容量</strong>時 1 KB = <strong>1024</strong> B；但談<strong>位元速率（Bit Rate）</strong>時 1 kbps = <strong>1000</strong> bps。兩個「k」的意思並不相同。位元速率指每秒傳輸的位元數，單位為 bps。
+  </div>
+
+  <h2>數字系統與進制轉換</h2>
+  <p>常見有三種數字系統：<strong>十進制</strong>（基數 10，用 0–9）、<strong>二進制</strong>（基數 2，用 0 和 1）、<strong>十六進制</strong>（基數 16，用 0–9 及 A–F）。十六進制的每一位剛好對應 4 個二進制位。</p>
+  <table>
+    <tr><th>十進制</th><th>二進制</th><th>十六進制</th></tr>
+    <tr><td>10</td><td>1010</td><td>A</td></tr>
+    <tr><td>11</td><td>1011</td><td>B</td></tr>
+    <tr><td>12</td><td>1100</td><td>C</td></tr>
+    <tr><td>13</td><td>1101</td><td>D</td></tr>
+    <tr><td>14</td><td>1110</td><td>E</td></tr>
+    <tr><td>15</td><td>1111</td><td>F</td></tr>
+  </table>
+  <h3>十進制轉二進制（短除法）</h3>
+  <pre><code>25 ÷ 2 = 12 餘 1   ← 最低位
+12 ÷ 2 = 6  餘 0
+ 6 ÷ 2 = 3  餘 0
+ 3 ÷ 2 = 1  餘 1
+ 1 ÷ 2 = 0  餘 1   ← 最高位
+由下而上讀出餘數：25 = 11001（二進制）</code></pre>
+  <h3>二進制轉十進制（位值法）</h3>
+  <pre><code>11001 = 1×2⁴ + 1×2³ + 0×2² + 0×2¹ + 1×2⁰
+      = 16 + 8 + 0 + 0 + 1 = 25</code></pre>
+  <h3>二進制與十六進制（四位一組）</h3>
+  <pre><code>10110111 → 1011 | 0111 → B | 7 → B7（十六進制）</code></pre>
+
+  <h2>整數表示</h2>
+  <h3>無符號整數</h3>
+  <p><strong>無符號整數</strong>只能表示非負整數，N 位的範圍為 0 至 2<sup>N</sup>−1，共有 2<sup>N</sup> 個不同值。例如 8-bit 範圍為 0 至 255。</p>
+  <h3>有符號整數：二進制補碼</h3>
+  <p><strong>二進制補碼（Two's Complement）</strong>用來表示有符號整數，最高位（MSB）為符號位：0 代表正數、1 代表負數，N 位的範圍為 −2<sup>N−1</sup> 至 2<sup>N−1</sup>−1（例如 8-bit 為 −128 至 +127）。</p>
+  <p>求負數補碼的方法：對正數的二進制<strong>取反碼</strong>（全部位元取反），再<strong>加 1</strong>。以 8-bit 表示 −25：</p>
+  <pre><code>25 的二進制 ：00011001
+取反碼      ：11100110
+加 1        ：11100111   ← −25 的 8-bit 補碼</code></pre>
+  <h3>溢出誤差</h3>
+  <p><strong>溢出誤差（Overflow Error）</strong>：當計算結果超出特定位元數能表示的範圍時，結果便會不正確。例如 8-bit 無符號整數最大值為 255，計算 200 + 100 = 300 時超出範圍，只保留最後 8 位，得出 44（錯誤）。</p>
+  <div class="callout">
+    <span class="label">必記</span>
+    兩個正數相加得負數，或兩個負數相加得正數，即發生溢出；一正一負相加則不會溢出。二進制補碼的最大正數是 2<sup>N−1</sup>−1，而非 2<sup>N−1</sup>。
+  </div>
+
+  <h2>字符編碼</h2>
+  <p>電腦只能處理 0 和 1，字符編碼系統把每個字符分配一個唯一的數字代碼，使電腦能處理文字。</p>
+  <table>
+    <tr><th>編碼</th><th>位元數</th><th>適用語言</th><th>特點</th></tr>
+    <tr><td>ASCII</td><td>7 bits（128 個字符）</td><td>英文、符號</td><td>最基本，不支援中文</td></tr>
+    <tr><td>Big-5</td><td>16 bits（2 字節）</td><td>繁體中文（香港、台灣）</td><td>兩字節儲存一個中文字</td></tr>
+    <tr><td>GB 碼</td><td>16 bits（2 字節）</td><td>簡體中文（中國大陸）</td><td>與 Big-5 不兼容</td></tr>
+    <tr><td>Unicode</td><td>1–4 字節</td><td>所有語言</td><td>通用標準，UTF-8 最常用</td></tr>
+  </table>
+  <div class="callout">
+    <span class="label">常見錯誤</span>
+    ASCII 是 <strong>7</strong> 位（128 個字符），不是 8 位；Big-5 與 GB 碼<strong>不兼容</strong>；Unicode 是編碼標準，UTF-8／UTF-16 是其實現方式，UTF-8 向下兼容 ASCII（英文字符仍可用 1 字節）。
+  </div>
+
+  <h2>條碼與 QR 碼</h2>
+  <table>
+    <tr><th>比較項目</th><th>一維條碼（Barcode）</th><th>二維條碼（QR Code）</th></tr>
+    <tr><td>外觀</td><td>黑白條紋</td><td>黑白方格</td></tr>
+    <tr><td>掃描方向</td><td>單一方向</td><td>任意方向</td></tr>
+    <tr><td>數據容量</td><td>少（數十個字符）</td><td>多（數千個字符）</td></tr>
+    <tr><td>數據類型</td><td>主要為數字</td><td>數字、字母、中文、連結</td></tr>
+    <tr><td>糾錯能力</td><td>低</td><td>高（具糾錯功能）</td></tr>
+    <tr><td>常見用途</td><td>超市商品、圖書</td><td>付款、網站連結、名片</td></tr>
+  </table>
+
+  <h2>模擬與數碼</h2>
+  <p><strong>模擬信號（Analogue Signal）</strong>是連續變化的信號，如聲音波形、溫度、光線強度；<strong>數碼信號（Digital Signal）</strong>是離散的、以 0 和 1 表示的信號。數碼信號較能抵抗雜訊，並可完美複製。</p>
+  <h3>數碼化過程</h3>
+  <pre><code>模擬信號 → 取樣（Sampling） → 量化（Quantisation） → 編碼 → 數碼信號</code></pre>
+  <table>
+    <tr><th>步驟</th><th>說明</th><th>影響因素</th></tr>
+    <tr><td>取樣</td><td>每隔固定時間記錄一次模擬信號的值</td><td>取樣頻率越高越準確</td></tr>
+    <tr><td>量化</td><td>把取樣值近似為最接近的數碼值</td><td>位元深度越大誤差越小</td></tr>
+  </table>
+  <p>根據取樣定理（Nyquist），取樣頻率必須至少是原始信號最高頻率的兩倍，才能完整重建信號。例如人耳可聽頻率最高約 20 kHz，CD 音頻取樣頻率為 44.1 kHz。</p>
+
+  <h2>多媒體格式與檔案大小</h2>
+  <p><strong>純文字</strong>只儲存字符代碼，檔案較小；<strong>格式化文字</strong>另存字型、顏色等格式資訊，檔案較大，且在不同設備可能顯示不同（PDF 則跨平台顯示一致）。</p>
+  <h3>圖像檔案大小</h3>
+  <div class="callout">
+    <span class="label">計算公式</span>
+    圖像檔案大小（位元）＝ 寬度（像素）× 高度（像素）× 色彩深度（位元）。色彩深度是每個像素所用的位元數，例如 24-bit 約 1677 萬色。
+  </div>
+  <pre><code>例：1920 × 1080 像素、24-bit 色彩
+= 1920 × 1080 × 24 bits
+= 49,766,400 bits ≈ 5.93 MB</code></pre>
+  <h3>音頻檔案大小</h3>
+  <pre><code>音頻大小（位元）= 取樣頻率(Hz) × 位元深度(bit) × 聲道數 × 時間(秒)
+例：44100 × 16 × 2 × 180 ≈ 30.24 MB（CD 音質 3 分鐘）</code></pre>
+  <h3>無損與有損壓縮</h3>
+  <table>
+    <tr><th></th><th>無損壓縮（Lossless）</th><th>有損壓縮（Lossy）</th></tr>
+    <tr><td>能否完全恢復</td><td>可完全恢復原始數據</td><td>不能完全恢復（有數據丟失）</td></tr>
+    <tr><td>檔案大小</td><td>較大</td><td>較小</td></tr>
+    <tr><td>適合</td><td>文字、程式碼、圖示</td><td>照片、音樂、視頻</td></tr>
+    <tr><td>例子</td><td>PNG、GIF、ZIP、FLAC</td><td>JPEG、MP3、MP4</td></tr>
+  </table>
+
+  <h2>關鍵詞</h2>
+  <p class="keywords">
+    <a href="../reference/glossary-A.html#位元">位元</a>
+    <a href="../reference/glossary-A.html#字節">字節</a>
+    <a href="../reference/glossary-A.html#位元速率">位元速率</a>
+    <a href="../reference/glossary-A.html#二進制">二進制</a>
+    <a href="../reference/glossary-A.html#十六進制">十六進制</a>
+    <a href="../reference/glossary-A.html#二進制補碼">二進制補碼</a>
+    <a href="../reference/glossary-A.html#溢出誤差">溢出誤差</a>
+    <a href="../reference/glossary-A.html#ASCII">ASCII</a>
+    <a href="../reference/glossary-A.html#Big-5">Big-5</a>
+    <a href="../reference/glossary-A.html#Unicode">Unicode</a>
+    <a href="../reference/glossary-A.html#條碼">一維條碼</a>
+    <a href="../reference/glossary-A.html#QR碼">二維條碼</a>
+    <a href="../reference/glossary-A.html#模擬信號">模擬信號</a>
+    <a href="../reference/glossary-A.html#數碼信號">數碼信號</a>
+    <a href="../reference/glossary-A.html#取樣">取樣</a>
+    <a href="../reference/glossary-A.html#量化">量化</a>
+    <a href="../reference/glossary-A.html#色彩深度">色彩深度</a>
+    <a href="../reference/glossary-A.html#無損壓縮">無損壓縮</a>
+    <a href="../reference/glossary-A.html#有損壓縮">有損壓縮</a>
+  </p>
+
+  <section class="quiz">
+    <h2>🧠 即時測驗</h2>
+
+    <div class="q">
+      <div class="stem">關於儲存容量與位元速率的「k」，下列哪項正確？</div>
+      <button class="opt" data-correct="false">兩者都代表 1024 倍</button>
+      <button class="opt" data-correct="false">兩者都代表 1000 倍</button>
+      <button class="opt" data-correct="true">儲存 1024、速率 1000</button>
+      <button class="opt" data-correct="false">儲存 1000、速率 1024</button>
+      <div class="explain">儲存容量 1 KB = 1024 B（2 的次方）；位元速率 1 kbps = 1000 bps（十進制），兩者不同。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">二進制數 11001 轉換為十進制是多少？</div>
+      <button class="opt" data-correct="false">十進制數值 19</button>
+      <button class="opt" data-correct="true">十進制數值 25</button>
+      <button class="opt" data-correct="false">十進制數值 27</button>
+      <button class="opt" data-correct="false">十進制數值 50</button>
+      <div class="explain">11001 = 16 + 8 + 0 + 0 + 1 = 25，逐位乘以 2 的相應次方再相加即可。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">以 8-bit 二進制補碼表示 −25，結果是甚麼？</div>
+      <button class="opt" data-correct="false">數值是 00011001</button>
+      <button class="opt" data-correct="false">數值是 11100110</button>
+      <button class="opt" data-correct="true">數值是 11100111</button>
+      <button class="opt" data-correct="false">數值是 10011001</button>
+      <div class="explain">25 = 00011001，取反碼得 11100110，再加 1 得 11100111，即 −25 的 8-bit 補碼。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">關於 ASCII 編碼，下列哪項正確？</div>
+      <button class="opt" data-correct="true">7 位，可表示 128 個字符</button>
+      <button class="opt" data-correct="false">8 位，可表示 128 個字符</button>
+      <button class="opt" data-correct="false">7 位，並可表示中文字</button>
+      <button class="opt" data-correct="false">16 位，可表示所有語言</button>
+      <div class="explain">ASCII 是 7 位編碼，可表示 128 個英文字符及符號，並不支援中文。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">下列哪一組全部都是有損壓縮格式？</div>
+      <button class="opt" data-correct="false">PNG、GIF、ZIP 等</button>
+      <button class="opt" data-correct="true">JPEG、MP3、MP4 等</button>
+      <button class="opt" data-correct="false">FLAC、PNG、JPEG 等</button>
+      <button class="opt" data-correct="false">ZIP、FLAC、GIF 等</button>
+      <div class="explain">JPEG、MP3、MP4 都是有損壓縮，無法完全恢復原始數據；PNG、GIF、ZIP、FLAC 屬無損壓縮。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">數碼化過程中，把取樣值近似為最接近數碼值的步驟稱為甚麼？</div>
+      <button class="opt" data-correct="false">取樣這一個步驟</button>
+      <button class="opt" data-correct="true">量化這一個步驟</button>
+      <button class="opt" data-correct="false">編碼這一個步驟</button>
+      <button class="opt" data-correct="false">壓縮這一個步驟</button>
+      <div class="explain">取樣是每隔固定時間記錄值；量化則把取樣值近似為最接近的數碼值，位元深度越大誤差越小。</div>
+    </div>
+
+  </section>
+
+  <h2>延伸閱讀</h2>
+  <p class="muted">
+    原文細節可參考教科書：《明德資訊及通訊科技 — 資訊處理（必修部分 A2）》第 3 章；
+    備考重點可參考 ICT Vault 的 <em>單元 A 資訊處理 · A3 數據表示</em> 源頁。
+  </p>
+
+  <nav class="nav">
+    <a href="./0002-a2-數據控制及數據組織.html">← 上一課：A2 數據控制及數據組織</a>
+    <a href="../index.html">課程目錄</a>
+    <a href="./0004-a4-試算表.html">下一課：A4 試算表 →</a>
+  </nav>
+
+  <div class="ask">💬 有不明白的地方？可以請「<strong>自學課程agent</strong>」再講解詳細一點，或多出一些練習。</div>
+
+</main>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

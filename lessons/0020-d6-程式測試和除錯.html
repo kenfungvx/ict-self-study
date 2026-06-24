@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>程式測試和除錯｜ICT 自學課程</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main class="wrap">
+
+  <div class="crumb">ICT 自學課程 · 單元 D 計算思維與程式編寫 · 第 20 / 36 課</div>
+  <h1>D6　程式測試和除錯</h1>
+
+  <div class="goals">
+    <div class="label">📌 學習重點</div>
+    <ul>
+      <li>認識三種測試數據：正常數據值、錯誤數據值、邊界數據值，並懂得設計測試數據。</li>
+      <li>分辨三種程式錯誤：語法錯誤、邏輯錯誤、執行時錯誤，及其偵測方式。</li>
+      <li>掌握除錯（Debugging）的方法：測試數據、追蹤表、IDE 除錯模式。</li>
+      <li>認識程式設計的分析階段與實施階段。</li>
+      <li>能從執行步數及資源運用的角度比較算法效率，並理解最好情況與最差情況。</li>
+    </ul>
+  </div>
+
+  <h2>1. 測試程式與測試數據</h2>
+  <p><strong>測試數據</strong>（Test Data）是特別挑選的數據，用於驗證程式的準確性。做法是先代入數據運行程式，再把實際的測試結果與<strong>預期結果</strong>比較。測試數據分為三類：</p>
+  <table>
+    <tr><th>類型</th><th>英文</th><th>說明</th><th>例子（0–100 分）</th></tr>
+    <tr><td>正常數據值</td><td>Normal Data</td><td>程式預期處理的有效輸入</td><td>50, 70, 90</td></tr>
+    <tr><td>錯誤數據值</td><td>Erroneous Data</td><td>無效或超出範圍的輸入</td><td>-5, 150</td></tr>
+    <tr><td>邊界數據值</td><td>Boundary Data</td><td>範圍分界點及其兩側的數值</td><td>-1, 0, 1, 99, 100, 101</td></tr>
+  </table>
+  <div class="callout">
+    <span class="label">必記</span>
+    <strong>邊界數據值</strong>是分界點本身及其<strong>兩側</strong>的數值，包括正常與錯誤數據範圍的分界值，以及影響條件判斷結果的分界值。只選分界點本身、漏了兩側，是常見錯誤。
+  </div>
+
+  <h3>例子：檢查數字是否非負數</h3>
+  <pre><code>如果 number < 0 則
+    輸出 "負數"
+否則
+    輸出 "非負數"</code></pre>
+  <table>
+    <tr><th>測試數據</th><th>類別</th><th>預期結果</th></tr>
+    <tr><td>-5</td><td>錯誤數據值</td><td>負數</td></tr>
+    <tr><td>-1</td><td>錯誤、邊界數據值</td><td>負數</td></tr>
+    <tr><td>0</td><td>邊界數據值</td><td>非負數</td></tr>
+    <tr><td>1</td><td>正常、邊界數據值</td><td>非負數</td></tr>
+    <tr><td>20</td><td>正常數據值</td><td>非負數</td></tr>
+  </table>
+  <div class="callout">
+    <span class="label">原則</span>
+    測試數據必須足夠測試程式<strong>所有選擇控制結構的分支</strong>，確保每個分支都至少被執行過一次。
+  </div>
+
+  <h2>2. 三種程式錯誤</h2>
+
+  <h3>A. 語法錯誤（Syntax Error）</h3>
+  <p>當程式碼違反編程語言的規則時，程式碼不能被編譯及執行。IDE（如 Thonny）<strong>能偵測</strong>語法錯誤。常見例子如下：</p>
+  <table>
+    <tr><th>錯誤程式碼</th><th>錯誤原因</th></tr>
+    <tr><td><code>print(Welcome Home)</code></td><td>缺少引號</td></tr>
+    <tr><td><code>print"Hello"</code></td><td>缺少括號</td></tr>
+    <tr><td><code>Print("hi")</code></td><td>區分大小寫，應為 print</td></tr>
+    <tr><td><code>if num < 0</code></td><td>條件後缺少冒號 :</td></tr>
+    <tr><td><code>if num = 0:</code></td><td>應用 == 而非 =</td></tr>
+    <tr><td><code>C = A x B</code></td><td>乘法應用 * 而非 x</td></tr>
+  </table>
+
+  <h3>B. 邏輯錯誤（Logic Error）</h3>
+  <p>邏輯錯誤不會顯示錯誤信息，程式能成功執行，但<strong>結果不正確</strong>。這類錯誤最難發現。常見例子：</p>
+  <ul>
+    <li><strong>無限循環</strong>：循環內忘記更新 <code>i ← i + 1</code>，使條件永遠成立。</li>
+    <li><strong>交換變量失敗</strong>：直接 <code>A ← B</code> 再 <code>B ← A</code>，丟失 A 原值，須借暫存變量。</li>
+    <li><strong>AND 與 OR 用錯</strong>：寫成 <code>num < 0 AND num > 100</code>（永遠不成立），應為 OR。</li>
+    <li><strong>嵌套條件次序錯</strong>：先判斷 <code>score >= 50</code>，使 <code>>= 60</code>、<code>>= 80</code> 永不到達；應由大到小排列。</li>
+  </ul>
+
+  <h3>C. 執行時錯誤（Runtime Error）</h3>
+  <p>執行時錯誤指程式在<strong>執行過程中</strong>遇到問題而意外終止，IDE 會顯示錯誤信息。常見情況：</p>
+  <table>
+    <tr><th>錯誤情況</th><th>Python 錯誤信息</th><th>例子</th></tr>
+    <tr><td>除以零</td><td><code>ZeroDivisionError</code></td><td>10 / 0</td></tr>
+    <tr><td>負數平方根</td><td><code>ValueError</code></td><td>math.sqrt(-4)</td></tr>
+    <tr><td>索引越界</td><td><code>IndexError</code></td><td>arr[5]（只有 5 項）</td></tr>
+    <tr><td>類型錯誤</td><td><code>TypeError</code></td><td>"abc" + 123</td></tr>
+    <tr><td>輸入值無效</td><td><code>ValueError</code></td><td>int("abc")</td></tr>
+  </table>
+
+  <div class="callout">
+    <span class="label">必記比較</span>
+    <strong>語法錯誤</strong>：IDE 可偵測，程式無法執行。<strong>邏輯錯誤</strong>：IDE 不能發現，程式能執行但結果錯。<strong>執行時錯誤</strong>：執行中途崩潰，IDE 顯示錯誤信息。
+  </div>
+
+  <h3>程式錯誤診斷流程（文字版）</h3>
+  <pre><code>程式出現問題
+   │
+   ├─ 不能執行？ ──→ 語法錯誤（IDE 顯示錯誤，修正語法）
+   │
+   └─ 可以執行？
+         ├─ 結果錯誤 ──→ 邏輯錯誤（用測試數據、空運行、追蹤表）
+         └─ 中途崩潰 ──→ 執行時錯誤（IDE 顯示信息，找崩潰原因）</code></pre>
+
+  <h2>3. 除錯（Debugging）</h2>
+  <p>除錯是找出並糾正程式錯誤的步驟。常用方法有三：</p>
+  <ol>
+    <li><strong>使用測試數據</strong>：代入不同測試數據，比較實際輸出與預期輸出。</li>
+    <li><strong>使用追蹤表</strong>：手動逐步追蹤變量值（即空運行）。</li>
+    <li><strong>使用 IDE 除錯模式</strong>：Thonny 可逐步執行程式（Step into），觀察每一步各變量的值。</li>
+  </ol>
+
+  <h2>4. 程式設計的兩大階段</h2>
+  <p>完整的程式設計分為分析階段與實施階段：</p>
+  <table>
+    <tr><th>階段</th><th>步驟</th></tr>
+    <tr><td>第一階段：分析問題</td><td>1. 界定問題　2. 識別輸入及輸出（IPO）　3. 算法設計</td></tr>
+    <tr><td>第二階段：實施</td><td>4. 翻譯成程式語言　5. 識別語法錯誤、測試及驗證　6. 編製文件</td></tr>
+  </table>
+  <p>測試及驗證若發現錯誤，需返回算法設計重新檢查，形成一個改良的循環。</p>
+
+  <h2>5. 算法比較</h2>
+  <p>算法的優劣可從<strong>執行步數</strong>及<strong>資源運用</strong>兩方面比較。執行步數較少、運用較少資源（如變量）的算法效率更高。</p>
+
+  <h3>比較條件語句效率</h3>
+  <p>多個獨立的 if 語句每次都要檢查所有條件；改用 if-elif-else 後，找到匹配便立即停止判斷，效率更高。</p>
+  <table>
+    <tr><th>time</th><th>多個獨立 if（判斷次數）</th><th>if-elif-else（判斷次數）</th></tr>
+    <tr><td>300（最好情況）</td><td>5</td><td>1</td></tr>
+    <tr><td>900</td><td>5</td><td>2</td></tr>
+    <tr><td>1500</td><td>5</td><td>3</td></tr>
+    <tr><td>2200（最差情況）</td><td>5</td><td>4</td></tr>
+  </table>
+
+  <h3>比較搜尋算法效率</h3>
+  <p>線性檢索的 for 循環版本必定執行 N 次判斷；while 循環版本找到目標後立即停止，效率更高。</p>
+  <table>
+    <tr><th>目標位置</th><th>for 循環（判斷次數）</th><th>while 循環（判斷次數）</th></tr>
+    <tr><td>第一個（最好情況）</td><td>N</td><td>1</td></tr>
+    <tr><td>最後一個（最差情況）</td><td>N</td><td>N</td></tr>
+  </table>
+
+  <h3>最好情況與最差情況</h3>
+  <table>
+    <tr><th>概念</th><th>英文</th><th>說明</th></tr>
+    <tr><td>最好情況</td><td>Best Case</td><td>算法需要最少步數的情況</td></tr>
+    <tr><td>最差情況</td><td>Worst Case</td><td>算法需要最多步數的情況</td></tr>
+  </table>
+  <div class="callout">
+    <span class="label">必記</span>
+    線性檢索的最好情況是目標在第一個位置（只需 1 次比較）；最差情況是目標在最後位置或不存在（需 N 次比較）。
+  </div>
+  <p>在資源運用方面，只需記錄「是／否」的旗標應使用<strong>布爾型</strong>（佔 1 bit），而非整數型（在 C++ 中佔 32 bits），以節省記憶體。</p>
+
+  <h2>關鍵詞</h2>
+  <p class="keywords">
+    <a href="../reference/glossary-D.html#test-data">測試數據</a>
+    <a href="../reference/glossary-D.html#normal-data">正常數據值</a>
+    <a href="../reference/glossary-D.html#erroneous-data">錯誤數據值</a>
+    <a href="../reference/glossary-D.html#boundary-data">邊界數據值</a>
+    <a href="../reference/glossary-D.html#syntax-error">語法錯誤</a>
+    <a href="../reference/glossary-D.html#logic-error">邏輯錯誤</a>
+    <a href="../reference/glossary-D.html#runtime-error">執行時錯誤</a>
+    <a href="../reference/glossary-D.html#debugging">除錯</a>
+    <a href="../reference/glossary-D.html#best-case">最好情況</a>
+    <a href="../reference/glossary-D.html#worst-case">最差情況</a>
+  </p>
+
+  <section class="quiz">
+    <h2>🧠 即時測驗</h2>
+
+    <div class="q">
+      <div class="stem">對於 0 至 100 分的程式，數值 -1 屬於哪一類測試數據？</div>
+      <button class="opt" data-correct="false">只屬於正常數據值</button>
+      <button class="opt" data-correct="true">屬錯誤兼邊界數據</button>
+      <button class="opt" data-correct="false">只屬於正常的範圍</button>
+      <button class="opt" data-correct="false">不算任何測試數據</button>
+      <div class="explain">-1 超出有效範圍（錯誤數據值），同時位於分界點 0 的旁邊（邊界數據值）。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">程式碼缺少冒號而無法執行，這屬於哪種錯誤？</div>
+      <button class="opt" data-correct="true">屬於語法的錯誤</button>
+      <button class="opt" data-correct="false">屬於邏輯的錯誤</button>
+      <button class="opt" data-correct="false">屬於執行時錯誤</button>
+      <button class="opt" data-correct="false">屬於數據的錯誤</button>
+      <div class="explain">違反語言規則而無法執行的是語法錯誤，IDE 能夠偵測並提示。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">下列哪種錯誤最難發現，因為程式能執行卻結果不對？</div>
+      <button class="opt" data-correct="false">語法錯誤的問題</button>
+      <button class="opt" data-correct="true">邏輯錯誤的問題</button>
+      <button class="opt" data-correct="false">執行時錯誤問題</button>
+      <button class="opt" data-correct="false">編譯錯誤的問題</button>
+      <div class="explain">邏輯錯誤不會顯示錯誤信息，程式照常執行但結果錯誤，需用測試數據和追蹤表找出。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">執行 10 / 0 會引發哪一種 Python 錯誤？</div>
+      <button class="opt" data-correct="true">ZeroDivisionError</button>
+      <button class="opt" data-correct="false">IndexError 越界</button>
+      <button class="opt" data-correct="false">SyntaxError 語法</button>
+      <button class="opt" data-correct="false">TypeError 類型錯</button>
+      <div class="explain">除以零是執行時錯誤，Python 會引發 ZeroDivisionError，程式中途崩潰。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">線性檢索的最好情況需要多少次比較？</div>
+      <button class="opt" data-correct="true">只需要一次比較</button>
+      <button class="opt" data-correct="false">需要 N 次的比較</button>
+      <button class="opt" data-correct="false">需要 N-1 次比較</button>
+      <button class="opt" data-correct="false">需要零次的比較</button>
+      <div class="explain">最好情況是目標在第一個位置，只需 1 次比較；最差情況則需 N 次。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">只需記錄「是／否」的旗標，使用哪種數據類型最節省記憶體？</div>
+      <button class="opt" data-correct="true">使用布爾型旗標</button>
+      <button class="opt" data-correct="false">使用整數型旗標</button>
+      <button class="opt" data-correct="false">使用字串型旗標</button>
+      <button class="opt" data-correct="false">使用浮點型旗標</button>
+      <div class="explain">布爾型只佔 1 bit，整數型佔 32 bits（C++），故記錄是／否應使用布爾型。</div>
+    </div>
+
+  </section>
+
+  <h2>延伸閱讀</h2>
+  <p class="muted">
+    原文細節可閱讀教科書：《明德資訊及通訊科技 — 計算思維與程式編寫（必修部分 D2）》第 6 章；
+    備考重點可參考 ICT Vault 的 <em>D6_程式測試和除錯</em> 源頁。
+  </p>
+
+  <nav class="nav">
+    <a href="./0019-d5-Python綜合解難.html">← 上一課：D5 Python 綜合解難</a>
+    <a href="../index.html">課程目錄</a>
+    <a href="./0021-e1-科技創新.html">下一課：E1 科技創新 →</a>
+  </nav>
+
+  <div class="ask">💬 有不明白？可以叫「<strong>自學課程agent</strong>」幫你再講深入一點或出多些練習。</div>
+
+</main>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

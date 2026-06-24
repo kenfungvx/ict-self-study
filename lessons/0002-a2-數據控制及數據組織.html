@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>數據控制及數據組織｜ICT 自學課程</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main class="wrap">
+
+  <div class="crumb">ICT 自學課程 · 單元 A 資訊處理 · 第 2 / 36 課</div>
+  <h1>A2　數據控制及數據組織</h1>
+
+  <div class="goals">
+    <div class="label">📌 學習重點</div>
+    <ul>
+      <li>掌握數據的分級結構：欄位、記錄、數據表／檔案、數據庫。</li>
+      <li>理解 GIGO 概念，以及防止 GIGO 的兩種方法。</li>
+      <li>認識八種數據有效性檢驗，並能配合情境舉例。</li>
+      <li>掌握檢查數位（香港身份證）的計算步驟，以及奇偶檢測的原理和限制。</li>
+      <li>區分數據有效性檢驗與數據驗證，並比較順序存取與直接存取。</li>
+    </ul>
+  </div>
+
+  <h2>數據的分級結構</h2>
+  <p>數據在電腦中是有層次地組織的，由最小單位到最大單位排列如下：</p>
+  <pre><code>欄位（Field） → 記錄（Record） → 數據表／檔案（Table/File） → 數據庫（Database）</code></pre>
+  <table>
+    <tr><th>層次</th><th>定義</th><th>例子（學生數據庫）</th></tr>
+    <tr><td>欄位（Field）</td><td>數據的最小有意義單位，每個欄位儲存一個屬性</td><td>學號、姓名、班別、成績</td></tr>
+    <tr><td>記錄（Record）</td><td>一組相關欄位的集合，代表一個完整實體</td><td>一名學生的全部資料</td></tr>
+    <tr><td>數據表／檔案（Table/File）</td><td>同類記錄的集合</td><td>全校學生記錄表</td></tr>
+    <tr><td>數據庫（Database）</td><td>多個相關數據表的集合</td><td>學校資訊系統（含學生、教師、科目等表）</td></tr>
+  </table>
+  <p>每個欄位都有<strong>欄位名稱</strong>（識別名稱，如「姓名」）、<strong>數據類型</strong>（可儲存的數據種類）及<strong>欄位大小</strong>（可儲存的最大字符數或數值範圍）。</p>
+
+  <h2>GIGO：垃圾進，垃圾出</h2>
+  <div class="callout">
+    <span class="label">必記</span>
+    <strong>GIGO（Garbage In, Garbage Out）</strong>：如果輸入的數據不正確、不完整或格式錯誤，輸出的結果也必然是錯誤或無意義的。
+  </div>
+  <p>無論電腦處理能力多強，只要輸入的是「垃圾」數據，輸出的也只會是「垃圾」結果。為了防止 GIGO，我們有兩種互補的方法：</p>
+  <ul>
+    <li><strong>數據有效性檢驗（Data Validation）</strong>：由電腦自動檢查輸入數據是否符合預設規則。</li>
+    <li><strong>數據驗證（Data Verification）</strong>：由人手核實輸入的數據是否與原始來源一致。</li>
+  </ul>
+
+  <h2>數據有效性檢驗（電腦自動）</h2>
+  <p><strong>數據有效性檢驗</strong>由電腦自動進行，防止不合格的數據進入系統。常見有八種：</p>
+  <table>
+    <tr><th>檢驗類型</th><th>說明</th><th>例子</th></tr>
+    <tr><td>完整性檢查</td><td>確保必填欄位不能留空</td><td>姓名欄不能留空</td></tr>
+    <tr><td>固定值檢查</td><td>確保數據來自預定的值列表</td><td>性別只能是「男」或「女」</td></tr>
+    <tr><td>類型檢查</td><td>確保數據符合該欄位的數據類型</td><td>年齡欄只能輸入數字</td></tr>
+    <tr><td>範圍檢查</td><td>確保數字或日期在合理範圍內</td><td>月份必須在 1 至 12 之間</td></tr>
+    <tr><td>長度檢查</td><td>確保數據長度符合要求</td><td>身份證號碼固定長度</td></tr>
+    <tr><td>格式檢查</td><td>確保數據符合特定格式或模式</td><td>電郵地址必須含「@」</td></tr>
+    <tr><td>一致性檢查</td><td>確保欄位之間的數據互相一致</td><td>退休日期必須在入職日期之後</td></tr>
+    <tr><td>唯一性檢查</td><td>確保欄位值在整個數據表中唯一</td><td>學號、身份證號碼不能重複</td></tr>
+  </table>
+  <div class="callout">
+    <span class="label">答題技巧</span>
+    回答時必須說明<strong>哪一種</strong>有效性檢驗，並指出它如何應用到題目情境。例如：以範圍檢查確保出生年份在 1900 至今年之間；以格式檢查確保日期為 DD/MM/YYYY。
+  </div>
+
+  <h2>特殊有效性檢驗</h2>
+  <h3>檢查數位（香港身份證）</h3>
+  <p><strong>檢查數位（Check Digit）</strong>是根據其他位數計算得出、附加於數據末端的一個數位，用以驗證數據是否正確。香港身份證的計算步驟如下：</p>
+  <ol>
+    <li>若只有一個前綴字母，在前面補一個空格（空格的值為 36）。</li>
+    <li>字母轉換為數值：A = 10、B = 11、C = 12……Z = 35。</li>
+    <li>由左至右，將每個字符乘以對應的加權值（9, 8, 7, 6, 5, 4, 3, 2）。</li>
+    <li>將所有乘積加總。</li>
+    <li>用總和除以 11，求餘數。</li>
+    <li>用 11 減去餘數，得出檢查數位。</li>
+    <li>若結果為 10，檢查數位為字母 A；若結果為 11，檢查數位為 0。</li>
+  </ol>
+  <p>以身份證 A123456(3) 為例：</p>
+  <table>
+    <tr><th>字符</th><th>轉換值</th><th>加權值</th><th>乘積</th></tr>
+    <tr><td>空格</td><td>36</td><td>9</td><td>324</td></tr>
+    <tr><td>A</td><td>10</td><td>8</td><td>80</td></tr>
+    <tr><td>1</td><td>1</td><td>7</td><td>7</td></tr>
+    <tr><td>2</td><td>2</td><td>6</td><td>12</td></tr>
+    <tr><td>3</td><td>3</td><td>5</td><td>15</td></tr>
+    <tr><td>4</td><td>4</td><td>4</td><td>16</td></tr>
+    <tr><td>5</td><td>5</td><td>3</td><td>15</td></tr>
+    <tr><td>6</td><td>6</td><td>2</td><td>12</td></tr>
+    <tr><td>合計</td><td></td><td></td><td>481</td></tr>
+  </table>
+  <p>481 ÷ 11 = 43 餘 8，11 − 8 = 3，所以檢查數位為 3，與括號中的數字相符。</p>
+  <div class="callout">
+    <span class="label">常見錯誤</span>
+    只有一個字母時，必須在前面補空格（值為 36）；加權值由 <strong>9</strong> 開始，並非由 8 開始；結果為 10 時檢查數位是字母 A，結果為 11 時是 0。
+  </div>
+
+  <h3>奇偶檢測（Parity Check）</h3>
+  <p><strong>奇偶檢測</strong>在傳輸數據時加入一個<strong>奇偶位（parity bit）</strong>，用以偵測傳輸過程中是否出錯。</p>
+  <table>
+    <tr><th>類型</th><th>規則</th><th>例子（原始 1001101，含 4 個 1）</th></tr>
+    <tr><td>偶數校驗</td><td>奇偶位使「1」的總數為偶數</td><td>已有 4 個 1（偶數）→ 奇偶位為 0</td></tr>
+    <tr><td>奇數校驗</td><td>奇偶位使「1」的總數為奇數</td><td>原有 4 個 1（偶數）→ 奇偶位為 1</td></tr>
+  </table>
+  <div class="callout">
+    <span class="label">奇偶檢測的限制</span>
+    無法偵測<strong>偶數個位元</strong>同時出錯（例如兩個位元同時翻轉，奇偶不變）；無法偵測換位錯誤；只能<strong>偵測</strong>錯誤而<strong>不能糾正</strong>，更無法得知是哪一個位元出錯。
+  </div>
+
+  <h2>數據驗證（人手核實）</h2>
+  <p><strong>數據驗證（Data Verification）</strong>由人手核實輸入的數據是否與原始來源一致，常見方法有三種：</p>
+  <table>
+    <tr><th>方法</th><th>說明</th><th>例子</th></tr>
+    <tr><td>輸入兩次</td><td>兩名人員各自獨立輸入相同數據，電腦比較是否吻合</td><td>核對問卷數據</td></tr>
+    <tr><td>雙重輸入</td><td>同一人將數據輸入兩次，電腦比較是否一致</td><td>表格要求確認電郵地址</td></tr>
+    <tr><td>校對</td><td>人手對照原始文件，核對已輸入的數據</td><td>輸入後逐一對照原始問卷</td></tr>
+  </table>
+  <table>
+    <tr><th></th><th>數據有效性檢驗</th><th>數據驗證</th></tr>
+    <tr><td>執行方式</td><td>電腦自動</td><td>人手</td></tr>
+    <tr><td>目的</td><td>確保數據格式／範圍正確</td><td>確保數據與原始來源一致</td></tr>
+    <tr><td>例子</td><td>範圍檢查、格式檢查</td><td>輸入兩次、校對</td></tr>
+  </table>
+  <div class="callout">
+    <span class="label">常見錯誤</span>
+    數據驗證是確保與<strong>原始來源</strong>一致，並非確保數據「正確」；唯一性檢查屬於有效性檢驗（電腦），不是驗證（人手）。
+  </div>
+
+  <h2>數據庫功能、索引與檔案存取</h2>
+  <p>數據庫有三大功能：<strong>組織</strong>（以結構化方式管理數據）、<strong>儲存</strong>（有效儲存大量數據）及<strong>擷取</strong>（快速找出所需數據）。</p>
+  <p><strong>索引（Index）</strong>是在特定欄位建立的特殊結構，讓數據庫快速定位記錄，而不必逐一掃描整個數據表。建立索引能加快搜尋速度，但會佔用額外儲存空間，並令插入和更新稍為變慢，因此通常只在經常搜尋的欄位（如姓名、學號）上建立。</p>
+  <h3>順序存取與直接存取</h3>
+  <table>
+    <tr><th>比較項目</th><th>順序存取</th><th>直接存取</th></tr>
+    <tr><td>存取方式</td><td>必須從頭按序讀取</td><td>可直接跳到任意位置</td></tr>
+    <tr><td>速度</td><td>較慢（需掃描前面所有記錄）</td><td>較快（直接定位）</td></tr>
+    <tr><td>儲存媒介</td><td>磁帶</td><td>硬碟、固態硬碟、USB</td></tr>
+    <tr><td>適用情況</td><td>需要處理全部記錄（批次處理）</td><td>需要隨機查閱個別記錄</td></tr>
+    <tr><td>例子</td><td>月底計算所有員工薪金</td><td>查閱特定學生的成績</td></tr>
+  </table>
+
+  <h2>數據庫管理系統（DBMS）</h2>
+  <p><strong>DBMS</strong>是管理數據庫的軟件系統，提供數據定義、數據操縱（增刪改查）、數據控制（權限管理）、數據完整性及備份與恢復等功能。常見軟件包括桌面型的 Microsoft Access，以及伺服器型的 MySQL、Microsoft SQL Server 和 Oracle。</p>
+
+  <h2>關鍵詞</h2>
+  <p class="keywords">
+    <a href="../reference/glossary-A.html#欄位">欄位</a>
+    <a href="../reference/glossary-A.html#記錄">記錄</a>
+    <a href="../reference/glossary-A.html#數據表">數據表／檔案</a>
+    <a href="../reference/glossary-A.html#數據庫">數據庫</a>
+    <a href="../reference/glossary-A.html#GIGO">GIGO</a>
+    <a href="../reference/glossary-A.html#數據有效性檢驗">數據有效性檢驗</a>
+    <a href="../reference/glossary-A.html#檢查數位">檢查數位</a>
+    <a href="../reference/glossary-A.html#奇偶檢測">奇偶檢測</a>
+    <a href="../reference/glossary-A.html#數據驗證">數據驗證</a>
+    <a href="../reference/glossary-A.html#索引">索引</a>
+    <a href="../reference/glossary-A.html#順序存取">順序存取</a>
+    <a href="../reference/glossary-A.html#直接存取">直接存取</a>
+    <a href="../reference/glossary-A.html#DBMS">數據庫管理系統</a>
+  </p>
+
+  <section class="quiz">
+    <h2>🧠 即時測驗</h2>
+
+    <div class="q">
+      <div class="stem">數據分級結構由小到大的正確次序是甚麼？</div>
+      <button class="opt" data-correct="true">欄位、記錄、數據表、數據庫</button>
+      <button class="opt" data-correct="false">記錄、欄位、數據庫、數據表</button>
+      <button class="opt" data-correct="false">數據庫、數據表、記錄、欄位</button>
+      <button class="opt" data-correct="false">欄位、數據表、記錄、數據庫</button>
+      <div class="explain">最小單位是欄位，多個欄位組成記錄，多個記錄組成數據表，多個數據表組成數據庫。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">「性別只能輸入男或女」屬於哪一種有效性檢驗？</div>
+      <button class="opt" data-correct="false">範圍檢查欄位數值</button>
+      <button class="opt" data-correct="true">固定值檢查的應用</button>
+      <button class="opt" data-correct="false">長度檢查字符數目</button>
+      <button class="opt" data-correct="false">一致性檢查欄位間</button>
+      <div class="explain">固定值檢查確保數據只能來自預設的有限選項列表，例如性別只限「男」或「女」。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">關於奇偶檢測，下列哪項說法正確？</div>
+      <button class="opt" data-correct="false">既能偵測也能糾正錯誤</button>
+      <button class="opt" data-correct="true">能偵測錯誤但不能糾正</button>
+      <button class="opt" data-correct="false">能偵測任何數目的錯誤</button>
+      <button class="opt" data-correct="false">能準確指出出錯的位元</button>
+      <div class="explain">奇偶檢測只能偵測錯誤而不能糾正，且無法偵測偶數個位元同時出錯，也無法指出哪個位元出錯。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">下列哪一項屬於「數據驗證」而非「有效性檢驗」？</div>
+      <button class="opt" data-correct="false">電腦自動檢查數值範圍</button>
+      <button class="opt" data-correct="false">電腦檢查欄位是否留空</button>
+      <button class="opt" data-correct="true">人手對照原始問卷校對</button>
+      <button class="opt" data-correct="false">電腦檢查電郵是否含號</button>
+      <div class="explain">數據驗證由人手進行，例如校對；其餘三項由電腦自動執行，屬有效性檢驗。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">每月計算全公司所有員工薪金，最適合採用哪種存取方式？</div>
+      <button class="opt" data-correct="true">順序存取（逐一處理全部）</button>
+      <button class="opt" data-correct="false">直接存取（隨機查個別）</button>
+      <button class="opt" data-correct="false">兩者完全沒有任何分別</button>
+      <button class="opt" data-correct="false">必須兩種方式同時使用</button>
+      <div class="explain">出糧需要逐一處理全部記錄（批次處理），順序存取最為合適；直接存取適合隨機查閱個別記錄。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">在特定欄位建立索引，會帶來下列哪一項影響？</div>
+      <button class="opt" data-correct="false">完全不佔用任何空間</button>
+      <button class="opt" data-correct="true">加快搜尋但佔額外空間</button>
+      <button class="opt" data-correct="false">令所有搜尋變得更慢</button>
+      <button class="opt" data-correct="false">會自動刪除重複記錄</button>
+      <div class="explain">索引讓數據庫快速定位記錄、加快搜尋，但需要額外儲存空間，並令插入與更新稍慢。</div>
+    </div>
+
+  </section>
+
+  <h2>延伸閱讀</h2>
+  <p class="muted">
+    原文細節可參考教科書：《明德資訊及通訊科技 — 資訊處理（必修部分 A1／A2）》第 2 章；
+    備考重點可參考 ICT Vault 的 <em>單元 A 資訊處理 · A2 數據控制及數據組織</em> 源頁。
+  </p>
+
+  <nav class="nav">
+    <a href="./0001-a1-資訊處理簡介.html">← 上一課：A1 資訊處理簡介</a>
+    <a href="../index.html">課程目錄</a>
+    <a href="./0003-a3-數據表示.html">下一課：A3 數據表示 →</a>
+  </nav>
+
+  <div class="ask">💬 有不明白的地方？可以請「<strong>自學課程agent</strong>」再講解詳細一點，或多出一些練習。</div>
+
+</main>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

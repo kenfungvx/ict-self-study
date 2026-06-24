@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>問題建構和分析｜ICT 自學課程</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main class="wrap">
+
+  <div class="crumb">ICT 自學課程 · 單元 D 計算思維與程式編寫 · 第 15 / 36 課</div>
+  <h1>D1　問題建構和分析</h1>
+
+  <div class="goals">
+    <div class="label">📌 學習重點</div>
+    <ul>
+      <li>掌握解難的第一步——界定問題，並懂得運用六何法（5W1H）和腦圖等思考工具。</li>
+      <li>理解輸入—處理—輸出（IPO）周期，能為問題列出 IPO 表格。</li>
+      <li>認識拆解問題（由上而下）、模式識別（由下而上）和抽象化等計算思維要素。</li>
+      <li>熟記解難程序的六個正確步驟及其先後次序。</li>
+    </ul>
+  </div>
+
+  <h2>甚麼是計算思維</h2>
+  <p>計算思維（Computational Thinking）是運用一套有系統的方法去分析和解決問題，最終可以用電腦程式去實現。本課由問題的最開端講起：在動手編寫程式之前，怎樣把一個現實問題拆解、分析，使它變成可以一步步處理的工作。這套思維由周以真（Jeannette M. Wing）於 2006 年提出，包含四大要素：拆解問題、模式識別、抽象化和算法設計。</p>
+
+  <h2>1. 界定問題（Define a Problem）</h2>
+  <p>界定問題是解難的第一步。在編程之前，必須先清楚界定問題及其範圍（scope），才能有效設計程式。如果連要解決甚麼問題都未弄清楚，後面的算法和程式都會偏離方向。</p>
+
+  <div class="callout">
+    <span class="label">必記</span>
+    解難程序的第一步是<strong>界定問題</strong>，不是「設計算法」，也不是「參考其他網站」。這是常見的考試陷阱。
+  </div>
+
+  <h3>思考工具：六何法（5W1H）</h3>
+  <p>六何法透過六條問題，幫助我們從各個角度界定問題的範圍。</p>
+  <table>
+    <tr><th>問題</th><th>說明</th></tr>
+    <tr><td>Who（誰）</td><td>目標用戶是誰？</td></tr>
+    <tr><td>What（甚麼）</td><td>提供甚麼服務或功能？</td></tr>
+    <tr><td>When（何時）</td><td>程式何時運作？</td></tr>
+    <tr><td>Where（何地）</td><td>在哪裡使用？</td></tr>
+    <tr><td>Why（為何）</td><td>為甚麼需要此程式？</td></tr>
+    <tr><td>How（如何）</td><td>程式如何運作？</td></tr>
+  </table>
+  <p><strong>腦圖（Mind Map）</strong>則以圖示形式，把問題的全貌和相關元素整理出來，方便我們看清楚問題的結構。</p>
+
+  <div class="callout">
+    <span class="label">例題</span>
+    某咖啡店老闆打算提供線上銷售服務，資訊科技同事首先需要做甚麼？正確答案是<strong>定義服務範圍</strong>——因為界定問題是第一步。
+  </div>
+
+  <h2>2. 分析問題（Problem Analysis）</h2>
+  <p>界定問題之後，下一步是分析問題。最常用的框架是<strong>輸入—處理—輸出周期</strong>（Input-Process-Output Cycle，IPO Cycle），把問題拆成三個部分去思考。</p>
+
+  <table>
+    <tr><th>階段</th><th>意義</th></tr>
+    <tr><td>輸入 Input</td><td>程式所需的數據</td></tr>
+    <tr><td>處理 Process</td><td>程式採用的方法或步驟</td></tr>
+    <tr><td>輸出 Output</td><td>程式傳回的資訊</td></tr>
+  </table>
+
+  <h3>IPO 表格例子</h3>
+  <p>計算身體質量指數（BMI）：</p>
+  <table>
+    <tr><th>輸入</th><th>處理</th><th>輸出</th></tr>
+    <tr><td>體重（kg）、身高（m）</td><td>BMI = 體重 ÷ 身高²</td><td>身體質量指數（BMI）</td></tr>
+  </table>
+  <p>計算梯形面積：</p>
+  <table>
+    <tr><th>輸入</th><th>處理</th><th>輸出</th></tr>
+    <tr><td>上底 a、下底 b、高 h</td><td>A = (a + b) × h ÷ 2</td><td>面積 A</td></tr>
+  </table>
+  <p>計算三角形斜邊（畢氏定理）：</p>
+  <table>
+    <tr><th>輸入</th><th>處理</th><th>輸出</th></tr>
+    <tr><td>兩直角邊 a、b</td><td>c = √(a² + b²)</td><td>斜邊長度 c</td></tr>
+  </table>
+  <p>複雜問題可能需要多次運用 IPO 周期，其中一次的輸出，可以成為下一次的輸入。</p>
+
+  <h2>3. 拆解問題（Decomposition）</h2>
+  <p>拆解問題指把一個大問題拆解成數個細小而容易處理的<strong>子問題</strong>（sub-problem）。這樣做使複雜的問題變得容易處理，也加快測試和提高開發效率。</p>
+
+  <h3>由上而下策略（Top-Down / Divide-and-Conquer）</h3>
+  <p>由上而下又稱「分而治之」，即把大問題逐層往下分拆成子問題，再分拆成模組。<strong>精益求精 / 逐步求精法</strong>（Stepwise Refinement）就是把已拆開的模組進一步分拆，讓每個模組都更易處理。</p>
+
+  <p>以「製作全日早餐」為例，用文字樹狀圖表示拆解：</p>
+  <pre><code>製作全日早餐
+├── 製作茄汁豆
+├── 炒蛋
+├── 沖調咖啡
+│   ├── 加入咖啡粉
+│   ├── 加入熱水
+│   ├── 開始滴漏
+│   └── 倒出咖啡
+└── 製作多士
+    ├── 將麵包切片
+    ├── 將麵包烤成多士
+    ├── 塗上牛油
+    └── 塗上果醬</code></pre>
+
+  <div class="callout">
+    <span class="label">模組化</span>
+    把程式細分為多個<strong>模組</strong>（module），這些模組可以獨立並重複使用，有助提高管理程式的效率。
+  </div>
+
+  <h2>4. 模式識別（Pattern Recognition）</h2>
+  <p>模式識別是用以發掘不同問題中相似的規律，從而運用相近的方法去解決問題。與由上而下相反，它採用<strong>由下而上</strong>（Bottom-Up）策略，把多個相似的問題歸納成一個大問題。</p>
+
+  <p>以排序問題為例：</p>
+  <table>
+    <tr><th>問題</th><th>方法</th></tr>
+    <tr><td>按身高由矮至高排序</td><td>每次從剩餘中找最矮者，依次排列</td></tr>
+    <tr><td>按體重由輕至重排序</td><td>每次從剩餘中找最輕者，依次排列</td></tr>
+    <tr><td>按體重由重至輕排序</td><td>每次從剩餘中找最重者，依次排列</td></tr>
+  </table>
+  <p><strong>共同元素</strong>：列出數據 → 比較 → 排序，三者只是排序方向不同。找到共同規律後，便可以用同一套方法解決。</p>
+
+  <h3>計算思維四要素</h3>
+  <table>
+    <tr><th>要素</th><th>英文</th><th>說明</th></tr>
+    <tr><td>拆解問題</td><td>Decomposition</td><td>把問題分拆為子問題</td></tr>
+    <tr><td>模式識別</td><td>Pattern Recognition</td><td>發掘共同元素和規律</td></tr>
+    <tr><td>抽象化</td><td>Abstraction</td><td>過濾不必要資訊，化繁為簡</td></tr>
+    <tr><td>算法設計</td><td>Algorithm Design</td><td>設計解決問題的步驟</td></tr>
+  </table>
+  <p><strong>抽象化例子</strong>：港鐵路綫圖把複雜的真實地形簡化成清晰的路綫圖，過濾了不必要的地形資訊，只保留乘客需要的車站和路綫關係。</p>
+
+  <h2>5. 設計用戶界面和元件</h2>
+  <p>分析好問題後，便要設計與用戶互動的界面。良好的用戶界面應遵守以下原則：</p>
+  <ul>
+    <li><strong>清晰提示</strong>：每個輸入框都要有清楚說明，例如提示文字。</li>
+    <li><strong>輸入驗證</strong>：限制輸入類型，例如「僅限數字」。</li>
+    <li><strong>友好回饋</strong>：程式需清楚顯示輸出結果。</li>
+  </ul>
+  <p>以 App Inventor 為例，常見元件包括：<strong>文字輸入盒</strong>（接收用戶輸入）、<strong>按鈕</strong>（觸發事件）、<strong>標籤</strong>（顯示輸出或說明）。</p>
+
+  <h2>6. 解難程序（Problem-Solving Procedures）</h2>
+  <p>由界定問題到完成程式，整個解難程序分為六個步驟，次序十分重要：</p>
+
+  <div class="callout">
+    <span class="label">必記次序</span>
+    界定問題 → 分析問題 → 設計算法 → 開發程式 → 測試及除錯 → 編製文件
+  </div>
+
+  <table>
+    <tr><th>步驟</th><th>說明</th></tr>
+    <tr><td>1. 界定問題</td><td>了解程式需要提供甚麼服務</td></tr>
+    <tr><td>2. 分析問題</td><td>分析輸入、處理、輸出（IPO）</td></tr>
+    <tr><td>3. 設計算法</td><td>用流程圖或偽代碼具體列明步驟</td></tr>
+    <tr><td>4. 開發程式</td><td>根據算法設計編寫程式</td></tr>
+    <tr><td>5. 測試及除錯</td><td>檢測錯誤並改良程式</td></tr>
+    <tr><td>6. 編製文件</td><td>描述程式的功能和使用方法</td></tr>
+  </table>
+  <p>留意一定是先<strong>設計算法</strong>，之後才<strong>開發程式</strong>，最後才<strong>測試</strong>。DSE 試題常考這個次序，例如「界定問題 → 設計算法 → 編寫程式 → 測試及除錯」。</p>
+
+  <div class="callout">
+    <span class="label">常見錯誤</span>
+    誤以為「能通過流程圖清楚展現方案」是界定問題的好處（流程圖其實用於算法設計）；又或誤以為「拆解問題能使錯誤不會出現」（拆解只是使問題更易處理，並不能消除錯誤）。
+  </div>
+
+  <h2>關鍵詞</h2>
+  <p class="keywords">
+    <a href="../reference/glossary-D.html#computational-thinking">計算思維</a>
+    <a href="../reference/glossary-D.html#define-problem">界定問題</a>
+    <a href="../reference/glossary-D.html#5w1h">六何法</a>
+    <a href="../reference/glossary-D.html#ipo">IPO 周期</a>
+    <a href="../reference/glossary-D.html#decomposition">拆解問題</a>
+    <a href="../reference/glossary-D.html#top-down">由上而下</a>
+    <a href="../reference/glossary-D.html#stepwise-refinement">逐步求精法</a>
+    <a href="../reference/glossary-D.html#pattern-recognition">模式識別</a>
+    <a href="../reference/glossary-D.html#bottom-up">由下而上</a>
+    <a href="../reference/glossary-D.html#abstraction">抽象化</a>
+    <a href="../reference/glossary-D.html#module">模組</a>
+    <a href="../reference/glossary-D.html#sub-problem">子問題</a>
+  </p>
+
+  <section class="quiz">
+    <h2>🧠 即時測驗</h2>
+
+    <div class="q">
+      <div class="stem">在解難程序中，編程前的第一步是甚麼？</div>
+      <button class="opt" data-correct="true">界定問題及其範圍</button>
+      <button class="opt" data-correct="false">立即設計好算法</button>
+      <button class="opt" data-correct="false">參考其他的網站</button>
+      <button class="opt" data-correct="false">先行編寫好程式</button>
+      <div class="explain">解難程序的第一步必定是界定問題，弄清楚要解決甚麼，才能再分析和設計算法。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">IPO 周期中的「P」代表甚麼？</div>
+      <button class="opt" data-correct="false">程式所需的輸入</button>
+      <button class="opt" data-correct="true">程式採用的處理</button>
+      <button class="opt" data-correct="false">程式傳回的輸出</button>
+      <button class="opt" data-correct="false">程式編寫的文件</button>
+      <div class="explain">IPO 即 Input（輸入）、Process（處理）、Output（輸出），P 代表程式採用的方法或步驟。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">把大問題拆成多個容易處理的子問題，這稱為甚麼？</div>
+      <button class="opt" data-correct="false">模式識別法則</button>
+      <button class="opt" data-correct="true">拆解問題策略</button>
+      <button class="opt" data-correct="false">抽象化的處理</button>
+      <button class="opt" data-correct="false">用戶界面設計</button>
+      <div class="explain">拆解問題（Decomposition）把大問題分拆成子問題，常用由上而下的策略。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">港鐵路綫圖過濾真實地形、只保留車站關係，這體現哪項計算思維要素？</div>
+      <button class="opt" data-correct="false">拆解的問題</button>
+      <button class="opt" data-correct="false">模式的識別</button>
+      <button class="opt" data-correct="true">資訊抽象化</button>
+      <button class="opt" data-correct="false">設計的算法</button>
+      <div class="explain">抽象化（Abstraction）指過濾不必要的資訊、化繁為簡，路綫圖正是抽象化的好例子。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">解難程序的正確次序是哪一個？</div>
+      <button class="opt" data-correct="false">界定 → 開發 → 設計 → 測試</button>
+      <button class="opt" data-correct="true">界定 → 設計 → 開發 → 測試</button>
+      <button class="opt" data-correct="false">設計 → 界定 → 開發 → 測試</button>
+      <button class="opt" data-correct="false">開發 → 界定 → 測試 → 設計</button>
+      <div class="explain">必須先界定問題、再設計算法，然後才開發程式，最後測試及除錯。</div>
+    </div>
+
+  </section>
+
+  <h2>延伸閱讀</h2>
+  <p class="muted">
+    原文細節可閱讀教科書：《明德資訊及通訊科技 — 計算思維與程式編寫（必修部分 D1）》第 1 章；
+    備考重點可參考 ICT Vault 的 <em>D1_問題建構和分析</em> 源頁。
+  </p>
+
+  <nav class="nav">
+    <a href="./0014-c6-網絡保安措施.html">← 上一課：C6 網絡保安措施</a>
+    <a href="../index.html">課程目錄</a>
+    <a href="./0016-d2-算法設計一.html">下一課：D2 算法設計一 →</a>
+  </nav>
+
+  <div class="ask">💬 有不明白？可以叫「<strong>自學課程agent</strong>」幫你再講深入一點或出多些練習。</div>
+
+</main>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

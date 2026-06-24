@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>數據表之間的SQL操作｜ICT 自學課程</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main class="wrap">
+
+  <div class="crumb">ICT 自學課程 · 選修部分 A 數據庫 · 第 26 / 36 課</div>
+  <h1>選A3　數據表之間的 SQL 操作</h1>
+
+  <div class="goals">
+    <div class="label">📌 學習重點</div>
+    <ul>
+      <li>理解為何要連接（JOIN）數據表，以及外鍵碼在連接中的角色。</li>
+      <li>分辨 INNER JOIN 與 LEFT JOIN 的結果差異，並掌握等連接（Equi-join）。</li>
+      <li>編寫多表 JOIN 查詢，並配合 WHERE、GROUP BY、HAVING 使用。</li>
+      <li>運用子查詢（IN、NOT IN、比較運算符）處理較複雜的條件。</li>
+      <li>認識集合運算（UNION 等）及索引（Index）的目的、優缺點與二分搜索效率。</li>
+    </ul>
+  </div>
+
+  <h2>一、連接數據表（JOIN）</h2>
+  <p>數據庫通常將相關數據分散在多個數據表中，再用外鍵碼互相關聯。例如 STUDENT 數據表存學生資料（含 CID 學會識別碼），CLUB 數據表存學會資料。要同時顯示學生姓名和其學會名稱，就需要把兩個數據表「拼合」起來，這個操作就是 JOIN。</p>
+
+  <div class="callout">
+    <span class="label">必記定義</span>
+    <strong>JOIN（連接）</strong>：將兩個或多個數據表的數據，按指定條件合併為一個結果集的操作。
+  </div>
+
+  <h3>A INNER JOIN（內連接）</h3>
+  <div class="callout">
+    <span class="label">必考點</span>
+    <strong>INNER JOIN</strong> 只返回<strong>兩個數據表都有匹配記錄</strong>的結果。不匹配的記錄（包括外鍵碼為 NULL 的記錄）<strong>不會</strong>出現。
+  </div>
+  <pre><code>-- 基本語法
+SELECT field1, field2, ...
+FROM table1
+INNER JOIN table2 ON table1.field = table2.field;
+
+-- 例子：列出學生姓名和其學會名稱（只列出已加入學會的學生）
+SELECT student.name, club.name AS club_name
+FROM student
+INNER JOIN club ON student.cid = club.cid;</code></pre>
+
+  <p>以下列數據為例：</p>
+  <table>
+    <tr><th>STUDENT（SID, NAME, CID）</th><th>CLUB（CID, NAME）</th></tr>
+    <tr><td>03493, Ada, 2</td><td>1, Chess Club</td></tr>
+    <tr><td>03496, Clem, 1</td><td>2, Art Club</td></tr>
+    <tr><td>03505, Eva, 4</td><td>3, English Club</td></tr>
+    <tr><td>03517, Ben, NULL</td><td>4, Science Club</td></tr>
+  </table>
+  <p>INNER JOIN 的結果：</p>
+  <table>
+    <tr><th>NAME</th><th>CLUB NAME</th></tr>
+    <tr><td>Ada</td><td>Art Club</td></tr>
+    <tr><td>Clem</td><td>Chess Club</td></tr>
+    <tr><td>Eva</td><td>Science Club</td></tr>
+  </table>
+  <p>Ben 不出現（CID 為 NULL），English Club 也不出現（沒有學生加入）。</p>
+
+  <h3>B LEFT JOIN（左外連接）</h3>
+  <div class="callout">
+    <span class="label">必考點</span>
+    <strong>LEFT JOIN</strong> 返回<strong>左數據表的所有記錄</strong>，即使右數據表沒有匹配記錄（右側欄位顯示 NULL）。
+  </div>
+  <pre><code>-- 例子：列出所有學生及其學會名稱（包括未加入學會的學生）
+SELECT student.name, club.name AS club_name
+FROM student
+LEFT JOIN club ON student.cid = club.cid;</code></pre>
+  <p>LEFT JOIN 的結果：</p>
+  <table>
+    <tr><th>NAME</th><th>CLUB NAME</th></tr>
+    <tr><td>Ada</td><td>Art Club</td></tr>
+    <tr><td>Clem</td><td>Chess Club</td></tr>
+    <tr><td>Eva</td><td>Science Club</td></tr>
+    <tr><td>Ben</td><td>NULL</td></tr>
+  </table>
+  <p>Ben 出現了（CID 為 NULL），但其 CLUB NAME 顯示為 NULL。</p>
+
+  <h3>INNER JOIN 與 LEFT JOIN 比較</h3>
+  <table>
+    <tr><th>特性</th><th>INNER JOIN</th><th>LEFT JOIN</th></tr>
+    <tr><td>左表記錄</td><td>只保留有匹配的</td><td>全部保留</td></tr>
+    <tr><td>右表記錄</td><td>只保留有匹配的</td><td>只保留有匹配的</td></tr>
+    <tr><td>NULL 外鍵記錄</td><td>不出現</td><td>出現（右側為 NULL）</td></tr>
+  </table>
+
+  <h3>C 等連接（Equi-join）</h3>
+  <p>等連接是 INNER JOIN 的另一種寫法，使用 WHERE 子句指定連接條件，代替 ON。</p>
+  <pre><code>-- 等連接（效果與 INNER JOIN 相同）
+SELECT * FROM student, club
+WHERE student.cid = club.cid;
+
+-- 等同於
+SELECT * FROM student
+INNER JOIN club ON student.cid = club.cid;</code></pre>
+
+  <h3>D 多表 JOIN 與聚合</h3>
+  <pre><code>-- 連接三個數據表：學生加入學會，學會由老師負責
+SELECT student.name, club.name, teacher.name AS teacher_name
+FROM student
+INNER JOIN club ON student.cid = club.cid
+INNER JOIN teacher ON club.tid = teacher.tid;
+
+-- 統計每個學會的成員人數（用 LEFT JOIN 保留無成員的學會）
+SELECT club.name, COUNT(student.sid) AS member_count
+FROM club
+LEFT JOIN student ON club.cid = student.cid
+GROUP BY club.cid;</code></pre>
+
+  <div class="callout">
+    <span class="label">必考點：JOIN 統計時的 COUNT</span>
+    使用 LEFT JOIN 統計數量時，NULL 外鍵的記錄 <code>COUNT(field)</code> 不計入，但 <code>COUNT(*)</code> 會計入。要統計每組真正的成員數，宜用 COUNT(具體欄位)。
+  </div>
+
+  <h3>JOIN 查詢的執行順序</h3>
+  <pre><code>FROM + JOIN   合併數據表
+   ↓
+WHERE         篩選記錄（合併後的數據上進行）
+   ↓
+GROUP BY      分組
+   ↓
+HAVING        篩選分組
+   ↓
+SELECT        選擇欄位
+   ↓
+ORDER BY      排序</code></pre>
+
+  <h2>二、子查詢（Subquery）</h2>
+  <div class="callout">
+    <span class="label">必記定義</span>
+    <strong>子查詢（Subquery）</strong>：在一個 SQL 語句中嵌套另一個 SELECT 語句，用於處理更複雜的查詢條件。子查詢必須以括號包圍。
+  </div>
+  <pre><code>-- 使用 IN：找出加入了「有超過 10 名成員學會」的學生
+SELECT name FROM student
+WHERE cid IN (
+    SELECT cid FROM club WHERE member_count > 10
+);
+
+-- 使用 NOT IN：找出未被任何學生加入的學會
+SELECT name FROM club
+WHERE cid NOT IN (
+    SELECT cid FROM student WHERE cid IS NOT NULL
+);
+
+-- 使用比較運算符：找出分數高於全班平均分的學生
+SELECT name, score FROM student
+WHERE score > (SELECT AVG(score) FROM student);</code></pre>
+
+  <h2>三、集合運算</h2>
+  <p>集合運算用於合併兩個 SELECT 語句的結果。</p>
+  <table>
+    <tr><th>運算</th><th>說明</th></tr>
+    <tr><td>UNION</td><td>合併兩個查詢結果（去除重複）</td></tr>
+    <tr><td>UNION ALL</td><td>合併兩個查詢結果（保留重複）</td></tr>
+    <tr><td>INTERSECT</td><td>取兩個結果的交集</td></tr>
+    <tr><td>EXCEPT</td><td>取存在於第一結果但不在第二結果的記錄（差集）</td></tr>
+  </table>
+  <pre><code>-- UNION：找出加入 Chess Club 或 Art Club 的學生（去除重複）
+SELECT name FROM student WHERE cid = 1
+UNION
+SELECT name FROM student WHERE cid = 2;</code></pre>
+
+  <h2>四、索引（Index）</h2>
+  <div class="callout">
+    <span class="label">必記定義</span>
+    <strong>索引（Index）</strong>：為特定欄位建立的排序結構，讓 DBMS 能以<strong>二分搜索</strong>加快數據檢索速度。
+  </div>
+  <pre><code>-- 建立索引
+CREATE INDEX idx_name ON student(name);
+
+-- 刪除索引
+DROP INDEX idx_name ON student;</code></pre>
+
+  <h3>索引的優缺點</h3>
+  <table>
+    <tr><th>優點</th><th>缺點</th></tr>
+    <tr><td>加快數據檢索速度</td><td>佔用額外儲存空間</td></tr>
+    <tr><td>允許二分搜索，減少比較次數</td><td>插入、更新、刪除時需同時更新索引，降低速度</td></tr>
+  </table>
+
+  <div class="callout">
+    <span class="label">必考點：何時建立索引</span>
+    只應為<strong>頻繁被搜索</strong>的欄位建立索引，不應為所有欄位都建立索引。因為每次插入／更新／刪除記錄時，所有索引都須一併更新，且每個索引都會佔用額外空間。
+  </div>
+
+  <h3>二分搜索效率</h3>
+  <p>排序後可用二分搜索，最多搜索次數約為 ⌈log₂(記錄數)⌉。</p>
+  <table>
+    <tr><th>記錄數</th><th>最壞情況搜索次數</th></tr>
+    <tr><td>15</td><td>4 次</td></tr>
+    <tr><td>1,000</td><td>約 10 次</td></tr>
+    <tr><td>1,000,000</td><td>約 20 次</td></tr>
+  </table>
+
+  <h2>關鍵詞</h2>
+  <p class="keywords">
+    <a href="../reference/glossary-選A.html#join">JOIN</a>
+    <a href="../reference/glossary-選A.html#inner-join">INNER JOIN</a>
+    <a href="../reference/glossary-選A.html#left-join">LEFT JOIN</a>
+    <a href="../reference/glossary-選A.html#equi-join">等連接</a>
+    <a href="../reference/glossary-選A.html#subquery">子查詢</a>
+    <a href="../reference/glossary-選A.html#set-operation">集合運算</a>
+    <a href="../reference/glossary-選A.html#index">索引</a>
+    <a href="../reference/glossary-選A.html#foreign-key">外鍵碼</a>
+  </p>
+
+  <section class="quiz">
+    <h2>🧠 即時測驗</h2>
+
+    <div class="q">
+      <div class="stem">外鍵碼為 NULL 的學生記錄，在哪種連接下會出現？</div>
+      <button class="opt" data-correct="false">只在 INNER JOIN 出現</button>
+      <button class="opt" data-correct="true">會在 LEFT JOIN 出現</button>
+      <button class="opt" data-correct="false">兩種連接都不出現</button>
+      <button class="opt" data-correct="false">兩種連接都會出現</button>
+      <div class="explain">LEFT JOIN 保留左表所有記錄，故 NULL 外鍵記錄會出現（右側為 NULL）；INNER JOIN 則不出現。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">等連接（Equi-join）的效果等同於下列哪一種連接？</div>
+      <button class="opt" data-correct="true">等同於 INNER JOIN</button>
+      <button class="opt" data-correct="false">等同於 LEFT JOIN</button>
+      <button class="opt" data-correct="false">等同於並集運算</button>
+      <button class="opt" data-correct="false">等同於差集運算</button>
+      <div class="explain">等連接以 WHERE 指定連接條件，結果與 INNER JOIN 相同，只列出兩表都有匹配的記錄。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">下列哪個集合運算會去除重複的結果？</div>
+      <button class="opt" data-correct="false">使用 UNION ALL</button>
+      <button class="opt" data-correct="true">使用 UNION 運算</button>
+      <button class="opt" data-correct="false">使用 INNER JOIN</button>
+      <button class="opt" data-correct="false">使用 LEFT JOIN</button>
+      <div class="explain">UNION 合併結果並去除重複；UNION ALL 則保留重複的記錄。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">關於索引（Index）的描述，哪一項正確？</div>
+      <button class="opt" data-correct="false">應為所有欄位建立索引</button>
+      <button class="opt" data-correct="true">會減慢插入與更新操作</button>
+      <button class="opt" data-correct="false">完全不佔用儲存空間</button>
+      <button class="opt" data-correct="false">只能用於主關鍵碼欄位</button>
+      <div class="explain">索引加快檢索，但會佔用空間並令插入／更新／刪除變慢，故只宜為頻繁搜索的欄位建立。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">對 1,000 筆已排序記錄作二分搜索，最壞情況約需多少次？</div>
+      <button class="opt" data-correct="false">約需 1,000 次</button>
+      <button class="opt" data-correct="false">約需 500 次</button>
+      <button class="opt" data-correct="true">約需 10 次比較</button>
+      <button class="opt" data-correct="false">約需 100 次</button>
+      <div class="explain">二分搜索次數約為 log₂(1000) ≈ 10，遠少於逐行掃描的 1,000 次。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">子查詢在 SQL 語句中必須注意甚麼？</div>
+      <button class="opt" data-correct="true">必須以括號包圍起來</button>
+      <button class="opt" data-correct="false">必須放在 FROM 之前</button>
+      <button class="opt" data-correct="false">不可使用聚合函數</button>
+      <button class="opt" data-correct="false">只能用於 DDL 語句</button>
+      <div class="explain">子查詢是嵌套的 SELECT，必須用括號包圍；它可使用聚合函數（如 AVG），常配合 IN 或比較運算符。</div>
+    </div>
+
+  </section>
+
+  <h2>延伸閱讀</h2>
+  <p class="muted">
+    原文細節可參閱教科書：《明德資訊及通訊科技 — 數據庫（選修部分 A）》第 3 章；
+    備考重點可參考 ICT Vault 的 <em>選修A3_數據表之間的SQL操作</em> 源頁，以及 <em>entities/sql-join-types</em>。
+  </p>
+
+  <nav class="nav">
+    <a href="./0025-xa2-SQL運算符與函數.html">← 上一課：選A2 SQL運算符與函數</a>
+    <a href="../index.html">課程目錄</a>
+    <a href="./0027-xa4-關聯式數據庫.html">下一課：選A4 關聯式數據庫 →</a>
+  </nav>
+
+  <div class="ask">💬 有不明白？可以叫「<strong>自學課程agent</strong>」幫你再講深入一點或出多些練習。</div>
+
+</main>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

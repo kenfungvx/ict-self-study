@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>數據結構｜ICT 自學課程</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main class="wrap">
+
+  <div class="crumb">ICT 自學課程 · 選修部分 C 算法與程式編寫 · 第 33 / 36 課</div>
+  <h1>選C5　數據結構</h1>
+
+  <div class="goals">
+    <div class="label">📌 學習重點</div>
+    <ul>
+      <li>理解數據結構與指示標（Pointer）的概念。</li>
+      <li>掌握堆疊（Stack）的 LIFO 模式及 push／pop／peek 操作。</li>
+      <li>掌握隊列（Queue）的 FIFO 模式及 enqueue／dequeue 操作。</li>
+      <li>認識鏈表（Linked List）的節點結構與插入、刪除操作。</li>
+      <li>比較堆疊、隊列、鏈表與陣列的特性。</li>
+    </ul>
+  </div>
+
+  <h2>1. 數據結構與指示標</h2>
+  <div class="callout">
+    <span class="label">定義</span>
+    數據結構是在電腦記憶體中儲存和組織數據的方式，決定數據的序列和位置。指示標（Pointer）是儲存記憶體位址的變量，指向另一個變量的位置。
+  </div>
+  <p>陣列能以索引直接存取任何一項（直接／隨機存取），而堆疊、隊列、鏈表則對存取位置有特定限制或順序。</p>
+
+  <h2>2. 堆疊（Stack）</h2>
+  <div class="callout">
+    <span class="label">定義</span>
+    堆疊（Stack）採用後進先出（LIFO，Last-In First-Out）模式：推入（Push）把數據加到頂端，彈出（Pop）從頂端取出數據。
+  </div>
+  <p>堆疊像一疊碟子，最後放上去的最先被取走。Python 可用列表的末端來實作：</p>
+<pre><code>the_stack = []
+the_stack.append('A')    # Push → ['A']
+the_stack.append('B')    # Push → ['A', 'B']
+the_stack.append('C')    # Push → ['A', 'B', 'C']
+
+temp = the_stack.pop()   # Pop → temp='C'，堆疊 ['A', 'B']
+top = the_stack[-1]      # Peek → 'B'（查看頂端，不移除）
+is_empty = len(the_stack) == 0   # 檢查是否為空</code></pre>
+  <p>常見的堆疊操作子程式：</p>
+<pre><code>def push(stack, item):
+    stack.append(item)
+
+def pop(stack):
+    if not isEmpty(stack):
+        return stack.pop()
+    else:
+        print("下溢錯誤！堆疊為空")
+
+def peek(stack):
+    if not isEmpty(stack):
+        return stack[-1]
+
+def isEmpty(stack):
+    return len(stack) == 0</code></pre>
+  <div class="callout">
+    <span class="label">必記</span>
+    上溢錯誤（Overflow）：嘗試推入已滿的堆疊；下溢錯誤（Underflow）：嘗試從空堆疊彈出。堆疊以列表的<strong>末端</strong>為頂端，故 <code>pop()</code> 移除末端。
+  </div>
+  <p>堆疊在電腦系統的典型應用：復原／取消復原（Undo／Redo）以兩個堆疊互相 push／pop；函數調用堆疊（Call Stack）在每次調用子程式時推入返回位址，子程式完成後彈出並返回。</p>
+
+  <h2>3. 隊列（Queue）</h2>
+  <div class="callout">
+    <span class="label">定義</span>
+    隊列（Queue）採用先進先出（FIFO，First-In First-Out）模式：排隊（Enqueue）把數據加到末端，離隊（Dequeue）從前端取出數據。
+  </div>
+  <p>隊列像排隊買票，先排隊的先離開。Python 可用列表的末端加入、前端取出來實作：</p>
+<pre><code>the_queue = []
+the_queue.append('A')    # Enqueue → ['A']
+the_queue.append('B')    # Enqueue → ['A', 'B']
+the_queue.append('C')    # Enqueue → ['A', 'B', 'C']
+
+temp = the_queue.pop(0)  # Dequeue → temp='A'，隊列 ['B', 'C']</code></pre>
+<pre><code>def enqueue(queue, item):
+    queue.append(item)
+
+def dequeue(queue):
+    if not isEmpty(queue):
+        return queue.pop(0)
+    else:
+        print("下溢錯誤！隊列為空")
+
+def isEmpty(queue):
+    return len(queue) == 0</code></pre>
+  <div class="callout">
+    <span class="label">必記</span>
+    堆疊用 <code>pop()</code> 移除末端（頂端）；隊列用 <code>pop(0)</code> 移除前端（首端）。兩者切勿混淆。
+  </div>
+  <p>隊列的應用包括列印機隊列（先送出的先列印）、作業系統進程排程，以及鍵盤緩衝區。為避免頻繁移動數據，可用固定大小陣列實作循環隊列（Circular Queue），以 <code>(next + 1) % N</code> 計算下一個位置。</p>
+
+  <h2>4. 線性鏈表（Linked List）</h2>
+  <div class="callout">
+    <span class="label">定義</span>
+    鏈表（Linked List）由節點（Node）組成，每個節點儲存自身的數據，以及指向下一個節點的指示標。最後一個節點的指示標為空（null）。
+  </div>
+  <p>文字流程圖如下，箭咀代表指示標：</p>
+<pre><code>linked_list（首項指示標）
+    ↓
+[A | →] → [B | →] → [C | →] → [D | null]
+ 節點      節點       節點       最後節點</code></pre>
+  <h3>插入與刪除節點</h3>
+  <p>在 A 之後插入新節點 E，順序非常重要：</p>
+<pre><code>步驟 1：先把 E 的指示標指向 B
+步驟 2：再把 A 的指示標指向 E</code></pre>
+  <div class="callout">
+    <span class="label">常見錯誤</span>
+    插入時必須先設置新節點 E 的指示標，再修改前一個節點 A 的指示標。若次序顛倒，就會找不到 B，導致記憶體洩漏（Memory Leak）。
+  </div>
+  <p>刪除節點 B 只需把 A 的指示標越過 B，直接指向 C，B 便無法再從鏈表存取。</p>
+  <h3>以陣列實作鏈表</h3>
+  <p>用兩個陣列模擬：<code>D[i]</code> 儲存節點數據，<code>NP[i]</code> 儲存下一個節點的索引（以 10 代表空指示標）：</p>
+<pre><code>D  = [None, "Iris", "Ada", "Peter", "Ben", None]
+NP = [None,    2,     10,     1,      3,   None]
+start = 5    # 首個節點的索引
+
+def printList():
+    current = start
+    while current != 10:    # 10 = 空指示標
+        print(D[current])
+        current = NP[current]</code></pre>
+  <h3>雙向鏈表</h3>
+  <p>雙向鏈表（Doubly Linked List）的每個節點有兩個指示標：<code>prev</code> 指向前一個、<code>next</code> 指向後一個，可由兩個方向存取，但佔用更多記憶體。</p>
+
+  <h2>5. 比較</h2>
+  <table>
+    <tr><th>特性</th><th>鏈表</th><th>陣列</th></tr>
+    <tr><td>儲存數據類型</td><td>可不同類型</td><td>相同類型</td></tr>
+    <tr><td>數據存取方式</td><td>順序存取（慢）</td><td>直接／隨機存取（快）</td></tr>
+    <tr><td>加入／刪除數據</td><td>快（只改指示標）</td><td>慢（需移動元素）</td></tr>
+    <tr><td>記憶體分配</td><td>分散，動態</td><td>連續，固定</td></tr>
+  </table>
+  <table>
+    <tr><th>特性</th><th>堆疊（Stack）</th><th>隊列（Queue）</th></tr>
+    <tr><td>操作模式</td><td>LIFO 後進先出</td><td>FIFO 先進先出</td></tr>
+    <tr><td>加入位置</td><td>頂端</td><td>末端</td></tr>
+    <tr><td>移除位置</td><td>頂端</td><td>前端</td></tr>
+    <tr><td>Python 移除</td><td><code>pop()</code></td><td><code>pop(0)</code></td></tr>
+    <tr><td>典型應用</td><td>Undo／Redo</td><td>列印隊列</td></tr>
+  </table>
+
+  <h2>關鍵詞</h2>
+  <p class="keywords">
+    <a href="../reference/glossary-選C.html#data-structure">數據結構</a>
+    <a href="../reference/glossary-選C.html#pointer">指示標</a>
+    <a href="../reference/glossary-選C.html#stack">堆疊</a>
+    <a href="../reference/glossary-選C.html#lifo">LIFO</a>
+    <a href="../reference/glossary-選C.html#queue">隊列</a>
+    <a href="../reference/glossary-選C.html#fifo">FIFO</a>
+    <a href="../reference/glossary-選C.html#linked-list">鏈表</a>
+    <a href="../reference/glossary-選C.html#node">節點</a>
+  </p>
+
+  <section class="quiz">
+    <h2>🧠 即時測驗</h2>
+
+    <div class="q">
+      <div class="stem">堆疊採用哪一種數據存取模式？</div>
+      <button class="opt" data-correct="false">先進先出（FIFO）</button>
+      <button class="opt" data-correct="true">後進先出（LIFO）</button>
+      <button class="opt" data-correct="false">隨機存取（Random）</button>
+      <button class="opt" data-correct="false">優先序列（Priority）</button>
+      <div class="explain">堆疊是後進先出（LIFO），最後推入的項目最先被彈出。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">在 Python 用列表實作隊列，離隊（Dequeue）應使用哪個語句？</div>
+      <button class="opt" data-correct="false">使用 <code>pop()</code> 取末端</button>
+      <button class="opt" data-correct="true">使用 <code>pop(0)</code> 取前端</button>
+      <button class="opt" data-correct="false">使用 <code>append()</code> 加入</button>
+      <button class="opt" data-correct="false">使用 <code>insert()</code> 插入</button>
+      <div class="explain">隊列從前端取出，故用 <code>pop(0)</code>；<code>pop()</code> 取末端是堆疊的做法。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">在鏈表 A 之後插入新節點 E，正確的操作次序是？</div>
+      <button class="opt" data-correct="true">先設 E 指向 B 再改 A</button>
+      <button class="opt" data-correct="false">先改 A 指向 E 再設 E</button>
+      <button class="opt" data-correct="false">同時刪除 B 再插入 E</button>
+      <button class="opt" data-correct="false">先刪首節點再加 E 入</button>
+      <div class="explain">必須先把 E 的指示標指向 B，再把 A 指向 E；否則會找不到 B，造成記憶體洩漏。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">從空的堆疊嘗試彈出項目，會出現甚麼錯誤？</div>
+      <button class="opt" data-correct="false">上溢錯誤（Overflow）</button>
+      <button class="opt" data-correct="true">下溢錯誤（Underflow）</button>
+      <button class="opt" data-correct="false">語法錯誤（Syntax）</button>
+      <button class="opt" data-correct="false">索引錯誤（Indexing）</button>
+      <div class="explain">從空堆疊彈出屬下溢錯誤；推入已滿的堆疊才是上溢錯誤。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">比較鏈表與陣列，下列哪項描述鏈表的特點正確？</div>
+      <button class="opt" data-correct="false">支援快速的隨機存取</button>
+      <button class="opt" data-correct="true">插入刪除只需改指示標</button>
+      <button class="opt" data-correct="false">記憶體必須連續分配</button>
+      <button class="opt" data-correct="false">只能儲存相同的類型</button>
+      <div class="explain">鏈表插入／刪除只需修改指示標，很快；但只能順序存取，不支援快速隨機存取。</div>
+    </div>
+  </section>
+
+  <h2>延伸閱讀</h2>
+  <p class="muted">
+    原文細節可閱讀教科書：《明德資訊及通訊科技 — 算法與程式編寫（選修部分 C）》第 5 章；
+    備考重點可參考 ICT Vault 的 <em>選修C5_數據結構</em> 及 entities 中的 <em>stack-operations</em>、<em>queue-operations</em>，比較頁 <em>stack-vs-queue</em>。
+  </p>
+
+  <nav class="nav">
+    <a href="./0032-xc4-子程式.html">← 選C4 子程式</a>
+    <a href="../index.html">課程目錄</a>
+    <a href="./0034-xc6-檢索及排序.html">選C6 檢索及排序 →</a>
+  </nav>
+
+  <div class="ask">💬 有不明白？可以叫「<strong>自學課程agent</strong>」幫你再講深入一點或出多一些練習。</div>
+
+</main>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

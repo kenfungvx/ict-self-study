@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>網絡安全和私隱威脅｜ICT 自學課程</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main class="wrap">
+
+  <div class="crumb">ICT 自學課程 · 單元 C 互聯網及其應用 · 第 13 / 36 課</div>
+  <h1>C5　網絡安全和私隱威脅</h1>
+
+  <div class="goals">
+    <div class="label">📌 學習重點</div>
+    <ul>
+      <li>認識各類惡意軟件（病毒、蠕蟲、木馬、間諜、廣告、勒索軟件）的特性</li>
+      <li>分辨病毒、蠕蟲、木馬程式在自我複製、依附程式、傳播方式上的關鍵差異</li>
+      <li>了解網絡釣魚與 DoS／DDoS 攻擊的運作方式及識別方法</li>
+      <li>認識常見的網絡私隱威脅（個人資料洩漏、Cookie 追蹤等）</li>
+      <li>掌握各種保安措施與其對應防禦的威脅</li>
+    </ul>
+  </div>
+
+  <h2>1. 惡意軟件（Malware）</h2>
+  <p><strong>惡意軟件（Malware）</strong>泛指會損壞電腦功能、竊取數據、取得未授權存取或攻擊網絡的程式。下表整理六種常見惡意軟件的核心特性。</p>
+  <table>
+    <tr><th>類型</th><th>自我複製</th><th>依附其他程式</th><th>網絡自動傳播</th><th>主要威脅</th></tr>
+    <tr><td>電腦病毒（Virus）</td><td>會</td><td>會（依附可執行檔／文件）</td><td>否（需用戶執行）</td><td>刪除／破壞檔案</td></tr>
+    <tr><td>蠕蟲（Worm）</td><td>會</td><td>否</td><td>會（自動傳播）</td><td>耗盡網絡資源</td></tr>
+    <tr><td>木馬程式（Trojan）</td><td>否</td><td>否（偽裝成應用程式）</td><td>否</td><td>後門、遠程控制</td></tr>
+    <tr><td>間諜軟件（Spyware）</td><td>—</td><td>—</td><td>—</td><td>竊取個人資料</td></tr>
+    <tr><td>廣告軟件（Adware）</td><td>—</td><td>—</td><td>—</td><td>強制顯示廣告</td></tr>
+    <tr><td>勒索軟件（Ransomware）</td><td>—</td><td>—</td><td>—</td><td>加密檔案勒索金錢</td></tr>
+  </table>
+
+  <h3>病毒、蠕蟲、木馬的關鍵分別</h3>
+  <ul>
+    <li><strong>電腦病毒</strong>：必須<strong>依附</strong>於其他可執行檔或文件、需<strong>用戶執行</strong>才啟動，能自我複製到同一電腦的其他檔案。</li>
+    <li><strong>蠕蟲</strong>：<strong>不需依附</strong>任何檔案、能獨立存在並<strong>自動在網絡傳播</strong>，常透過電郵附件擴散（如 ILOVEYOU 病毒）。</li>
+    <li><strong>木馬程式</strong>：偽裝成實用應用程式吸引用戶下載，執行後建立<strong>後門</strong>讓黑客遠程控制；<strong>不會自我複製</strong>，這是它與病毒、蠕蟲的最大分別。</li>
+  </ul>
+
+  <div class="callout">
+    <span class="label">必考考點</span>
+    <strong>木馬程式不會自我複製</strong>（自我複製是病毒和蠕蟲的特性）；<strong>蠕蟲不需依附任何程式</strong>（依附程式是病毒的特性）。防範木馬可留意應用程式要求的權限是否合理，並只安裝官方或信譽良好的應用程式。
+  </div>
+
+  <h3>間諜軟件與廣告軟件</h3>
+  <table>
+    <tr><th></th><th>間諜軟件</th><th>廣告軟件</th></tr>
+    <tr><td>目的</td><td>竊取個人資料（密碼、瀏覽記錄）</td><td>顯示廣告以獲利</td></tr>
+    <tr><td>隱藏性</td><td>善於隱藏，難以察覺</td><td>較明顯（彈出廣告）</td></tr>
+    <tr><td>破壞性</td><td>不具破壞性（低調竊取）</td><td>干擾用戶體驗</td></tr>
+    <tr><td>常見途徑</td><td>嵌入免費軟件</td><td>嵌入免費軟件</td></tr>
+  </table>
+  <p>若瀏覽器首頁被更改、「我的最愛」被加入陌生網頁、被強制安裝工具列或不斷彈出廣告，可能就是中了間諜或廣告軟件。</p>
+
+  <h3>勒索軟件（Ransomware）</h3>
+  <p>勒索軟件會加密受害者的檔案，要求繳付贖金（常為比特幣）才解密。其運作流程如下：</p>
+  <pre><code>黑客發送勒索軟件
+   │
+   ▼ 電腦受感染
+勒索軟件加密所有檔案
+   │
+   ├─► 繳付贖金 ──► 可能獲得解密密鑰
+   └─► 不繳付 ──► 時限後永久刪除檔案</code></pre>
+  <p>2017 年的 <strong>WannaCry</strong> 利用 Windows 漏洞以蠕蟲方式傳播，要求以比特幣支付贖金。防範方法是<strong>定期更新作業系統</strong>及<strong>定期備份檔案</strong>。</p>
+
+  <h2>2. 其他網絡保安風險</h2>
+  <h3>網絡釣魚（Phishing）</h3>
+  <p>網絡釣魚透過<strong>偽冒電郵或網站</strong>，欺騙用戶透露帳號、密碼、信用卡號碼等個人資料。</p>
+  <pre><code>黑客 ──發送偽冒電郵──► 用戶
+用戶 ──點擊連結──► 偽冒網站
+偽冒網站 ──騙取──► 個人資料／密碼 ──► 黑客</code></pre>
+  <p>識別方法：留意可疑的寄件人地址、緊迫語氣（如「立即行動！」）、與正版不同的連結，以及語法錯誤。</p>
+
+  <h3>DoS 與 DDoS 攻擊</h3>
+  <p><strong>DoS（拒絕服務攻擊）</strong>向目標伺服器發送大量請求，耗盡其資源，使合法用戶無法使用服務。</p>
+  <table>
+    <tr><th>類型</th><th>說明</th></tr>
+    <tr><td>DoS</td><td>來自單一來源的攻擊</td></tr>
+    <tr><td>DDoS</td><td>分散式 DoS，由多台（殭屍）電腦同時發動</td></tr>
+  </table>
+
+  <h2>3. 網絡私隱威脅</h2>
+  <table>
+    <tr><th>威脅</th><th>說明</th></tr>
+    <tr><td>個人資料洩漏</td><td>黑客入侵數據庫，洩露個人資料</td></tr>
+    <tr><td>Cookie 追蹤</td><td>網站用 Cookie 記錄瀏覽習慣</td></tr>
+    <tr><td>社交媒體過度分享</td><td>個人資料被收集用於廣告或詐騙</td></tr>
+    <tr><td>位置追蹤</td><td>應用程式存取 GPS 位置</td></tr>
+    <tr><td>身份盜竊</td><td>利用他人身份資料進行詐騙</td></tr>
+  </table>
+  <p><strong>Cookie</strong> 是網站儲存在用戶裝置上的小型文字檔案，可用於記錄登入狀態（方便），也可用於追蹤瀏覽習慣（構成私隱威脅）。</p>
+
+  <h2>4. 各種保安措施對應的威脅</h2>
+  <p>不同威脅需要不同的保安措施配合（詳細措施在 C6 進一步介紹）。</p>
+  <table>
+    <tr><th>措施</th><th>功能</th><th>防禦的威脅</th></tr>
+    <tr><td>防毒軟件</td><td>偵測和移除惡意軟件</td><td>病毒、蠕蟲、木馬</td></tr>
+    <tr><td>防火牆</td><td>過濾網絡流量</td><td>未授權存取、DoS</td></tr>
+    <tr><td>定期更新</td><td>修補安全漏洞</td><td>利用漏洞的攻擊（如 WannaCry）</td></tr>
+    <tr><td>強密碼</td><td>防止猜測／暴力破解</td><td>帳號入侵</td></tr>
+    <tr><td>雙重認證</td><td>額外身份驗證</td><td>密碼洩露後的保護</td></tr>
+    <tr><td>定期備份</td><td>使資料可恢復</td><td>勒索軟件、數據損失</td></tr>
+    <tr><td>垃圾郵件過濾</td><td>過濾可疑電郵</td><td>釣魚、蠕蟲（電郵途徑）</td></tr>
+  </table>
+  <p>保護私隱方面，可調整社交媒體的私隱設定、使用 VPN 加密流量並隱藏 IP、使用匿名瀏覽模式、避免在公共 Wi-Fi 進行敏感活動，以及細閱應用程式的私隱政策。</p>
+
+  <div class="callout">
+    <span class="label">常見錯誤</span>
+    <strong>間諜軟件不具破壞性</strong>，而是低調竊取資料；勒索軟件才會加密並破壞資料的可用性。<strong>匿名瀏覽模式</strong>只是不在本機保存記錄，仍可能被 ISP 追蹤。
+  </div>
+
+  <h2>關鍵詞</h2>
+  <p class="keywords">
+    <a href="../reference/glossary-C.html#malware">惡意軟件</a>
+    <a href="../reference/glossary-C.html#virus">電腦病毒</a>
+    <a href="../reference/glossary-C.html#worm">蠕蟲</a>
+    <a href="../reference/glossary-C.html#trojan">木馬程式</a>
+    <a href="../reference/glossary-C.html#spyware">間諜軟件</a>
+    <a href="../reference/glossary-C.html#adware">廣告軟件</a>
+    <a href="../reference/glossary-C.html#ransomware">勒索軟件</a>
+    <a href="../reference/glossary-C.html#phishing">網絡釣魚</a>
+    <a href="../reference/glossary-C.html#DoS">DoS／DDoS</a>
+    <a href="../reference/glossary-C.html#cookie">Cookie</a>
+  </p>
+
+  <section class="quiz">
+    <h2>🧠 即時測驗</h2>
+
+    <div class="q">
+      <div class="stem">下列哪一種惡意軟件「不會」自我複製？</div>
+      <button class="opt" data-correct="false">電腦病毒 Virus</button>
+      <button class="opt" data-correct="false">網絡蠕蟲 Worm</button>
+      <button class="opt" data-correct="true">木馬程式 Trojan</button>
+      <button class="opt" data-correct="false">巨集型的病毒</button>
+      <div class="explain">木馬程式不會自我複製，這是它與病毒、蠕蟲的主要分別；它偽裝成應用程式並建立後門讓黑客遠程控制。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">蠕蟲（Worm）與病毒最大的不同在哪裡？</div>
+      <button class="opt" data-correct="true">不需依附即傳播</button>
+      <button class="opt" data-correct="false">必須依附可執行檔</button>
+      <button class="opt" data-correct="false">需要用戶手動執行</button>
+      <button class="opt" data-correct="false">完全不會自我複製</button>
+      <div class="explain">蠕蟲不需依附任何檔案、能獨立存在並自動在網絡傳播；病毒則必須依附程式且需用戶執行才啟動。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">勒索軟件（Ransomware）造成的主要威脅是甚麼？</div>
+      <button class="opt" data-correct="false">不斷彈出的廣告</button>
+      <button class="opt" data-correct="true">加密檔案勒索贖金</button>
+      <button class="opt" data-correct="false">低調竊取個資料</button>
+      <button class="opt" data-correct="false">耗盡網絡的資源</button>
+      <div class="explain">勒索軟件加密受害者檔案並要求繳付贖金（常為比特幣），如 WannaCry；防範方法是定期更新系統及備份檔案。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">下列哪一項是網絡釣魚（Phishing）的常見特徵？</div>
+      <button class="opt" data-correct="true">緊迫語氣加假連結</button>
+      <button class="opt" data-correct="false">完全沒有附帶連結</button>
+      <button class="opt" data-correct="false">寄件人地址很正常</button>
+      <button class="opt" data-correct="false">內容毫無錯別字句</button>
+      <div class="explain">網絡釣魚常以可疑寄件人、緊迫語氣與假連結欺騙用戶透露個人資料，內容也常有語法錯誤。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">DDoS 攻擊與 DoS 攻擊的分別是甚麼？</div>
+      <button class="opt" data-correct="true">由多台電腦發動</button>
+      <button class="opt" data-correct="false">只攻擊單一檔案</button>
+      <button class="opt" data-correct="false">用於竊取密碼用</button>
+      <button class="opt" data-correct="false">只在本機內運作</button>
+      <div class="explain">DoS 來自單一來源，DDoS（分散式）由多台殭屍電腦同時向目標發送大量請求，耗盡其資源。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">關於間諜軟件（Spyware），下列描述何者正確？</div>
+      <button class="opt" data-correct="true">低調竊取個人資料</button>
+      <button class="opt" data-correct="false">會加密所有的檔案</button>
+      <button class="opt" data-correct="false">自動在網絡上傳播</button>
+      <button class="opt" data-correct="false">明顯地彈出大廣告</button>
+      <div class="explain">間諜軟件善於隱藏、不具破壞性，低調竊取密碼與瀏覽記錄等個人資料，常嵌入免費軟件之中。</div>
+    </div>
+
+  </section>
+
+  <h2>延伸閱讀</h2>
+  <p class="muted">
+    原文細節可參考教科書《明德資訊及通訊科技 — 互聯網及其應用（必修部分 C2）》第 5 章；
+    備考重點可參考 ICT Vault 的 <em>C5_網絡安全和私隱威脅</em> 源頁。
+  </p>
+
+  <nav class="nav">
+    <a href="./0012-c4-初級網頁創作.html">← 上一課：C4 初級網頁創作</a>
+    <a href="../index.html">課程目錄</a>
+    <a href="./0014-c6-網絡保安措施.html">下一課：C6 網絡保安措施 →</a>
+  </nav>
+
+  <div class="ask">💬 有不明白的地方？可以叫「<strong>自學課程agent</strong>」幫你再講深入一點，或出多些練習。</div>
+
+</main>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

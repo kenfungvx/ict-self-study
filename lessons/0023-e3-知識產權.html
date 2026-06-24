@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>知識產權｜ICT 自學課程</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main class="wrap">
+
+  <div class="crumb">ICT 自學課程 · 單元 E 資訊及通訊科技對社會的影響 · 第 23 / 36 課</div>
+  <h1>E3　知識產權</h1>
+
+  <div class="goals">
+    <div class="label">📌 學習重點</div>
+    <ul>
+      <li>分辨四種知識產權（版權、專利、商標、註冊外觀設計），並掌握只有版權無須註冊。</li>
+      <li>理解版權的保護規則、有效期，以及侵犯版權的法律後果與相關機構。</li>
+      <li>分辨公平處理豁免的適用情況，以及抄襲與侵犯版權的區別。</li>
+      <li>比較商業、共享、免費及開源四種軟件特許使用權，並理解 SaaS 與訂閱模式。</li>
+      <li>認識授權碼、數碼水印與數碼簽署三種保護知識產權的科技。</li>
+    </ul>
+  </div>
+
+  <h2>一、知識產權概覽</h2>
+  <div class="callout">
+    <span class="label">必記定義</span>
+    <strong>知識產權（Intellectual Property，IP）</strong>：泛指運用智慧創造的事物，通常代表授予某個人、群體或公司的一系列有關無形財產的權利。
+  </div>
+  <p>知識產權保護的是「無形財產」，即人類以智慧創造出來的成果。它共分為四種類型，只有<strong>版權</strong>在作品完成後自動受保護，其餘三種都必須主動向當局申請註冊。</p>
+  <table>
+    <tr><th>類型</th><th>英文</th><th>保護對象</th><th>是否需要註冊</th><th>有效期</th></tr>
+    <tr><td>版權</td><td>Copyright</td><td>原創作品（軟件、錄音、電影、照片、文章）</td><td><strong>不需要</strong>（自動保護）</td><td>作者死後 50 年</td></tr>
+    <tr><td>專利</td><td>Patent</td><td>發明（商品、方法或物質）</td><td>需要</td><td>20 年</td></tr>
+    <tr><td>商標</td><td>Trademark</td><td>分辨產品或服務的獨特標誌</td><td>需要</td><td>10 年（可續期）</td></tr>
+    <tr><td>註冊外觀設計</td><td>Registered Design</td><td>嶄新及獨特的產品外觀</td><td>需要</td><td>5 年（最多 25 年）</td></tr>
+  </table>
+  <p><strong>常用符號：</strong>版權以 <code>©</code> 表示（例：© 陳一心 2020）；商標以 <code>™</code>（未註冊）及 <code>®</code>（已註冊）表示。</p>
+  <div class="callout">
+    <span class="label">記憶技巧</span>
+    四種知識產權之中，只有<strong>版權不需要註冊</strong>，作品完成後即自動受保護；專利、商標、註冊外觀設計都需要主動申請註冊才生效。
+  </div>
+
+  <h2>二、版權</h2>
+  <div class="callout">
+    <span class="label">必記：版權保護規則</span>
+    版權在作品完成後<strong>自動授予</strong>作者或創作者；在香港，所有作品均自動受法律保護，<strong>無須註冊</strong>；版權有效期一般於創作者<strong>死後 50 年</strong>完結（部分國家為 70 年）。
+  </div>
+  <p>香港的《版權條例》保護以下作品：</p>
+  <table>
+    <tr><th>類別</th><th>例子</th></tr>
+    <tr><td>原創文學、戲劇、音樂或藝術作品</td><td>電腦程式、資料庫、照片、文章、歌詞</td></tr>
+    <tr><td>錄音、廣播、電影或電視節目</td><td>歌曲、影片日誌（vlog）、電影、電視節目</td></tr>
+    <tr><td>出版刊物的排印編排</td><td>已發布網站的界面排位、小說的排印編排</td></tr>
+  </table>
+  <div class="callout">
+    <span class="label">必考：意念 vs 作品</span>
+    <strong>意念本身不受版權保護</strong>，必須以實體形式呈現，其表現形式才受保護。例如「拍攝夕陽」的意念不受保護，但實際拍攝出來的夕陽照片受版權保護。
+  </div>
+  <p><strong>版權擁有人享有的專屬權利：</strong>複製、發布、廣播、改編及翻譯作品；授權他人使用作品以換取<strong>版權費（royalty）</strong>或其他報酬；出售版權；於遺囑中指定他人繼承版權；對侵犯版權行為提出法律訴訟並獲得金錢賠償。</p>
+
+  <h2>三、侵犯版權</h2>
+  <h3>1. 互聯網盜版</h3>
+  <div class="callout">
+    <span class="label">必記定義</span>
+    <strong>互聯網盜版（Internet Piracy）</strong>：未經授權而以數碼形式使用和重新發布受版權保護的作品。
+  </div>
+  <table>
+    <tr><th>行為</th><th>說明</th></tr>
+    <tr><td>串流盜版</td><td>在串流網站上觀看或收聽盜版音樂或影片</td></tr>
+    <tr><td>下載盜版</td><td>從社交媒體、檔案共享網站、雲端、P2P 軟件下載盜版遊戲或軟件</td></tr>
+    <tr><td>購買破解版</td><td>在網上購物網站非法購買受版權保護軟件的破解版本</td></tr>
+  </table>
+  <p><strong>互聯網盜版的風險：</strong>違法並侵犯版權；可能感染惡意程式（Malware）及導致資料洩露；不會從版權擁有者獲得技術支援。</p>
+
+  <h3>2. 侵犯版權的影響</h3>
+  <table>
+    <tr><th>受影響方</th><th>影響</th></tr>
+    <tr><td>創作者</td><td>沒有收入或動力繼續創造新穎、高質素的作品</td></tr>
+    <tr><td>盜版者</td><td>受到懲罰、被逐出群體、聲譽受損</td></tr>
+    <tr><td>國家</td><td>聲譽受損，較難於全球市場立足</td></tr>
+  </table>
+  <p><strong>對經濟的影響：</strong>受版權保護物品銷量下跌、投資者和贊助商卻步，導致國家稅收下跌、企業倒閉，最終令失業率上升。</p>
+
+  <h3>3. 法律後果</h3>
+  <div class="callout">
+    <span class="label">必考：刑事後果</span>
+    以<strong>商業用途</strong>分發及使用盜版媒體或軟件屬刑事罪行，最高刑罰為每份盜版複製品罰款<strong>港幣 50,000 元</strong>及監禁 <strong>4 年</strong>。
+  </div>
+  <p><strong>民事後果：</strong>即使並非商業用途，只要對版權擁有人造成損害亦屬違法，版權擁有人有權藉民事訴訟向盜版買家或用家索償。著名案例如香港 BitTorrent（BT）案（「古惑天皇案」），BT 用戶因使用 BT 技術分發受版權保護的電影而被判監三個月。</p>
+  <div class="callout">
+    <span class="label">必考：兩個機構的分工</span>
+    <strong>知識產權署</strong>：就政策和立法提供意見，註冊商標、專利、設計及版權授權機構，並負責推廣及教育。<br>
+    <strong>香港海關</strong>：對侵犯版權和商標的行為作出<strong>刑事制裁</strong>，保護權利人和合法用戶。
+  </div>
+
+  <h2>四、教學與版權（公平處理）</h2>
+  <div class="callout">
+    <span class="label">必記定義</span>
+    <strong>公平處理（Fair Dealing）</strong>：法例提供的一些豁免，容許公眾有限度使用受版權保護的作品而毋須獲得版權擁有人的許可。
+  </div>
+  <p><strong>受公平處理豁免的三大目的：</strong></p>
+  <table>
+    <tr><th>目的</th><th>例子</th></tr>
+    <tr><td>教育</td><td>比較現代和古典音樂的風格；討論新興科技的應用</td></tr>
+    <tr><td>非商業研究及私人研習</td><td>探討 80 年代廣東話流行曲的意識形態；探討文字簡訊的語言特徵</td></tr>
+    <tr><td>批評、評論及新聞報導</td><td>評論產品的功能和品質；批評電視劇裏的演員演技</td></tr>
+  </table>
+  <p><strong>侵犯版權 vs 公平處理（豁免）對照：</strong></p>
+  <table>
+    <tr><th>屬侵犯版權</th><th>屬公平處理（豁免）</th></tr>
+    <tr><td>下載並分發全本電子教科書予學生</td><td>在功課附上受版權保護的相片以闡述想法</td></tr>
+    <tr><td>使用沒有正式許可的軟件做功課</td><td>打印一篇學術論文作個人學習用途</td></tr>
+    <tr><td>複製受版權保護的程式碼並聲稱是自己的成品</td><td>為教學用途播放電影或電視節目的部分片段</td></tr>
+  </table>
+  <div class="callout">
+    <span class="label">注意</span>
+    即使行為屬於教育目的，亦未必一定獲得豁免。若涉及商業目的，或使用比例過多（例如複製全書），均不屬公平處理。
+  </div>
+
+  <h2>五、保護知識產權的步驟</h2>
+  <p><strong>使用者避免侵犯版權的四個步驟：</strong></p>
+  <pre><code>1. 識別 版權擁有人 ──▶ 2. 取得 使用權或許可證 ──▶ 3. 運用 避免違反使用條款 ──▶ 4. 註明 來源並符合版權擁有人要求</code></pre>
+  <p><strong>版權擁有人保護版權的四個步驟：</strong></p>
+  <pre><code>1. 寫明 你擁有的版權 ──▶ 2. 註冊 相關知識產權（如專利）──▶ 3. 制定 授權使用條款 ──▶ 4. 授予 版權使他人可使用作品</code></pre>
+  <p><strong>共享創意授權（Creative Commons）：</strong>版權擁有人可選擇開放一定程度的使用許可，但使用者必須保留創作者署名（Attribution），署名格式為「『作品名稱』是由『創作者』在『CC BY X.X』下所發表的作品」。</p>
+  <div class="callout">
+    <span class="label">必考：抄襲 vs 侵犯版權</span>
+    <strong>抄襲</strong>是違反<strong>道德</strong>（使用他人作品而不註明作者）；<strong>侵犯版權</strong>是違反<strong>法律</strong>（未經許可使用受版權保護的作品）。兩者不一定同時發生：使用公共領域作品而不引用屬抄襲但非侵權；有引用但未取得許可則屬侵權但非抄襲。
+  </div>
+
+  <h2>六、軟件特許使用權</h2>
+  <p>軟件並非「賣斷」給用戶，而是透過特許協議（licence）授予用戶在指定條件下使用的權利。常見有四種類型：</p>
+  <table>
+    <tr><th>比較項目</th><th>商業軟件</th><th>共享軟件 Shareware</th><th>免費軟件 Freeware</th><th>開源軟件 Open Source</th></tr>
+    <tr><td>價格</td><td>需付費</td><td>試用免費，完整版付費</td><td>免費</td><td>免費</td></tr>
+    <tr><td>存取源碼</td><td>不可以</td><td>不可以</td><td>不可以</td><td><strong>可以</strong></td></tr>
+    <tr><td>複製軟件</td><td>不可以</td><td>不可以</td><td>可以</td><td>可以</td></tr>
+    <tr><td>重新發布</td><td>不可以</td><td>不可以</td><td>可以</td><td>可以</td></tr>
+    <tr><td>技術支援</td><td>可以</td><td>可以</td><td>有限或無</td><td>有限或無</td></tr>
+  </table>
+  <div class="callout">
+    <span class="label">必考：易混淆的兩組比較</span>
+    <strong>共享軟件 vs 免費軟件</strong>：共享軟件是「試用後付費」，免費軟件是「永久免費」。<br>
+    <strong>免費軟件 vs 開源軟件</strong>：兩者同樣免費，但只有開源軟件可查看、修改及重新發布源碼。
+  </div>
+  <div class="callout">
+    <span class="label">常見錯誤</span>
+    免費軟件和開源軟件<strong>仍受版權保護</strong>！只有公眾領域（Public Domain）軟件才不受版權保護；上述四種授權只是以不同條款授予用戶使用的權利。使用免費試用版作商業用途前，必須先閱讀用戶許可協議（EULA）。
+  </div>
+
+  <h3>用戶特許使用權</h3>
+  <table>
+    <tr><th>類型</th><th>說明</th></tr>
+    <tr><td>單用戶特許使用權</td><td>軟件只能安裝在一部裝置上，或每次只能由一位用戶使用</td></tr>
+    <tr><td>多用戶／場地特許使用權</td><td>允許機構中所有或固定數量的用戶使用；場地授權規定只能在特定場所使用</td></tr>
+  </table>
+
+  <h3>軟體即服務（SaaS）與訂閱模式</h3>
+  <div class="callout">
+    <span class="label">必記定義</span>
+    <strong>軟體即服務（Software as a Service，SaaS）</strong>：軟件公司採用訂閱模式，要求用戶每月或每年支付授權費用。由雲端運算軟件公司集中寄存，因此也稱為「網上軟件」。
+  </div>
+  <p><strong>永久授權 vs 訂閱模式比較：</strong></p>
+  <table>
+    <tr><th>比較項目</th><th>永久性授權</th><th>訂閱</th></tr>
+    <tr><td>付款方式</td><td>一次性付款</td><td>每月／每年付費</td></tr>
+    <tr><td>網絡需求</td><td>通常不需連接網絡</td><td>可能需要連接網絡</td></tr>
+    <tr><td>更新</td><td>維護和更新可能另收費</td><td>經常有免費更新</td></tr>
+    <tr><td>裝置數量</td><td>通常限制安裝裝置數量</td><td>可在多個裝置登入使用</td></tr>
+    <tr><td>備份</td><td>不一定有雲端備份</td><td>通常提供雲端備份</td></tr>
+    <tr><td>例子</td><td>Microsoft Office 2019；Adobe CS6</td><td>Netflix；Spotify；Adobe CC；Microsoft 365</td></tr>
+  </table>
+
+  <h2>七、保護知識產權的科技</h2>
+  <h3>A. 授權碼（License Key）</h3>
+  <div class="callout">
+    <span class="label">必記定義</span>
+    <strong>授權碼</strong>：一串字元，提供予已為軟件付費的授權用戶。在安裝過程中，用戶須輸入授權碼以註冊或啟動軟件。
+  </div>
+  <table>
+    <tr><th>類型</th><th>說明</th></tr>
+    <tr><td>裝置限定授權</td><td>授權碼鎖定於裝置獨有的機器識別碼（Machine ID），只容許在單一裝置安裝</td></tr>
+    <tr><td>用戶限定授權</td><td>需建立帳戶並同意條款；授權碼鎖定於特定帳戶，用戶可在任何裝置使用，但同一時間只能有一位用戶登入</td></tr>
+  </table>
+
+  <h3>B. 數碼水印（Digital Watermark）</h3>
+  <div class="callout">
+    <span class="label">必記定義</span>
+    <strong>數碼水印</strong>：將數據嵌入數碼作品（如影像、影片、文字或其他數碼內容）的技術。
+  </div>
+  <table>
+    <tr><th>類型</th><th>特點</th></tr>
+    <tr><td>浮現式水印</td><td>肉眼可清楚見到的標記；容易被裁剪但仍留有痕跡</td></tr>
+    <tr><td>隱藏式水印</td><td>肉眼無法看見，須用演算法提取；較難去除，即使裁剪、調整大小或壓縮後仍可被提取</td></tr>
+  </table>
+  <p><strong>應用：</strong>數碼版權保護（嵌入擁有權以證明侵犯版權）；來源追蹤（不同人收到附有不同水印的資料，藉以追蹤洩露機密的人）。</p>
+
+  <h3>C. 數碼簽署（Digital Signature）</h3>
+  <div class="callout">
+    <span class="label">必記定義</span>
+    <strong>數碼簽署</strong>：用於驗證發送人身份的技術，常用於偵測未經授權的修改和贋品，例如盜版軟件。
+  </div>
+  <p>部分軟件（尤其遊戲）安裝後需連接網絡，原因是裝置與伺服器之間正進行數據加密和解密：指令經加密後從伺服器傳送，再於裝置解密，藉此防止非法修改應用程式（作弊或使用盜版）。</p>
+  <div class="callout">
+    <span class="label">必考：三種技術的分別</span>
+    <strong>授權碼</strong>用以啟動軟件；<strong>數碼水印</strong>嵌入內容以保護版權或追蹤來源；<strong>數碼簽署</strong>驗證發送人身份。水印保護「內容」，簽署驗證「身份」。
+  </div>
+
+  <h2>關鍵詞</h2>
+  <p class="keywords">
+    <a href="../reference/glossary-E.html#ip">知識產權</a>
+    <a href="../reference/glossary-E.html#copyright">版權</a>
+    <a href="../reference/glossary-E.html#patent">專利</a>
+    <a href="../reference/glossary-E.html#trademark">商標</a>
+    <a href="../reference/glossary-E.html#registered-design">註冊外觀設計</a>
+    <a href="../reference/glossary-E.html#internet-piracy">互聯網盜版</a>
+    <a href="../reference/glossary-E.html#fair-dealing">公平處理</a>
+    <a href="../reference/glossary-E.html#plagiarism">抄襲</a>
+    <a href="../reference/glossary-E.html#shareware">共享軟件</a>
+    <a href="../reference/glossary-E.html#freeware">免費軟件</a>
+    <a href="../reference/glossary-E.html#open-source">開源軟件</a>
+    <a href="../reference/glossary-E.html#saas">軟體即服務</a>
+    <a href="../reference/glossary-E.html#license-key">授權碼</a>
+    <a href="../reference/glossary-E.html#watermark">數碼水印</a>
+    <a href="../reference/glossary-E.html#digital-signature">數碼簽署</a>
+  </p>
+
+  <section class="quiz">
+    <h2>🧠 即時測驗</h2>
+
+    <div class="q">
+      <div class="stem">下列哪一種知識產權無須註冊，作品完成後即自動受保護？</div>
+      <button class="opt" data-correct="true">版權 Copyright</button>
+      <button class="opt" data-correct="false">專利 Patent</button>
+      <button class="opt" data-correct="false">商標 Trademark</button>
+      <button class="opt" data-correct="false">外觀 Design</button>
+      <div class="explain">只有版權在作品完成後自動受保護；專利、商標、註冊外觀設計都必須申請註冊才生效。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">關於香港的版權有效期，下列哪項描述正確？</div>
+      <button class="opt" data-correct="false">於作品完成後 20 年完結</button>
+      <button class="opt" data-correct="true">於創作者死後 50 年完結</button>
+      <button class="opt" data-correct="false">於註冊登記後 10 年完結</button>
+      <button class="opt" data-correct="false">於作者出生後 70 年完結</button>
+      <div class="explain">香港版權一般於創作者死後 50 年完結；20 年是專利、10 年是商標的有效期。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">以商業用途分發盜版軟件，每份複製品的最高刑事罰則是？</div>
+      <button class="opt" data-correct="false">罰款一萬元及監禁兩年</button>
+      <button class="opt" data-correct="true">罰款五萬元及監禁四年</button>
+      <button class="opt" data-correct="false">罰款十萬元及監禁一年</button>
+      <button class="opt" data-correct="false">罰款三萬元及監禁三年</button>
+      <div class="explain">根據《版權條例》，最高刑罰為每份盜版複製品罰款港幣 50,000 元及監禁 4 年。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">免費軟件與開源軟件最主要的分別在於？</div>
+      <button class="opt" data-correct="false">免費軟件須要付費下載</button>
+      <button class="opt" data-correct="true">開源軟件可修改及發布源碼</button>
+      <button class="opt" data-correct="false">開源軟件須先試用後付費</button>
+      <button class="opt" data-correct="false">免費軟件不受版權的保護</button>
+      <div class="explain">兩者同樣免費，但只有開源軟件可查看、修改及重新發布源碼；兩者均仍受版權保護。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">用以驗證發送人身份、偵測盜版軟件的保護技術是？</div>
+      <button class="opt" data-correct="false">浮現式的數碼水印</button>
+      <button class="opt" data-correct="false">裝置限定的授權碼</button>
+      <button class="opt" data-correct="true">數碼簽署的驗證技術</button>
+      <button class="opt" data-correct="false">隱藏式的數碼水印</button>
+      <div class="explain">數碼簽署用於驗證發送人身份，偵測未經授權的修改和贋品；水印則用於保護內容或追蹤來源。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">下列哪項屬於受「公平處理」豁免的合法行為？</div>
+      <button class="opt" data-correct="false">下載分發全本電子教科書</button>
+      <button class="opt" data-correct="true">播放影片片段作教學用途</button>
+      <button class="opt" data-correct="false">複製程式碼當作自己成品</button>
+      <button class="opt" data-correct="false">用無許可的軟件來做功課</button>
+      <div class="explain">為教學用途播放電影或電視節目的部分片段屬公平處理；其餘三項均屬侵犯版權。</div>
+    </div>
+
+  </section>
+
+  <h2>延伸閱讀</h2>
+  <p class="muted">
+    原文細節可閱讀教科書：《明德資訊及通訊科技 — 資訊及通訊科技對社會的影響（必修部分 E）》第 3 章；
+    備考重點可參考 ICT Vault 的 <em>E3_知識產權</em> 源頁，以及比較頁 <em>版權 vs 專利 vs 商標</em>。
+  </p>
+
+  <nav class="nav">
+    <a href="./0022-e2-健康及道德議題.html">← 上一課：健康及道德議題</a>
+    <a href="../index.html">課程目錄</a>
+    <a href="./0024-xa1-運用SQL管理數據.html">下一課：運用 SQL 管理數據 →</a>
+  </nav>
+
+  <div class="ask">💬 有不明白的地方？可以向「<strong>自學課程agent</strong>」追問，請它再深入講解或出多些練習。</div>
+
+</main>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

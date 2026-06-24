@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>建網及互聯網基本知識｜ICT 自學課程</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main class="wrap">
+
+  <div class="crumb">ICT 自學課程 · 單元 C 互聯網及其應用 · 第 9 / 36 課</div>
+  <h1>C1　建網及互聯網基本知識</h1>
+
+  <div class="goals">
+    <div class="label">📌 學習重點</div>
+    <ul>
+      <li>分辨 LAN 與 WAN，明白兩者的分別在於連接方式而非地理大小</li>
+      <li>比較客戶機－伺服器網絡與對等網絡（P2P）的優缺點，認識常見伺服器類型</li>
+      <li>認識各種網絡服務（內部通訊、資源分享、網絡會議等）的用途</li>
+      <li>掌握 NIC、集線器、交換器、路由器、數據機等網絡硬件的功能與工作層次</li>
+      <li>了解各種互聯網接達方法（ADSL、Cable、光纖、流動寬頻、衛星）的特點</li>
+    </ul>
+  </div>
+
+  <h2>1. 網絡的兩大類型：LAN 與 WAN</h2>
+  <p>網絡可按覆蓋範圍與連接方式分為兩大類。<strong>LAN（局部區域網絡）</strong>覆蓋家庭、辦公室或學校等較小範圍，各裝置以有線或無線方式<strong>直接連接</strong>，無需經過互聯網服務供應商。<strong>WAN（寬廣區域網絡）</strong>則由多個 LAN 經<strong>ISP（互聯網服務供應商）</strong>連接而成，覆蓋市鎮、國家以至全球，互聯網就是最大的 WAN。</p>
+
+  <p>可以這樣比喻：LAN 像一棟大廈內部的對講系統，住戶之間直接通話；WAN 則像把多棟大廈經電訊公司的線路接通，組成一個遍及全城的通訊網。</p>
+
+  <div class="callout">
+    <span class="label">必記</span>
+    LAN 與 WAN 的分別，取決於<strong>連接方式</strong>（是否經過 ISP），而<strong>不是</strong>單純的地理大小。即使在很小的範圍內，只要是經 ISP 連接，也屬於 WAN。
+  </div>
+
+  <table>
+    <tr><th>特性</th><th>LAN（局部區域網絡）</th><th>WAN（寬廣區域網絡）</th></tr>
+    <tr><td>覆蓋範圍</td><td>小（家庭／辦公室／學校）</td><td>大（市鎮／國家／全球）</td></tr>
+    <tr><td>設置成本</td><td>低</td><td>高</td></tr>
+    <tr><td>數據傳輸速率</td><td>高</td><td>較低</td></tr>
+    <tr><td>連接方式</td><td>直接連接，無需 ISP</td><td>透過 ISP 連接</td></tr>
+    <tr><td>例子</td><td>家用網絡、小型辦公室</td><td>互聯網、軍事網絡</td></tr>
+  </table>
+
+  <h2>2. 網絡架構：客戶機－伺服器 vs 對等網絡</h2>
+  <p>在<strong>客戶機－伺服器網絡</strong>中，有一台或多台伺服器集中管理資源與服務，其他客戶機則向伺服器請求服務。在<strong>對等網絡（P2P）</strong>中，各裝置地位平等，每台裝置既可提供資源、也可請求資源，沒有中央伺服器。</p>
+
+  <h3>常見伺服器類型</h3>
+  <table>
+    <tr><th>伺服器類型</th><th>功能</th></tr>
+    <tr><td>網頁伺服器</td><td>寄存網頁，需較多儲存空間</td></tr>
+    <tr><td>遊戲伺服器</td><td>支援多人線上遊戲，需較高運算能力</td></tr>
+    <tr><td>列印伺服器</td><td>透過網絡分享打印機</td></tr>
+    <tr><td>應用程式伺服器</td><td>寄存網上應用程式（如 Google 文件）</td></tr>
+    <tr><td>網域控制伺服器</td><td>儲存帳戶資料，負責認證及授權用戶</td></tr>
+  </table>
+
+  <h3>兩種架構的優缺點比較</h3>
+  <table>
+    <tr><th></th><th>客戶機－伺服器</th><th>對等網絡（P2P）</th></tr>
+    <tr><td>優點</td><td>較安全、易於管理用戶、資源版本一致、容易備份及恢復數據</td><td>成本較低、設置簡單、增減裝置靈活、無需伺服器知識</td></tr>
+    <tr><td>缺點</td><td>設置成本高、伺服器故障即停止服務、較難設置和維護</td><td>較不安全（無集中管理）、需專用軟件、資源版本難控制</td></tr>
+  </table>
+
+  <div class="callout">
+    <span class="label">常見陷阱</span>
+    P2P 電子錢包付款（如轉數快）<strong>並不等於</strong> P2P 網絡。銀行系統必須把每筆交易記錄到<strong>中央伺服器</strong>，使用的其實是客戶機－伺服器網絡。
+  </div>
+
+  <h2>3. 網絡服務</h2>
+  <p>建立網絡後，可以提供多種共用服務，提升工作效率並節省成本。</p>
+  <table>
+    <tr><th>服務</th><th>說明</th><th>特點</th></tr>
+    <tr><td>內部通訊</td><td>企業內部網絡通訊</td><td>私隱度高、有效率、方便</td></tr>
+    <tr><td>網絡會議</td><td>音訊／視像即時通訊</td><td>品質取決於頻寬（bps）</td></tr>
+    <tr><td>檔案分享</td><td>透過伺服器共用資料夾</td><td>可設定唯讀／變更／完全控制權限</td></tr>
+    <tr><td>硬件分享</td><td>共享打印機、掃描器等</td><td>節省硬件成本</td></tr>
+    <tr><td>軟件共享</td><td>在中央伺服器安裝軟件</td><td>節省授權費用</td></tr>
+    <tr><td>互聯網共享</td><td>共用同一條互聯網連接</td><td>降低成本、可監控流量</td></tr>
+  </table>
+
+  <h2>4. 網絡硬件</h2>
+  <p>數據從一台電腦傳到互聯網，要經過一連串硬件。下面是典型的數據流動路徑（文字流程圖）。</p>
+  <pre><code>電腦
+  │（經 NIC 網卡接入）
+  ▼
+交換器 Switch ──（用 MAC 位址轉發）
+  │
+  ▼
+路由器 Router ──（用 IP 位址在網絡間路由）
+  │
+  ▼
+數據機 Modem ──（數碼／模擬信號轉換）
+  │
+  ▼
+ISP ──► 互聯網</code></pre>
+
+  <table>
+    <tr><th>硬件</th><th>功能</th><th>工作層次</th></tr>
+    <tr><td>NIC（網絡介面卡）</td><td>連接裝置至網絡，以 MAC 位址識別</td><td>數據鏈路層</td></tr>
+    <tr><td>集線器 Hub</td><td>把數據廣播至所有端口（舊式）</td><td>實體層</td></tr>
+    <tr><td>交換器 Switch</td><td>依 MAC 位址只轉發給目的地</td><td>數據鏈路層</td></tr>
+    <tr><td>路由器 Router</td><td>依 IP 位址在網絡間轉發，連接 LAN 與 WAN</td><td>網絡層</td></tr>
+    <tr><td>數據機 Modem</td><td>數碼與模擬信號互相轉換，連接 ISP</td><td>實體層</td></tr>
+    <tr><td>無線存取點 WAP</td><td>提供 Wi-Fi 無線網絡連接</td><td>數據鏈路層</td></tr>
+  </table>
+
+  <div class="callout">
+    <span class="label">必考考點</span>
+    <strong>交換器 vs 集線器：</strong>交換器用 MAC 位址，只把數據傳給目的地裝置；集線器則把數據廣播給所有端口，效率與安全性都較差。<br>
+    <strong>交換器 vs 路由器：</strong>交換器在同一個 LAN 內運作；路由器在 LAN 與 WAN 之間運作。
+  </div>
+
+  <h2>5. 互聯網接達方法</h2>
+  <table>
+    <tr><th>接達方法</th><th>技術</th><th>特點</th></tr>
+    <tr><td>ADSL（非對稱數位用戶線路）</td><td>電話線</td><td>下載速度快於上傳</td></tr>
+    <tr><td>Cable</td><td>有線電視電纜</td><td>與鄰居共享頻寬</td></tr>
+    <tr><td>光纖寬頻</td><td>光纖電纜</td><td>速度最快、最可靠</td></tr>
+    <tr><td>流動寬頻</td><td>4G／5G</td><td>可攜帶，速度受訊號強弱影響</td></tr>
+    <tr><td>衛星上網</td><td>衛星</td><td>適合偏遠地區，但延遲高</td></tr>
+  </table>
+
+  <h2>關鍵詞</h2>
+  <p class="keywords">
+    <a href="../reference/glossary-C.html#LAN">LAN（局部區域網絡）</a>
+    <a href="../reference/glossary-C.html#WAN">WAN（寬廣區域網絡）</a>
+    <a href="../reference/glossary-C.html#ISP">ISP</a>
+    <a href="../reference/glossary-C.html#client-server">客戶機－伺服器</a>
+    <a href="../reference/glossary-C.html#p2p">對等網絡 P2P</a>
+    <a href="../reference/glossary-C.html#server">伺服器</a>
+    <a href="../reference/glossary-C.html#NIC">NIC 網卡</a>
+    <a href="../reference/glossary-C.html#Hub">集線器</a>
+    <a href="../reference/glossary-C.html#Switch">交換器</a>
+    <a href="../reference/glossary-C.html#Router">路由器</a>
+    <a href="../reference/glossary-C.html#Modem">數據機</a>
+    <a href="../reference/glossary-C.html#WAP">無線存取點</a>
+    <a href="../reference/glossary-C.html#bandwidth">頻寬</a>
+    <a href="../reference/glossary-C.html#ADSL">ADSL</a>
+  </p>
+
+  <section class="quiz">
+    <h2>🧠 即時測驗</h2>
+
+    <div class="q">
+      <div class="stem">區分 LAN 與 WAN 的最關鍵準則是甚麼？</div>
+      <button class="opt" data-correct="false">電腦數量的多少</button>
+      <button class="opt" data-correct="true">是否經 ISP 連接</button>
+      <button class="opt" data-correct="false">使用有線或無線</button>
+      <button class="opt" data-correct="false">頻寬數值的高低</button>
+      <div class="explain">分別取決於連接方式：經 ISP 連接的屬 WAN，直接連接的屬 LAN，而非單純的地理大小或裝置數量。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">下列哪一項是客戶機－伺服器網絡相比 P2P 的優點？</div>
+      <button class="opt" data-correct="false">設置成本較為低廉</button>
+      <button class="opt" data-correct="true">較安全且易於管理</button>
+      <button class="opt" data-correct="false">增減裝置十分靈活</button>
+      <button class="opt" data-correct="false">完全無需專用軟件</button>
+      <div class="explain">客戶機－伺服器集中管理，較安全、易管理、資源版本一致；但設置成本高、伺服器故障會令服務中斷。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">交換器（Switch）依據甚麼來轉發數據？</div>
+      <button class="opt" data-correct="false">依照 IP 位址轉發</button>
+      <button class="opt" data-correct="true">依照 MAC 位址轉發</button>
+      <button class="opt" data-correct="false">廣播給所有的端口</button>
+      <button class="opt" data-correct="false">依照域名查詢轉發</button>
+      <div class="explain">交換器用 MAC 位址只把數據傳給目的地；集線器才是廣播給所有端口；依 IP 位址轉發的是路由器。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">哪一種網絡硬件負責連接 LAN 與 WAN？</div>
+      <button class="opt" data-correct="false">集線器 Hub</button>
+      <button class="opt" data-correct="false">交換器 Switch</button>
+      <button class="opt" data-correct="true">路由器 Router</button>
+      <button class="opt" data-correct="false">網卡 NIC</button>
+      <div class="explain">路由器依 IP 位址在不同網絡之間轉發數據，負責連接 LAN 與 WAN；交換器則只在同一 LAN 內運作。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">下列哪種接達方法的速度與可靠度通常最高？</div>
+      <button class="opt" data-correct="false">電話線 ADSL</button>
+      <button class="opt" data-correct="false">有線電視 Cable</button>
+      <button class="opt" data-correct="true">光纖寬頻網絡</button>
+      <button class="opt" data-correct="false">衛星上網服務</button>
+      <div class="explain">光纖寬頻以光纖電纜傳輸，速度最快、最可靠；衛星上網延遲高；Cable 須與鄰居共享頻寬。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">視像會議的品質主要取決於下列哪一項？</div>
+      <button class="opt" data-correct="true">網絡頻寬的高低</button>
+      <button class="opt" data-correct="false">伺服器儲存空間</button>
+      <button class="opt" data-correct="false">使用對等的網絡</button>
+      <button class="opt" data-correct="false">採用衛星的上網</button>
+      <div class="explain">頻寬（以 bps 量度）決定單位時間可傳輸的數據量，頻寬越高，視像會議越流暢清晰。</div>
+    </div>
+
+  </section>
+
+  <h2>延伸閱讀</h2>
+  <p class="muted">
+    原文細節可參考教科書《明德資訊及通訊科技 — 互聯網及其應用（必修部分 C1）》第 1 章；
+    備考重點可參考 ICT Vault 的 <em>C1_建網及互聯網基本知識</em> 源頁，以及 <em>lan-vs-wan</em>、<em>client-server-vs-p2p</em> 比較頁。
+  </p>
+
+  <nav class="nav">
+    <a href="./0008-b3-電腦軟件.html">← 上一課：B3 電腦軟件</a>
+    <a href="../index.html">課程目錄</a>
+    <a href="./0010-c2-互聯網協定.html">下一課：C2 互聯網協定 →</a>
+  </nav>
+
+  <div class="ask">💬 有不明白的地方？可以叫「<strong>自學課程agent</strong>」幫你再講深入一點，或出多些練習。</div>
+
+</main>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

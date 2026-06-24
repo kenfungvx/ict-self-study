@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>互聯網協定｜ICT 自學課程</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main class="wrap">
+
+  <div class="crumb">ICT 自學課程 · 單元 C 互聯網及其應用 · 第 10 / 36 課</div>
+  <h1>C2　互聯網協定</h1>
+
+  <div class="goals">
+    <div class="label">📌 學習重點</div>
+    <ul>
+      <li>分辨 TCP（分割／重組數據包）與 IP（加位址、選擇路徑）的不同功能</li>
+      <li>比較 IPv4 與 IPv6 的位元長度、格式與位址數量，明白 IPv6 出現的原因</li>
+      <li>了解 DNS 把域名解析為 IP 位址的流程，認識 FQDN 與頂級域名的結構</li>
+      <li>掌握 URL 的四個組成部分及常見埠號碼的對應服務</li>
+      <li>比較 HTTP 與 HTTPS、以及 SMTP／POP3／IMAP 三種電郵協定</li>
+    </ul>
+  </div>
+
+  <h2>1. 甚麼是協定（Protocol）</h2>
+  <p>協定是網絡裝置之間通訊時共同遵守的<strong>規則</strong>。就像兩個人要對話，先要講同一種語言、依同一套禮儀，數據才能正確傳輸並被對方理解。互聯網由無數不同廠商、不同系統的裝置組成，正因為大家都遵守同一套協定，才能互相溝通。</p>
+
+  <h2>2. TCP/IP 協定</h2>
+  <p><strong>TCP/IP（傳輸控制協定／互聯網協定）</strong>是互聯網的核心通訊協定套件，由兩個分工清晰的部分組成。</p>
+
+  <table>
+    <tr><th>協定</th><th>功能</th></tr>
+    <tr><td>TCP（傳輸控制協定）</td><td>把數據<strong>分割</strong>成多個數據包並<strong>編號</strong>；接收方收齊後再按編號<strong>重組</strong></td></tr>
+    <tr><td>IP（互聯網協定）</td><td>為每個數據包加上來源與目的地的 IP 位址；負責<strong>路徑選擇</strong>（路由）</td></tr>
+  </table>
+
+  <p>數據在網絡上傳送的過程，可用以下文字流程圖表示：</p>
+  <pre><code>發送方
+  │ TCP 把數據分割成數據包並編號
+  ▼
+  │ IP 為每個數據包加上來源／目的地位址
+  ▼
+網絡（路由器選擇最佳路徑，避免擠塞）
+  │ 不同數據包可能走不同路徑
+  ▼
+接收方
+  │ TCP 按編號把所有數據包重組
+  ▼
+還原成完整數據</code></pre>
+
+  <div class="callout">
+    <span class="label">必記</span>
+    <strong>TCP 負責「分割與重組」，IP 負責「加位址與選路徑」。</strong>兩者分工不同，這是常見考點。
+  </div>
+
+  <h2>3. IP 位址</h2>
+  <p>IP 位址是用於識別網絡中各個裝置的<strong>數字位址</strong>，由 ICANN 統一管理，分為 IPv4 與 IPv6 兩種格式。</p>
+
+  <table>
+    <tr><th></th><th>IPv4</th><th>IPv6</th></tr>
+    <tr><td>位元長度</td><td>32 位元</td><td>128 位元</td></tr>
+    <tr><td>格式</td><td>十進制、點分隔（如 192.168.1.1）</td><td>十六進制、冒號分隔</td></tr>
+    <tr><td>位址數量</td><td>約 43 億（已耗盡）</td><td>約 3.4×10³⁸</td></tr>
+    <tr><td>引入原因</td><td>—</td><td>IPv4 位址已耗盡</td></tr>
+  </table>
+
+  <div class="callout">
+    <span class="label">常見錯誤</span>
+    IPv6 出現的<strong>主要原因是 IPv4 位址已經耗盡</strong>，而不是「更安全」或「新裝置不支援 IPv4」。
+  </div>
+
+  <h3>MAC 位址</h3>
+  <p>MAC 位址是網卡的<strong>實體位址</strong>，由製造商燒錄，格式為 6 組十六進制數字（如 41:85:c4:ae:9d:01），用於在區域網絡內識別裝置。IP 位址可以更換，MAC 位址則固定不變。</p>
+
+  <h2>4. DNS（網域名稱系統）</h2>
+  <p>人類習慣記住 www.google.com 這類域名，但電腦之間其實只用 IP 位址溝通。<strong>DNS 伺服器</strong>負責把人類可讀的域名轉換成對應的 IP 位址，這個過程稱為<strong>域名解析</strong>。</p>
+
+  <pre><code>用戶瀏覽器  ──查詢 www.google.com 的 IP 位址──►  DNS 伺服器
+用戶瀏覽器  ◄──回傳 172.217.174.195──────────  DNS 伺服器
+用戶瀏覽器  ──HTTP／HTTPS 請求──►  網頁伺服器（172.217.174.195）
+用戶瀏覽器  ◄──回傳網頁內容──────  網頁伺服器</code></pre>
+
+  <h3>FQDN 與頂級域名</h3>
+  <p>完整域名（FQDN）唯一地標示互聯網上的一台主機，由多個部分組成：</p>
+  <pre><code>www    .   google   .   com   .   hk
+主機名稱     登記名稱      TLD      ccTLD</code></pre>
+  <table>
+    <tr><th>域名類型</th><th>說明</th><th>例子</th></tr>
+    <tr><td>通用頂級域名（gTLD）</td><td>通用類別</td><td>.com、.org、.net、.edu</td></tr>
+    <tr><td>地區頂級域名（ccTLD）</td><td>國家／地區</td><td>.hk、.uk、.jp</td></tr>
+    <tr><td>二級域名</td><td>機構自行登記</td><td>google、gov</td></tr>
+  </table>
+
+  <div class="callout">
+    <span class="label">必考考點</span>
+    若 DNS 故障，仍可<strong>直接輸入 IP 位址</strong>繞過 DNS 訪問網站；用域名則無法訪問。同理，學校若用域名黑名單過濾網站，輸入 IP 位址便可能繞過過濾。
+  </div>
+
+  <h2>5. URL（劃一資源定位）</h2>
+  <p>URL 標示資源在互聯網上的<strong>位置</strong>，由四個部分組成：</p>
+  <pre><code>http  ://  www.example.hk  :  80  /about/network.html
+ ↑              ↑              ↑          ↑
+網絡協定    完整域名／IP位址   埠號碼      路徑</code></pre>
+  <table>
+    <tr><th>組成部分</th><th>說明</th><th>例子</th></tr>
+    <tr><td>網絡協定</td><td>通訊規則</td><td>http、https、ftp</td></tr>
+    <tr><td>完整域名／IP 位址</td><td>主機識別</td><td>www.example.hk</td></tr>
+    <tr><td>埠號碼</td><td>識別主機上的應用程式</td><td>80、443、53</td></tr>
+    <tr><td>路徑</td><td>資源在伺服器上的位置</td><td>/about/network.html</td></tr>
+  </table>
+
+  <div class="callout">
+    <span class="label">必考考點</span>
+    省略埠號碼時，瀏覽器自動使用 HTTP 預設埠 <strong>80</strong>；省略路徑或檔案名稱時，瀏覽器預設查找 <strong>index.html</strong>。
+  </div>
+
+  <h3>常見埠號碼</h3>
+  <table>
+    <tr><th>埠號</th><th>服務</th><th>埠號</th><th>服務</th></tr>
+    <tr><td>80</td><td>HTTP</td><td>25</td><td>SMTP</td></tr>
+    <tr><td>443</td><td>HTTPS</td><td>110</td><td>POP3</td></tr>
+    <tr><td>53</td><td>DNS</td><td>143</td><td>IMAP</td></tr>
+    <tr><td>21</td><td>FTP</td><td></td><td></td></tr>
+  </table>
+
+  <h2>6. HTTP 與 HTTPS</h2>
+  <p>HTTP 用於在客戶端與網頁伺服器之間傳輸網頁。HTTPS 則在 HTTP 之上加入 SSL/TLS 加密，使數據包即使被截取也無法被讀取，適用於網上交易等需要保護私人資訊的場合。</p>
+  <table>
+    <tr><th></th><th>HTTP</th><th>HTTPS</th></tr>
+    <tr><td>URL 開首</td><td>http://</td><td>https://</td></tr>
+    <tr><td>預設埠</td><td>80</td><td>443</td></tr>
+    <tr><td>加密</td><td>不加密</td><td>加密（SSL/TLS）</td></tr>
+    <tr><td>保安</td><td>較不安全</td><td>較安全</td></tr>
+    <tr><td>用途</td><td>一般網頁</td><td>網上交易、私人資訊</td></tr>
+  </table>
+  <p>客戶端用 HTTP 方法向伺服器發出請求：<strong>GET</strong> 用於從伺服器請求資源，<strong>POST</strong> 用於把數據提交到伺服器。伺服器則以狀態碼回應，例如 200（成功）、403（禁止使用）、404（找不到頁面）、500（內部伺服器錯誤）。</p>
+
+  <h2>7. 電郵協定：SMTP／POP3／IMAP</h2>
+  <p>電郵的傳送與接收由不同協定負責。整體流程如下：</p>
+  <pre><code>發送人郵件客戶端 ──SMTP──► 發送方電郵伺服器
+發送方電郵伺服器 ──SMTP──► 接收方電郵伺服器
+接收方電郵伺服器 ──POP3 或 IMAP──► 收件人郵件客戶端</code></pre>
+  <table>
+    <tr><th>協定</th><th>功能</th></tr>
+    <tr><td>SMTP</td><td><strong>發送</strong>電郵至伺服器，以及在電郵伺服器之間傳遞郵件</td></tr>
+    <tr><td>POP3</td><td>把電郵<strong>下載</strong>到本機，伺服器預設刪除該郵件</td></tr>
+    <tr><td>IMAP</td><td>電郵<strong>保留在伺服器</strong>，支援多裝置同步</td></tr>
+  </table>
+
+  <h3>POP3 與 IMAP 比較</h3>
+  <table>
+    <tr><th></th><th>POP3</th><th>IMAP</th></tr>
+    <tr><td>電郵位置</td><td>下載至本機電腦</td><td>保留在伺服器</td></tr>
+    <tr><td>多裝置同步</td><td>不支援同步</td><td>支援多裝置同步</td></tr>
+    <tr><td>離線閱讀</td><td>可（已下載）</td><td>不可（需連線）</td></tr>
+    <tr><td>適用情況</td><td>固定單一裝置</td><td>多裝置使用</td></tr>
+  </table>
+
+  <div class="callout">
+    <span class="label">常見錯誤</span>
+    SMTP 用於<strong>發送</strong>，POP3／IMAP 用於<strong>接收</strong>。網頁電郵（如 Gmail、Yahoo）在瀏覽器內其實使用 <strong>HTTP／HTTPS</strong>，並非直接用 IMAP 或 POP3。
+  </div>
+
+  <h2>關鍵詞</h2>
+  <p class="keywords">
+    <a href="../reference/glossary-C.html#protocol">協定</a>
+    <a href="../reference/glossary-C.html#TCP-IP">TCP/IP</a>
+    <a href="../reference/glossary-C.html#TCP">TCP</a>
+    <a href="../reference/glossary-C.html#IP">IP</a>
+    <a href="../reference/glossary-C.html#IP-address">IP 位址</a>
+    <a href="../reference/glossary-C.html#IPv4">IPv4</a>
+    <a href="../reference/glossary-C.html#IPv6">IPv6</a>
+    <a href="../reference/glossary-C.html#MAC-address">MAC 位址</a>
+    <a href="../reference/glossary-C.html#DNS">DNS</a>
+    <a href="../reference/glossary-C.html#FQDN">FQDN</a>
+    <a href="../reference/glossary-C.html#TLD">頂級域名</a>
+    <a href="../reference/glossary-C.html#URL">URL</a>
+    <a href="../reference/glossary-C.html#port">埠號碼</a>
+    <a href="../reference/glossary-C.html#HTTP">HTTP</a>
+    <a href="../reference/glossary-C.html#HTTPS">HTTPS</a>
+    <a href="../reference/glossary-C.html#SMTP">SMTP</a>
+    <a href="../reference/glossary-C.html#POP3">POP3</a>
+    <a href="../reference/glossary-C.html#IMAP">IMAP</a>
+  </p>
+
+  <section class="quiz">
+    <h2>🧠 即時測驗</h2>
+
+    <div class="q">
+      <div class="stem">在 TCP/IP 中，把數據分割成數據包並重組的是哪一個協定？</div>
+      <button class="opt" data-correct="true">由 TCP 負責處理</button>
+      <button class="opt" data-correct="false">由 IP 負責處理</button>
+      <button class="opt" data-correct="false">由 DNS 負責處理</button>
+      <button class="opt" data-correct="false">由 URL 負責處理</button>
+      <div class="explain">TCP 負責把數據分割、編號並重組；IP 才負責加上位址與選擇傳輸路徑。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">IPv6 取代 IPv4 的主要原因是甚麼？</div>
+      <button class="opt" data-correct="false">IPv6 傳輸更快速</button>
+      <button class="opt" data-correct="true">IPv4 位址已耗盡</button>
+      <button class="opt" data-correct="false">IPv4 完全不安全</button>
+      <button class="opt" data-correct="false">新裝置不支援它</button>
+      <div class="explain">IPv4 只有約 43 億個位址且已耗盡，IPv6 以 128 位元提供約 3.4×10³⁸ 個位址加以解決。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">DNS 伺服器的主要功能是甚麼？</div>
+      <button class="opt" data-correct="false">把數據分割數據包</button>
+      <button class="opt" data-correct="true">把域名解析成位址</button>
+      <button class="opt" data-correct="false">為網頁加密傳輸</button>
+      <button class="opt" data-correct="false">在伺服器間傳郵件</button>
+      <div class="explain">DNS 把人類可讀的域名轉換成對應的 IP 位址；若 DNS 故障，可直接輸入 IP 位址訪問網站。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">URL 中緊接在域名後、用冒號標示的數字代表甚麼？</div>
+      <button class="opt" data-correct="false">表示網絡的協定</button>
+      <button class="opt" data-correct="true">表示主機的埠號</button>
+      <button class="opt" data-correct="false">表示檔案的路徑</button>
+      <button class="opt" data-correct="false">表示主機的位址</button>
+      <div class="explain">URL 四部分為協定、域名／IP、埠號碼、路徑；埠號碼用於識別主機上的應用程式，如 80、443、53。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">HTTPS 相比 HTTP，最關鍵的分別是甚麼？</div>
+      <button class="opt" data-correct="false">使用預設埠 80</button>
+      <button class="opt" data-correct="true">加入加密更安全</button>
+      <button class="opt" data-correct="false">傳輸速度更快速</button>
+      <button class="opt" data-correct="false">不需要任何域名</button>
+      <div class="explain">HTTPS 在 HTTP 之上加入 SSL/TLS 加密，預設用埠 443，使數據包被截取也無法讀取。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">下列哪一個協定負責「發送」電郵？</div>
+      <button class="opt" data-correct="true">由 SMTP 來負責</button>
+      <button class="opt" data-correct="false">由 POP3 來負責</button>
+      <button class="opt" data-correct="false">由 IMAP 來負責</button>
+      <button class="opt" data-correct="false">由 HTTP 來負責</button>
+      <div class="explain">SMTP 負責發送電郵；POP3 把郵件下載到本機（預設刪除伺服器郵件），IMAP 則把郵件保留在伺服器並支援多裝置同步。</div>
+    </div>
+
+  </section>
+
+  <h2>延伸閱讀</h2>
+  <p class="muted">
+    原文細節可參考教科書《明德資訊及通訊科技 — 互聯網及其應用（必修部分 C1）》第 2 章；
+    備考重點可參考 ICT Vault 的 <em>C2_互聯網協定</em> 源頁，以及 <em>tcp-ip-protocol</em>、<em>dns-resolution</em>、<em>http-vs-https</em>、<em>smtp-vs-pop3-vs-imap</em> 等備考頁。
+  </p>
+
+  <nav class="nav">
+    <a href="./0009-c1-建網及互聯網基本知識.html">← 上一課：C1 建網及互聯網基本知識</a>
+    <a href="../index.html">課程目錄</a>
+    <a href="./0011-c3-互聯網服務及應用.html">下一課：C3 互聯網服務及應用 →</a>
+  </nav>
+
+  <div class="ask">💬 有不明白的地方？可以叫「<strong>自學課程agent</strong>」幫你再講深入一點，或出多些練習。</div>
+
+</main>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

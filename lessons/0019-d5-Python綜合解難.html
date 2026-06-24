@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python 綜合解難｜ICT 自學課程</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main class="wrap">
+
+  <div class="crumb">ICT 自學課程 · 單元 D 計算思維與程式編寫 · 第 19 / 36 課</div>
+  <h1>D5　Python 綜合解難</h1>
+
+  <div class="goals">
+    <div class="label">📌 學習重點</div>
+    <ul>
+      <li>掌握 Python 列表（List）的建立、初始化、更新、複製及動態增加項目。</li>
+      <li>能用列表實踐求總和、平均值、線性檢索、點算、找最大／最小值及排序檢查。</li>
+      <li>掌握字串操作：求長度、找字符、提取子字串及以 ASCII 判斷字符類別。</li>
+      <li>明白 Python 列表與字串索引同樣由 0 開始，並認識索引越界等常見錯誤。</li>
+      <li>能結合列表與字串完成綜合編程題（如密碼驗證、加權成績、自助點餐）。</li>
+    </ul>
+  </div>
+
+  <h2>1. 列表（List）</h2>
+  <p>Python <strong>列表</strong>（List）是一連串有次序排列的項目。與陣列不同，列表的項目不必屬於同一種數據類型；但本課重點在用列表實踐陣列算法，所以列表大多儲存同一類型的數據。</p>
+  <pre><code>list1 = ["David", "Lily", "Ben"]
+list2 = [34, 23, 90, 56, 100]
+# list1[0] = "David"，list2[2] = 90</code></pre>
+  <div class="callout">
+    <span class="label">必記</span>
+    Python 列表索引由 <strong>0</strong> 開始：偽代碼的 <code>age[1]</code> 等同 Python 的 <code>age[0]</code>。
+  </div>
+
+  <h3>初始化、更新與複製</h3>
+  <pre><code>list3 = [0] * 10      # 建立 10 個 0 的列表
+list4 = [""] * 5      # 建立 5 個空字串的列表
+empty_list = []       # 空列表
+
+list2 = [34, 23, 90, 56, 100]
+list2[0] = 28              # 將 28 放入 list2[0]
+list2[1] = list2[2] - 5   # list2[1] = 85
+
+new_list = [0] * 5        # 複製列表須逐項複製
+for i in range(0, 5):
+    new_list[i] = list2[i]</code></pre>
+  <div class="callout">
+    <span class="label">常見錯誤</span>
+    必須先建立列表並賦予預設值，才能存取相關項目；直接存取空列表的項目會出錯。
+  </div>
+
+  <h3>動態增加項目與 len()</h3>
+  <pre><code>my_list = []
+my_list.append("Ken")        # ["Ken"]
+my_list = my_list + ["Lily"] # ["Ken", "Lily"]
+
+time = [1, 2, 3, 4, 5, 6]
+print(len(time))   # 6（列表長度）</code></pre>
+
+  <h2>2. 列表的綜合應用</h2>
+
+  <h3>求總和與平均值</h3>
+  <pre><code>time = [15.1, 14.9, 15.6, 16.1, 16.8, 17.0, 16.9, 16.5]
+total = 0
+N = len(time)            # 自動取列表長度
+for i in range(0, N):
+    total = total + time[i]
+avg = total / N
+print(avg)               # 16.1125</code></pre>
+
+  <h3>線性檢索</h3>
+  <p>用 for 循環檢查目標值是否存在：</p>
+  <pre><code>target = int(input())
+found = False
+N = len(the_list)
+for i in range(0, N):
+    if target == the_list[i]:
+        found = True
+print(found)</code></pre>
+  <p>用 while 循環找出索引、找到即停（效率更高）：</p>
+  <pre><code>target = int(input())
+found = False
+index = -1
+i = 0
+N = len(the_list)
+while i < N and found == False:
+    if target == the_list[i]:
+        index = i
+        found = True
+    i = i + 1
+print(index)      # 找不到輸出 -1</code></pre>
+
+  <h3>找最大值（打擂台法）</h3>
+  <pre><code>height = [172.2, 152.3, 165, 170, 168.5, 175, 188, 160, 150, 155]
+tallest = height[0]              # Python 索引由 0 開始
+for i in range(1, len(height)):
+    if height[i] > tallest:
+        tallest = height[i]
+print(tallest)    # 188</code></pre>
+  <p>找最小值只需把比較條件改為 <code>height[i] < shortest</code>。</p>
+
+  <h3>排序檢查與加入／刪除項目</h3>
+  <p>檢查是否由小至大排列：</p>
+  <pre><code>sorted_list = True
+for i in range(0, len(height) - 1):
+    if height[i] > height[i+1]:
+        sorted_list = False
+print(sorted_list)</code></pre>
+  <p>刪除索引 P 的項目（往前移、遞增）：</p>
+  <pre><code>L = len(height)
+P = int(input())
+for i in range(P, L - 1):
+    height[i] = height[i+1]</code></pre>
+  <p>在索引 P 加入項目 H（往後移、遞減）：</p>
+  <pre><code>for i in range(L, P, -1):
+    height[i] = height[i-1]
+height[P] = H</code></pre>
+  <div class="callout">
+    <span class="label">必記</span>
+    刪除項目時 for 循環<strong>遞增</strong>（把後項往前移）；加入項目時 for 循環必須<strong>遞減</strong>（由後向前移），否則會覆蓋數據。
+  </div>
+
+  <h2>3. 字串的綜合應用</h2>
+  <p>Python 字串可視為字符的列表，索引同樣由 <strong>0</strong> 開始。例如 <code>word = "Work Hard!"</code> 中，<code>word[0]</code> 是 'W'、<code>word[5]</code> 是 'H'、<code>word[9]</code> 是 '!'。</p>
+
+  <h3>求長度、找字符、提取子字串</h3>
+  <pre><code>word = "Work Hard"
+print(len(word))   # 9（字串長度）</code></pre>
+  <p>用 while 循環找字符的索引、找到即停：</p>
+  <pre><code>the_string = "Work Hard!"
+target = "r"
+index = -1
+found = False
+i = 0
+while i < len(the_string) and found == False:
+    if target == the_string[i]:
+        index = i
+        found = True
+    i = i + 1
+print(index)   # 2</code></pre>
+  <p>用 for 循環提取子字串（也可用切片語法）：</p>
+  <pre><code>word = "Work Hard!"
+sub_word = ""
+for i in range(0, 4):
+    sub_word = sub_word + word[i]
+print(sub_word)   # Work
+
+print(word[5:7])  # Ha（切片，不含索引 7）</code></pre>
+  <div class="callout">
+    <span class="label">常見錯誤</span>
+    Python 字串是<strong>不可修改</strong>的，不能直接改某個字符，需要建立新字串；亦不能直接用 <code>+</code> 拼接字串和數字，須先用 <code>str()</code> 轉換。
+  </div>
+
+  <h3>以 ASCII 判斷字符類別</h3>
+  <table>
+    <tr><th>類別</th><th>範圍</th><th>ASCII</th></tr>
+    <tr><td>大寫字母</td><td>A–Z</td><td>65–90</td></tr>
+    <tr><td>小寫字母</td><td>a–z</td><td>97–122</td></tr>
+    <tr><td>數字</td><td>0–9</td><td>48–57</td></tr>
+  </table>
+  <pre><code>inputLetter = input()
+if inputLetter >= "A" and inputLetter <= "Z":
+    print("It is a capital letter.")
+if inputLetter >= "a" and inputLetter <= "z":
+    print("It is a small letter.")
+if inputLetter >= "0" and inputLetter <= "9":
+    print("It is a digit.")
+
+print(ord("a"))   # 97（取得 ASCII 值）</code></pre>
+
+  <h2>4. 綜合編程例子</h2>
+
+  <h3>密碼強度驗證（節錄）</h3>
+  <pre><code>password = input("Please enter your password: ")
+
+cap_letter = False
+small_letter = False
+digit = False
+for i in range(0, len(password)):
+    if password[i] >= "A" and password[i] <= "Z":
+        cap_letter = True
+    if password[i] >= "a" and password[i] <= "z":
+        small_letter = True
+    if password[i] >= "0" and password[i] <= "9":
+        digit = True
+
+if cap_letter == False:
+    print("At least one capital letter is required")
+if small_letter == False:
+    print("At least one small letter is required")
+if digit == False:
+    print("At least one digit is required")</code></pre>
+
+  <h3>加權成績計算</h3>
+  <pre><code>mark = [90, 80, 70, 75, 80]
+weighting = [1, 1, 2, 2, 4]
+
+final_mark = 0
+sum_of_weight = 0
+for i in range(0, 5):
+    final_mark = final_mark + mark[i] * weighting[i]
+    sum_of_weight = sum_of_weight + weighting[i]
+
+final_mark = final_mark / sum_of_weight
+print("Final mark:", final_mark)</code></pre>
+
+  <h3>動態輸入並計算（以 -1 結束）</h3>
+  <pre><code>time = []
+record = float(input("Input a record (input -1 to exit): "))
+while record != -1:
+    time = time + [record]
+    record = float(input("Input a record (input -1 to exit): "))
+
+total = 0
+N = len(time)
+for i in range(0, N):
+    total = total + time[i]
+print("Average:", total / N)</code></pre>
+
+  <div class="callout">
+    <span class="label">常見錯誤</span>
+    <strong>索引越界</strong>（out of range）：存取不存在的項目，如列表只有 5 個項目（索引 0–4）卻存取 <code>list[5]</code>，會造成執行時錯誤。長度為 N 的列表，最後一個索引是 N-1。
+  </div>
+
+  <h2>關鍵詞</h2>
+  <p class="keywords">
+    <a href="../reference/glossary-D.html#list">列表</a>
+    <a href="../reference/glossary-D.html#append">append()</a>
+    <a href="../reference/glossary-D.html#len">len()</a>
+    <a href="../reference/glossary-D.html#string">字串</a>
+    <a href="../reference/glossary-D.html#substring">子字串</a>
+    <a href="../reference/glossary-D.html#ascii">ASCII</a>
+    <a href="../reference/glossary-D.html#index-out-of-range">索引越界</a>
+    <a href="../reference/glossary-D.html#initialisation">初始化</a>
+  </p>
+
+  <section class="quiz">
+    <h2>🧠 即時測驗</h2>
+
+    <div class="q">
+      <div class="stem">一個長度為 N 的 Python 列表，最後一個項目的索引是？</div>
+      <button class="opt" data-correct="false">索引值就是 N</button>
+      <button class="opt" data-correct="true">索引值是 N-1</button>
+      <button class="opt" data-correct="false">索引值是 N+1</button>
+      <button class="opt" data-correct="false">索引值就是 1</button>
+      <div class="explain">Python 索引由 0 開始，長度 N 的列表索引範圍是 0 至 N-1，最後一項是 N-1。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">用打擂台法找列表最大值時，Python 應把哪一項預設為最大值？</div>
+      <button class="opt" data-correct="true">列表的 height[0]</button>
+      <button class="opt" data-correct="false">列表的 height[1]</button>
+      <button class="opt" data-correct="false">數值的零值 0</button>
+      <button class="opt" data-correct="false">列表的 height[N]</button>
+      <div class="explain">Python 索引由 0 起，故先把 height[0] 設為最大值，再由索引 1 起逐一比較。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">大寫字母 A 至 Z 對應的 ASCII 值範圍是？</div>
+      <button class="opt" data-correct="true">由 65 至 90 號</button>
+      <button class="opt" data-correct="false">由 97 至 122 號</button>
+      <button class="opt" data-correct="false">由 48 至 57 號</button>
+      <button class="opt" data-correct="false">由 1 至 26 號數</button>
+      <div class="explain">大寫 A–Z 是 65–90，小寫 a–z 是 97–122，數字 0–9 是 48–57。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">關於 Python 字串，下列哪項正確？</div>
+      <button class="opt" data-correct="false">可直接改某個字符</button>
+      <button class="opt" data-correct="true">字串是不可修改的</button>
+      <button class="opt" data-correct="false">索引一律由 1 起算</button>
+      <button class="opt" data-correct="false">可加數字毋須轉換</button>
+      <div class="explain">Python 字串不可修改，要改須建立新字串；索引由 0 起；與數字相加前須以 str() 轉換。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">存取列表中不存在的索引（如只有 5 項卻取 list[5]）會造成？</div>
+      <button class="opt" data-correct="false">出現語法的錯誤</button>
+      <button class="opt" data-correct="true">出現索引越界錯</button>
+      <button class="opt" data-correct="false">自動補上一空值</button>
+      <button class="opt" data-correct="false">傳回最後一項目</button>
+      <div class="explain">這屬於索引越界（out of range），是一種執行時錯誤，程式會中途崩潰。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">要動態地把新項目加到列表末端，可使用哪個方法？</div>
+      <button class="opt" data-correct="false">使用 len() 函數</button>
+      <button class="opt" data-correct="true">使用 append() 法</button>
+      <button class="opt" data-correct="false">使用 range() 法</button>
+      <button class="opt" data-correct="false">使用 round() 法</button>
+      <div class="explain">append() 把項目加到列表末端，也可用 list = list + [item] 達到相同效果。</div>
+    </div>
+
+  </section>
+
+  <h2>延伸閱讀</h2>
+  <p class="muted">
+    原文細節可閱讀教科書：《明德資訊及通訊科技 — 計算思維與程式編寫（必修部分 D2）》第 5 章；
+    備考重點可參考 ICT Vault 的 <em>D5_Python綜合解難</em> 源頁。
+  </p>
+
+  <nav class="nav">
+    <a href="./0018-d4-Python編程入門.html">← 上一課：D4 Python 編程入門</a>
+    <a href="../index.html">課程目錄</a>
+    <a href="./0020-d6-程式測試和除錯.html">下一課：D6 程式測試和除錯 →</a>
+  </nav>
+
+  <div class="ask">💬 有不明白？可以叫「<strong>自學課程agent</strong>」幫你再講深入一點或出多些練習。</div>
+
+</main>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

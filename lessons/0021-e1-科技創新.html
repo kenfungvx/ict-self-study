@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>科技創新｜ICT 自學課程</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main class="wrap">
+
+  <div class="crumb">ICT 自學課程 · 單元 E 資訊及通訊科技對社會的影響 · 第 21 / 36 課</div>
+  <h1>E1　科技創新</h1>
+
+  <div class="goals">
+    <div class="label">📌 學習重點</div>
+    <ul>
+      <li>理解大數據的「4V」特徵，以及物聯網、數據開採與大數據的關係。</li>
+      <li>分辨人工智能的監督式與非監督式學習，認識深度學習與人工神經網絡。</li>
+      <li>掌握模式識別的各種形式（圖像、人臉、電腦視覺、語音）及其應用。</li>
+      <li>了解 3D 打印的流程、好處、應用領域與所帶來的挑戰。</li>
+      <li>比較虛擬實境（VR）、擴增實境（AR）與全息影像三者的核心分別。</li>
+    </ul>
+  </div>
+
+  <h2>一、人工智能和數據科學</h2>
+
+  <h3>1. 大數據（Big Data）</h3>
+  <p>當我們從不同來源（例如物聯網 IoT 探測器）收集到的數據累積至一定數量後，就會集成大型數據集，供進一步分析。這些龐大而多元的數據集，就是「大數據」。</p>
+
+  <div class="callout">
+    <span class="label">必記定義</span>
+    <strong>大數據（Big Data）</strong>：當收集的數據達至一定數量後，集成的大型數據集，以作進一步分析。數據透過不同來源（如物聯網 IoT 的探測器）收集而來。
+  </div>
+
+  <p>大數據通常以「<strong>4V</strong>」描述其特徵：</p>
+  <table>
+    <tr><th>特徵</th><th>英文</th><th>說明</th></tr>
+    <tr><td>數據量</td><td>Volume</td><td>需要通過雲端即時收集與分析的大量數據</td></tr>
+    <tr><td>多樣性</td><td>Variety</td><td>各種數據類型：音頻、圖像、視像、文字、位置等</td></tr>
+    <tr><td>速度</td><td>Velocity</td><td>高速產生和分析數據</td></tr>
+    <tr><td>準確性</td><td>Veracity</td><td>數據的不確定性，需確保數據質素</td></tr>
+  </table>
+  <p class="muted">除 4V 外，部分教材會提到更多 V，例如價值（Value）、多變性（Variability）、視覺化（Visualisation），HKDSE 或會考到 5V（多加 Value）。</p>
+
+  <p><strong>大數據的挑戰：</strong>整合不同數據來源、有效與及時的評估、確保數據準確性與分析質素、儲存持續增長的數據。</p>
+
+  <h3>2. 人工智能（AI）</h3>
+  <div class="callout">
+    <span class="label">必記定義</span>
+    <strong>人工智能（Artificial Intelligence，AI）</strong>：機器的智能，通常以認知捷徑（heuristic）程式使機器能夠從經驗中學習，並像人類一樣作出決定。
+  </div>
+
+  <p>機器學習的過程可概括為四步：</p>
+  <pre><code>提供數據 ──▶ 找出模式 ──▶ 生成模型 ──▶ 取得預測結果</code></pre>
+
+  <p><strong>監督式學習 vs 非監督式學習：</strong></p>
+  <table>
+    <tr><th>比較項目</th><th>監督式學習</th><th>非監督式學習</th></tr>
+    <tr><td>算法</td><td>較明確；使用訓練數據自動改進</td><td>不太明確；使用人工神經網絡</td></tr>
+    <tr><td>訓練數據</td><td>較少；通常為已標記數據</td><td>較多；通常為未標記數據</td></tr>
+    <tr><td>訓練時間</td><td>較短</td><td>較長</td></tr>
+    <tr><td>決策依據</td><td>根據已有數據作出決定</td><td>自行於數據中識別模式</td></tr>
+  </table>
+
+  <p><strong>深度學習（Deep Learning）</strong>是機器學習的進階形式，使用更高的運算能力進行更複雜的訓練，能發現物件之間難以察覺的聯繫，例如自動駕駛、圍棋（AlphaGo）、偵測詐騙行為。</p>
+  <p><strong>人工神經網絡</strong>是受人腦啟發的算法，結構為「輸入層 → 隱藏層 → 輸出層」，用以識別模式並接收、處理和傳送資訊。</p>
+
+  <h3>3. 人工智能中的模式識別</h3>
+  <div class="callout">
+    <span class="label">必記定義</span>
+    <strong>模式識別（Pattern Recognition）</strong>：找出相似點、關係或模式的過程，可以更有效地進一步分析和解決複雜問題。
+  </div>
+  <table>
+    <tr><th>類型</th><th>原理與應用</th></tr>
+    <tr><td>圖像識別</td><td>電腦圖像由像素構成；AI 掃描像素收集訓練數據，辨認物件特徵。應用：反向影像搜尋、塗鴉識別（AutoDraw）。</td></tr>
+    <tr><td>人臉識別</td><td>建基於圖像識別；捕捉皺紋、膚色等獨一無二的特徵以驗證身份。應用：社交媒體標籤、AR 濾鏡、門禁系統。</td></tr>
+    <tr><td>電腦視覺</td><td>與圖像識別相似，但須分析連續影格。主要應用：自動駕駛汽車（測量距離、辨認路標）。</td></tr>
+    <tr><td>語音識別</td><td>人聲形成獨特波形，經數碼化後讓算法辨認每個字詞。應用：語音輸入、數碼助理（Siri、Google 助理）。配合自然語言處理（NLP）將人類話語翻譯成機器能理解的語言。</td></tr>
+    <tr><td>垃圾郵件偵測</td><td>每天阻擋約一億封垃圾郵件，並記錄使用者偏好以個人化篩選條件。</td></tr>
+  </table>
+
+  <h3>4. 數據科學與數據開採</h3>
+  <div class="callout">
+    <span class="label">必記定義</span>
+    <strong>數據開採（Data Mining）</strong>：整理結構化數據，以識別各種模式和建立關聯的過程。
+  </div>
+  <p>數據科學的流程包括：業務理解 → 數據探索 → 數據清洗 → 特徵工程 → 模型預測 → 數據視覺化。數據可通過應用程式界面（API）從不同來源獲取。</p>
+
+  <h3>5. 三者的關係與應用</h3>
+  <pre><code>物聯網 IoT ──收集數據──▶ 大數據 ──訓練模式──▶ 人工智能 ──運用智能──▶ 自動完成任務
+                              ▲
+                         數據科學（分析）</code></pre>
+  <p><strong>主要應用領域：</strong>推薦系統、數碼助理、自動校正、機器翻譯、智能運輸系統、個人化營銷、人臉識別、健康監測、專家系統（如醫療診斷、法律諮詢）。</p>
+
+  <h3>6. 人工智能的道德問題</h3>
+  <p>私隱風險（大規模數據收集）、隱含歧視的演算結果（訓練數據偏差）、責任問題（如自動駕駛車禍責任歸屬）、人工智能武器（軍事爭議）、勞動力轉型（自動化或致失業）。牛津大學 2013 年報告指出，美國約 47% 的職位面臨自動化風險，但 AI 同時創造了 AI 專家、數據保護員、機械人工程師等新職業。</p>
+
+  <h2>二、3D 打印技術</h2>
+  <div class="callout">
+    <span class="label">必記定義</span>
+    <strong>3D 打印（3D Printing）</strong>：以塑膠、金屬，甚至食物等材料，逐層相互堆疊，打印出立體物件的技術。屬「增材製造」。
+  </div>
+  <p><strong>打印流程（以 FDM 熔融沉積成型為例）：</strong></p>
+  <pre><code>用 3D 設計軟件繪製模型 ──▶ 模型切片成多層 ──▶ 生成程式代碼指示噴嘴移動 ──▶ 打印機逐層建立物件</code></pre>
+
+  <p><strong>取得 3D 模型的方法：</strong>下載（如 Thingiverse）、掃描（3D 掃描器，常用於牙齒模型）、自行建立（如 Tinkercad、SketchUp）。</p>
+
+  <p><strong>3D 打印的好處：</strong></p>
+  <table>
+    <tr><th>好處</th><th>說明</th></tr>
+    <tr><td>節省時間</td><td>增材製造，快速驗證與生產設計，比減材製造更快製作樣板</td></tr>
+    <tr><td>成本更低</td><td>一步生產，降低加工、焊接、上色及勞動成本</td></tr>
+    <tr><td>度身訂造</td><td>無須造模，更多人能負擔訂製產品</td></tr>
+    <tr><td>可持續</td><td>善用物料、減少浪費，本地生產可減少碳足印</td></tr>
+  </table>
+  <p><strong>應用領域：</strong>醫療（義肢、器官、3D 牙套）、建築（房屋、家具）、農業、教育、食物（為吞嚥困難人士製作營養食品）、太空（工具、零件）、紡織時裝、玩具。</p>
+
+  <p><strong>3D 打印的挑戰：</strong></p>
+  <table>
+    <tr><th>挑戰</th><th>說明</th></tr>
+    <tr><td>知識產權</td><td>3D 掃描更易製造假貨，非法下載與檔案共享盛行，現行法例須更新</td></tr>
+    <tr><td>社區安全</td><td>網上有可下載的 3D 打印槍械檔案，塑膠槍難被檢測，威脅公眾安全</td></tr>
+    <tr><td>工業革命</td><td>分散本地生產，帶來更激烈的競爭</td></tr>
+  </table>
+  <div class="callout">
+    <span class="label">常見錯誤</span>
+    3D 打印不適合大規模生產，其優勢在於小批量、高度客製化；大規模生產仍以傳統製造更具成本效益。
+  </div>
+
+  <h2>三、3D 視覺化</h2>
+  <p>3D 視覺化技術主要分為虛擬實境（VR）、擴增實境（AR）與全息影像三類，三者的核心分別是 <strong>VR 取代現實、AR 疊加於現實之上、全息影像肉眼直接可見</strong>。</p>
+  <table>
+    <tr><th>特徵</th><th>虛擬實境 VR</th><th>擴增實境 AR</th><th>全息影像</th></tr>
+    <tr><td>定義</td><td>電腦模擬的沉浸式虛擬環境</td><td>將數碼影像疊加在現實世界之上</td><td>肉眼可直接看見的虛擬影像</td></tr>
+    <tr><td>與現實的關係</td><td>完全取代，看不到現實</td><td>保留現實，疊加虛擬內容</td><td>無需設備，肉眼可見</td></tr>
+    <tr><td>硬件需求</td><td>頭戴式 VR 眼鏡、控制器</td><td>智能設備鏡頭或智慧眼鏡</td><td>全息投影器（如透明金字塔）</td></tr>
+    <tr><td>沉浸程度</td><td>最高</td><td>中等</td><td>不沉浸，但直接可見</td></tr>
+    <tr><td>主要應用</td><td>遊戲、醫療訓練、軍事訓練、媒體</td><td>教育、導航、醫療、娛樂、建築</td><td>展覽展示、娛樂表演</td></tr>
+  </table>
+
+  <h3>VR 補充</h3>
+  <p>沉浸式虛擬世界分為「想像」（以軟件製作的 3D 模型）和「複製」（360 度攝影機拍攝實景）。硬件包括手機專用或獨立頭戴式眼鏡、遙距控制器、全身定位追蹤器、運動控制器等。應用涵蓋媒體、遊戲、軍事、醫療、主題公園、教育、體育及地圖（如街景）。</p>
+
+  <h3>AR 補充</h3>
+  <p>疊加內容同樣分「想像」與「複製」兩類製作方式。應用包括教育（3D 人體解剖）、軍事（飛機師抬頭顯示器 HUD）、建築、娛樂（面部濾鏡）、遊戲、醫療、汽車（AR 指引）及旅行導航。</p>
+
+  <h3>全息影像與元宇宙</h3>
+  <p>全息影像與 VR、AR 不同，產生的虛擬影像肉眼直接可見，無需佩戴眼鏡，例如透明全息金字塔反射屏幕視頻。<strong>元宇宙（Metaverse）</strong>是一個共享數碼世界，用戶可透過 VR、AR 和全息影像等技術進入並互相交流。</p>
+
+  <p><strong>3D 視覺化的局限：</strong>數碼隔閡（部分人無法負擔裝置）、私隱與安全隱患、使用者或忽略周圍環境、需要專業知識。</p>
+
+  <h2>關鍵詞</h2>
+  <p class="keywords">
+    <a href="../reference/glossary-E.html#big-data">大數據</a>
+    <a href="../reference/glossary-E.html#ai">人工智能</a>
+    <a href="../reference/glossary-E.html#iot">物聯網</a>
+    <a href="../reference/glossary-E.html#deep-learning">深度學習</a>
+    <a href="../reference/glossary-E.html#pattern-recognition">模式識別</a>
+    <a href="../reference/glossary-E.html#facial-recognition">人臉識別</a>
+    <a href="../reference/glossary-E.html#data-mining">數據開採</a>
+    <a href="../reference/glossary-E.html#3d-printing">3D 打印</a>
+    <a href="../reference/glossary-E.html#vr">虛擬實境</a>
+    <a href="../reference/glossary-E.html#ar">擴增實境</a>
+    <a href="../reference/glossary-E.html#hologram">全息影像</a>
+  </p>
+
+  <section class="quiz">
+    <h2>🧠 即時測驗</h2>
+
+    <div class="q">
+      <div class="stem">大數據「4V」中，描述數據真確程度與質素的是哪一項？</div>
+      <button class="opt" data-correct="false">數據量 Volume</button>
+      <button class="opt" data-correct="false">多樣性 Variety</button>
+      <button class="opt" data-correct="false">速度 Velocity</button>
+      <button class="opt" data-correct="true">準確性 Veracity</button>
+      <div class="explain">Veracity 指數據的不確定性，需確保數據質素；Volume 是數量、Variety 是多樣性、Velocity 是速度。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">關於監督式與非監督式學習，下列哪項描述正確？</div>
+      <button class="opt" data-correct="false">監督式使用未標記的大量數據</button>
+      <button class="opt" data-correct="true">非監督式使用較多未標記數據</button>
+      <button class="opt" data-correct="false">非監督式的訓練時間通常較短</button>
+      <button class="opt" data-correct="false">監督式不使用任何訓練數據集</button>
+      <div class="explain">非監督式學習算法較不明確，通常使用較多未標記數據，訓練時間較長；監督式則用較少已標記數據。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">自動駕駛汽車辨認路標、測量距離主要運用哪種模式識別？</div>
+      <button class="opt" data-correct="false">語音識別技術</button>
+      <button class="opt" data-correct="true">電腦視覺技術</button>
+      <button class="opt" data-correct="false">人臉識別技術</button>
+      <button class="opt" data-correct="false">垃圾郵件偵測</button>
+      <div class="explain">電腦視覺須分析連續影格，是自動駕駛測量距離、辨認路標的核心技術。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">下列哪項是 3D 打印帶來的挑戰而非好處？</div>
+      <button class="opt" data-correct="false">能夠度身訂造產品</button>
+      <button class="opt" data-correct="false">減少物料以求可持續</button>
+      <button class="opt" data-correct="true">塑膠槍械威脅公眾安全</button>
+      <button class="opt" data-correct="false">一步生產以節省成本</button>
+      <button class="opt" data-correct="false">快速製作驗證的樣板</button>
+      <div class="explain">網上可下載 3D 打印槍械檔案，塑膠槍難被檢測，屬社區安全挑戰；其餘三項均為好處。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">下列哪項是 VR、AR、全息影像三者的核心分別？</div>
+      <button class="opt" data-correct="false">三者全都需要佩戴眼鏡</button>
+      <button class="opt" data-correct="false">三者全都會完全取代現實</button>
+      <button class="opt" data-correct="true">VR 取代、AR 疊加、全息可見</button>
+      <button class="opt" data-correct="false">三者全都無需任何的硬件</button>
+      <div class="explain">VR 完全取代現實、AR 疊加於現實之上、全息影像則肉眼直接可見而無需眼鏡。</div>
+    </div>
+
+  </section>
+
+  <h2>延伸閱讀</h2>
+  <p class="muted">
+    原文細節可閱讀教科書：《明德資訊及通訊科技 — 資訊及通訊科技對社會的影響（必修部分 E）》第 1 章；
+    備考重點可參考 ICT Vault 的 <em>E1_科技創新</em> 源頁。
+  </p>
+
+  <nav class="nav">
+    <a href="./0020-d6-程式測試和除錯.html">← 上一課：程式測試和除錯</a>
+    <a href="../index.html">課程目錄</a>
+    <a href="./0022-e2-健康及道德議題.html">下一課：健康及道德議題 →</a>
+  </nav>
+
+  <div class="ask">💬 有不明白的地方？可以向「<strong>自學課程agent</strong>」追問，請它再深入講解或出多些練習。</div>
+
+</main>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

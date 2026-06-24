@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>數據庫設計與ER圖｜ICT 自學課程</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main class="wrap">
+
+  <div class="crumb">ICT 自學課程 · 選修部分 A 數據庫 · 第 28 / 36 課</div>
+  <h1>選A5　數據庫設計與 ER 圖</h1>
+
+  <div class="goals">
+    <div class="label">📌 學習重點</div>
+    <ul>
+      <li>認識實體關係圖（ER 圖）的元素：矩形、橢圓形、菱形、底線及繪製步驟。</li>
+      <li>掌握參與限制（強制／非強制）與基數（1:1、1:N、M:N），並懂得分解多對多關係。</li>
+      <li>理解數據冗餘度及其引致的更新、插入、刪除三種異常。</li>
+      <li>執行規範化（1NF → 2NF → 3NF），辨別部分功能相關性與遞移功能相關性。</li>
+      <li>認識非規範化的取捨，以及數據私隱的保護方法。</li>
+    </ul>
+  </div>
+
+  <h2>一、實體關係圖（ER 圖）</h2>
+  <div class="callout">
+    <span class="label">必記定義</span>
+    <strong>實體關係圖（ER Diagram）</strong>：用於視覺化表達關聯式數據庫的結構，清晰展示實體類型、屬性和關係。
+  </div>
+  <table>
+    <tr><th>圖形</th><th>元素</th><th>備註</th></tr>
+    <tr><td>矩形</td><td>實體類型（Entity Type）</td><td></td></tr>
+    <tr><td>橢圓形</td><td>屬性（Attribute）</td><td>主關鍵碼屬性加底線；衍生屬性用虛線橢圓</td></tr>
+    <tr><td>菱形</td><td>關係（Relationship）</td><td>關係亦可擁有屬性</td></tr>
+    <tr><td>線段</td><td>連接實體、關係、屬性</td><td>帶基數符號</td></tr>
+  </table>
+  <pre><code>        學生識別碼      學生姓名
+              \        /
+   （橢圓：屬性） 學生 ──── 屬於 ──── 班別
+              （矩形：實體類型）（菱形：關係）（矩形：實體類型）</code></pre>
+
+  <div class="callout">
+    <span class="label">必考點：分辨圖形</span>
+    最常見的失分是混淆<strong>矩形（實體類型）</strong>與<strong>橢圓形（屬性）</strong>。繪製時亦勿忘標示參與限制與基數。
+  </div>
+
+  <h3>ER 圖繪製步驟</h3>
+  <pre><code>1. 識別實體類型（通常是普通名詞）
+2. 為每個實體類型列出屬性（標示主關鍵碼）
+3. 識別實體之間的關係（動詞）
+4. 標示參與限制（強制／非強制）
+5. 標示基數（1:1、1:N、M:N）</code></pre>
+
+  <h2>二、參與限制（Participation Constraint）</h2>
+  <p><strong>參與限制</strong>表示實體是否<strong>必須</strong>參與某個關係。</p>
+  <table>
+    <tr><th>類型</th><th>說明</th></tr>
+    <tr><td>強制（Mandatory）</td><td>每個實體都必須參與此關係</td></tr>
+    <tr><td>非強制（Optional）</td><td>實體可以不參與此關係</td></tr>
+  </table>
+  <pre><code>學生 ══════ 屬於 ────── 班別
+    ↑強制                ↑非強制
+（每個學生必須屬於班別）  （班別可以沒有學生）</code></pre>
+
+  <h2>三、基數（Cardinality）</h2>
+  <div class="callout">
+    <span class="label">必記定義</span>
+    <strong>基數（Cardinality）</strong>：表示一個實體類型的實體，可以與另一個實體類型的多少個實體發生關係。分為 1:1、1:N、M:N 三種。
+  </div>
+  <table>
+    <tr><th>基數</th><th>例子</th><th>說明</th></tr>
+    <tr><td>一對一（1:1）</td><td>國民 ↔ 護照</td><td>一位國民只有一本護照</td></tr>
+    <tr><td>一對多（1:N）</td><td>班別 ↔ 學生</td><td>一個班別有多位學生，一位學生只屬一班</td></tr>
+    <tr><td>多對多（M:N）</td><td>學生 ↔ 選修科目</td><td>一位學生修多科，一科有多位學生</td></tr>
+  </table>
+
+  <h3>分解多對多關係</h3>
+  <div class="callout">
+    <span class="label">必考點</span>
+    多對多（M:N）關係不能直接用一個外鍵碼實現，必須<strong>創建中間數據表</strong>（關係數據表），以兩個外鍵碼組成複合主鍵。
+  </div>
+  <pre><code>-- 學生與選修科目為多對多，需中間表 ENROL
+CREATE TABLE student (
+    sid   CHAR(5) PRIMARY KEY,
+    sname VARCHAR(40)
+);
+CREATE TABLE elective (
+    eid   INT PRIMARY KEY,
+    ename VARCHAR(40)
+);
+-- 中間表：儲存學生－科目關係及成績
+CREATE TABLE enrol (
+    sid   CHAR(5),
+    eid   INT,
+    score FLOAT,
+    PRIMARY KEY (sid, eid),                       -- 複合主鍵
+    FOREIGN KEY (sid) REFERENCES student(sid),
+    FOREIGN KEY (eid) REFERENCES elective(eid)
+);</code></pre>
+
+  <h2>四、數據冗餘度與三種異常</h2>
+  <div class="callout">
+    <span class="label">必記定義</span>
+    <strong>數據冗餘度（Data Redundancy）</strong>：數據庫中儲存了重複的數據，浪費儲存空間並可能引致異常。
+  </div>
+  <p>設計不良時（把學生、科目、修讀記錄全存在一個表），Clem 的班別和老師資訊會重複多次，這就是冗餘。冗餘會引致三種異常：</p>
+  <table>
+    <tr><th>異常類型</th><th>觸發情況</th><th>後果</th></tr>
+    <tr><td>更新異常</td><td>更新冗餘數據</td><td>需同時更新多條記錄，否則數據不一致</td></tr>
+    <tr><td>插入異常</td><td>插入不完整記錄</td><td>無法插入部分數據（如新科目尚無學生修讀）</td></tr>
+    <tr><td>刪除異常</td><td>刪除某記錄</td><td>同時失去其他重要數據（如刪去唯一修讀者連帶失去科目資料）</td></tr>
+  </table>
+
+  <h2>五、規範化（Normalization）</h2>
+  <div class="callout">
+    <span class="label">必記定義</span>
+    <strong>規範化（Normalization）</strong>：將數據組織成多個數據表，以減少數據冗餘度、消除異常的過程，分為 1NF、2NF、3NF。
+  </div>
+  <pre><code>未規範化 ──► 第一範式 1NF ──► 第二範式 2NF ──► 第三範式 3NF</code></pre>
+
+  <h3>A 第一範式（1NF）</h3>
+  <p>條件：(1) 每個屬性只包含<strong>單一值</strong>；(2) 不包含<strong>重複屬性組</strong>（如 ENAME1、ENAME2、ENAME3）。</p>
+  <pre><code>違反 1NF（一欄多值）：
+Clem | 03496 | History, Physics, ICT   ← 一個欄位含多個值
+
+規範化至 1NF（分拆成獨立記錄）：
+03496 | Clem | History
+03496 | Clem | Physics
+03496 | Clem | ICT
+主關鍵碼：SID + ENAME（複合鍵）</code></pre>
+
+  <h3>功能相關性（Functional Dependency）</h3>
+  <p>若屬性 A 的值能唯一決定屬性 B 的值，則稱 B 功能相關於 A，記作 <code>A → B</code>。功能相關性是理解 2NF 與 3NF 的基礎。</p>
+
+  <h3>B 第二範式（2NF）</h3>
+  <p>條件：(1) 符合 1NF；(2) 沒有<strong>部分功能相關性</strong>（每個非鍵屬性必須完全依賴整個主鍵，而非主鍵的一部分）。</p>
+  <pre><code>STUDENT 數據表（主鍵：SID + EID）：
+SID → SNAME, CLASS    ← 只依賴主鍵的一部分 SID（部分功能相關，違反 2NF！）
+EID → ENAME, ETEACH   ← 只依賴主鍵的一部分 EID（部分功能相關，違反 2NF！）
+SID + EID → SCORE     ← 依賴完整主鍵 ✓
+
+規範化至 2NF：分解為 student、elective、enrol 三表，消除部分功能相關性。</code></pre>
+  <div class="callout">
+    <span class="label">必考點：2NF 只與複合主鍵有關</span>
+    部分功能相關性只可能出現在<strong>複合主鍵</strong>的數據表。若主鍵只有一個欄位，便自動符合 2NF。
+  </div>
+
+  <h3>C 第三範式（3NF）</h3>
+  <p>條件：(1) 符合 2NF；(2) 沒有<strong>遞移功能相關性</strong>（非鍵屬性不能依賴其他非鍵屬性）。</p>
+  <pre><code>STUDENT 數據表（主鍵：SID）：
+SID → CLASS      ← 直接依賴主鍵 ✓
+CLASS → CTEACH   ← CLASS 不是鍵碼，但 CTEACH 依賴 CLASS（遞移依賴！）
+即 SID → CLASS → CTEACH，CTEACH 通過 CLASS 間接依賴 SID，違反 3NF！
+
+規範化至 3NF：將 CLASS → CTEACH 移到新的 class 數據表，
+STUDENT 以 CLASS 作外鍵碼參照 class 表。</code></pre>
+
+  <h3>規範化等級比較</h3>
+  <table>
+    <tr><th>範式</th><th>條件</th><th>解決的問題</th></tr>
+    <tr><td>1NF</td><td>原子值；無重複屬性組</td><td>多值屬性、重複屬性</td></tr>
+    <tr><td>2NF</td><td>1NF + 無部分功能相關性</td><td>非鍵屬性只依賴部分主鍵</td></tr>
+    <tr><td>3NF</td><td>2NF + 無遞移功能相關性</td><td>非鍵屬性依賴其他非鍵屬性</td></tr>
+  </table>
+
+  <h2>六、非規範化與數據私隱</h2>
+  <p><strong>非規範化（Denormalization）</strong>：有時為了提升<strong>查詢效率</strong>，可故意加入適量冗餘（例如在學生表直接存班主任姓名，避免每次 JOIN），但需平衡讀寫效率。</p>
+  <p><strong>數據私隱（Data Privacy）</strong>保護方法：</p>
+  <table>
+    <tr><th>方法</th><th>說明</th></tr>
+    <tr><td>存取控制（Access Control）</td><td>設定不同用戶的讀取／寫入權限</td></tr>
+    <tr><td>加密（Encryption）</td><td>對敏感數據加密儲存</td></tr>
+    <tr><td>審計日誌（Audit Log）</td><td>記錄誰在何時存取了什麼數據</td></tr>
+    <tr><td>最小權限原則</td><td>用戶只獲得完成工作所需的最小權限</td></tr>
+  </table>
+
+  <h2>關鍵詞</h2>
+  <p class="keywords">
+    <a href="../reference/glossary-選A.html#er-diagram">實體關係圖</a>
+    <a href="../reference/glossary-選A.html#participation">參與限制</a>
+    <a href="../reference/glossary-選A.html#cardinality">基數</a>
+    <a href="../reference/glossary-選A.html#data-redundancy">數據冗餘度</a>
+    <a href="../reference/glossary-選A.html#anomaly">異常</a>
+    <a href="../reference/glossary-選A.html#normalization">規範化</a>
+    <a href="../reference/glossary-選A.html#1nf">第一範式</a>
+    <a href="../reference/glossary-選A.html#2nf">第二範式</a>
+    <a href="../reference/glossary-選A.html#3nf">第三範式</a>
+    <a href="../reference/glossary-選A.html#functional-dependency">功能相關性</a>
+    <a href="../reference/glossary-選A.html#denormalization">非規範化</a>
+    <a href="../reference/glossary-選A.html#data-privacy">數據私隱</a>
+  </p>
+
+  <section class="quiz">
+    <h2>🧠 即時測驗</h2>
+
+    <div class="q">
+      <div class="stem">在 ER 圖中，矩形代表下列哪一個元素？</div>
+      <button class="opt" data-correct="true">代表一個實體類型</button>
+      <button class="opt" data-correct="false">代表一項屬性值</button>
+      <button class="opt" data-correct="false">代表一個關係詞</button>
+      <button class="opt" data-correct="false">代表一條基數線</button>
+      <div class="explain">矩形代表實體類型，橢圓形代表屬性，菱形代表關係。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">「學生 ↔ 選修科目」屬於哪一種基數關係？</div>
+      <button class="opt" data-correct="false">屬於一對一 1:1</button>
+      <button class="opt" data-correct="false">屬於一對多 1:N</button>
+      <button class="opt" data-correct="true">屬於多對多 M:N</button>
+      <button class="opt" data-correct="false">屬於零對多 0:N</button>
+      <div class="explain">一位學生修多科，一科有多位學生，屬多對多（M:N），需以中間數據表實現。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">刪除某記錄時連帶失去其他重要數據，屬於哪一種異常？</div>
+      <button class="opt" data-correct="false">屬於更新異常情況</button>
+      <button class="opt" data-correct="false">屬於插入異常情況</button>
+      <button class="opt" data-correct="true">屬於刪除異常情況</button>
+      <button class="opt" data-correct="false">屬於查詢異常情況</button>
+      <div class="explain">刪除異常指刪除某記錄時，連帶失去本應保留的其他資料（如唯一修讀者退學連帶失去科目資料）。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">一欄位 ENAME 含 'History, Physics, ICT'，這違反了哪個範式？</div>
+      <button class="opt" data-correct="true">違反了第一範式 1NF</button>
+      <button class="opt" data-correct="false">違反了第二範式 2NF</button>
+      <button class="opt" data-correct="false">違反了第三範式 3NF</button>
+      <button class="opt" data-correct="false">沒有違反任何範式</button>
+      <div class="explain">1NF 要求每個屬性只含單一值；一欄含多個值即違反 1NF，須分拆成獨立記錄。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">主鍵為 SID + EID，而 SNAME 只依賴 SID，這屬於甚麼相關性？</div>
+      <button class="opt" data-correct="true">屬於部分功能相關性</button>
+      <button class="opt" data-correct="false">屬於遞移功能相關性</button>
+      <button class="opt" data-correct="false">屬於完全功能相關性</button>
+      <button class="opt" data-correct="false">完全沒有功能相關性</button>
+      <div class="explain">非鍵屬性只依賴複合主鍵的一部分，屬部分功能相關性，違反 2NF。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">SID → CLASS → CTEACH，其中 CTEACH 違反哪個範式？</div>
+      <button class="opt" data-correct="false">違反了第一範式 1NF</button>
+      <button class="opt" data-correct="false">違反了第二範式 2NF</button>
+      <button class="opt" data-correct="true">違反了第三範式 3NF</button>
+      <button class="opt" data-correct="false">三個範式都符合</button>
+      <div class="explain">CTEACH 經由非鍵屬性 CLASS 間接依賴主鍵，屬遞移功能相關性，違反 3NF。</div>
+    </div>
+
+  </section>
+
+  <h2>延伸閱讀</h2>
+  <p class="muted">
+    原文細節可參閱教科書：《明德資訊及通訊科技 — 數據庫（選修部分 A）》第 5 章；
+    備考重點可參考 ICT Vault 的 <em>選修A5_數據庫設計與ER圖</em> 源頁，以及 <em>entities/normalisation-forms</em>、<em>entities/er-diagram-notation</em>。
+  </p>
+
+  <nav class="nav">
+    <a href="./0027-xa4-關聯式數據庫.html">← 上一課：選A4 關聯式數據庫</a>
+    <a href="../index.html">課程目錄</a>
+    <a href="./0029-xc1-算法設計及Python基本知識.html">下一課：選C1 算法設計及Python基本知識 →</a>
+  </nav>
+
+  <div class="ask">💬 有不明白？可以叫「<strong>自學課程agent</strong>」幫你再講深入一點或出多些練習。</div>
+
+</main>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

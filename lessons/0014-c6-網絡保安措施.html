@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>網絡保安措施｜ICT 自學課程</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main class="wrap">
+
+  <div class="crumb">ICT 自學課程 · 單元 C 互聯網及其應用 · 第 14 / 36 課</div>
+  <h1>C6　網絡保安措施</h1>
+
+  <div class="goals">
+    <div class="label">📌 學習重點</div>
+    <ul>
+      <li>了解防毒軟件如何透過病毒識別碼偵測惡意軟件，並認識防火牆的過濾依據</li>
+      <li>掌握存取控制 AAA 模型（認證、授權、帳號管理）的三個部分</li>
+      <li>認識 VPN 的運作（加密隧道、隱藏 IP）及 Wi-Fi 加密協議的演進</li>
+      <li>比較對稱加密與非對稱加密的密鑰數量、速度與安全性</li>
+      <li>了解 SSL/TLS、數字簽署、SSL 憑證與雙重認證在網上交易中的作用</li>
+    </ul>
+  </div>
+
+  <h2>1. 防毒軟件</h2>
+  <p><strong>防毒軟件</strong>掃描電腦資料，偵測並移除惡意軟件。它的運作依賴<strong>病毒識別碼（Virus Signature）</strong>──就像「指紋」一樣識別已知病毒。防毒軟件把檔案與<strong>病毒數據庫</strong>比對，相符則判定為惡意軟件，因此<strong>必須定期更新</strong>才能識別最新威脅。</p>
+  <table>
+    <tr><th>功能模式</th><th>說明</th></tr>
+    <tr><td>主動式（實時掃描）</td><td>在後台持續運行，即時掃描新進入的檔案</td></tr>
+    <tr><td>被動式（手動掃描）</td><td>定期或由用戶手動掃描電腦中的檔案</td></tr>
+  </table>
+
+  <h2>2. 防火牆</h2>
+  <p><strong>防火牆</strong>在電腦或內部網絡與外部網絡之間建立屏障，根據預設規則允許或封鎖網絡流量。</p>
+  <pre><code>互聯網 ──所有流量──► 防火牆 Firewall
+                        ├─► 允許的流量 ──► 內部網絡
+                        └─► 封鎖惡意流量 ──► ✗ 被封鎖</code></pre>
+  <p>防火牆過濾流量時，依據<strong>來源／目的地 IP 位址</strong>、<strong>數據包類型</strong>及<strong>連接埠號碼</strong>。它分軟件型與硬件型兩種。</p>
+  <table>
+    <tr><th>類型</th><th>適用對象</th><th>優點</th><th>缺點</th></tr>
+    <tr><td>軟件型防火牆</td><td>個人用戶</td><td>安裝簡單、成本低</td><td>只保護單一設備</td></tr>
+    <tr><td>硬件型防火牆</td><td>企業</td><td>更有效率、更穩定</td><td>成本高昂</td></tr>
+  </table>
+
+  <div class="callout">
+    <span class="label">常見錯誤</span>
+    防火牆<strong>不能</strong>防止已經在內部網絡中的惡意軟件，它只負責過濾通過邊界的流量。
+  </div>
+
+  <h2>3. 存取控制（AAA 模型）</h2>
+  <p>存取控制由三個部分組成，合稱 AAA：</p>
+  <pre><code>用戶嘗試登入
+   │
+   ▼ 認證 Authentication：你是誰？（驗證身份）
+   │
+   ▼ 授權 Authorisation：你可以做甚麼？（存取許可）
+   │
+   ▼ 帳號管理 Accounting：你做了甚麼？（監察記錄）</code></pre>
+  <table>
+    <tr><th>概念</th><th>說明</th><th>例子</th></tr>
+    <tr><td>認證（Authentication）</td><td>驗證用戶身份</td><td>輸入密碼、指紋、2FA</td></tr>
+    <tr><td>授權（Authorisation）</td><td>授予特定資源的存取權限</td><td>唯讀／完全控制</td></tr>
+    <tr><td>帳號管理（Accounting）</td><td>監察用戶的存取紀錄</td><td>登入日誌、存取記錄</td></tr>
+  </table>
+
+  <h2>4. VPN（虛擬私有網絡）</h2>
+  <p><strong>VPN</strong>在用戶裝置與 VPN 伺服器之間建立加密「隧道」，保護傳送的數據並隱藏真實 IP 位址。</p>
+  <pre><code>用戶裝置 ══加密隧道══► VPN 伺服器 ──隱藏用戶 IP──► 互聯網 ──► 目標網站</code></pre>
+  <p>VPN 的優點是加密數據、隱藏 IP 與地理位置、比專線成本低；缺點是會<strong>降低連線速度</strong>（因為加密和繞路）。</p>
+
+  <h2>5. Wi-Fi 無線網絡安全</h2>
+  <table>
+    <tr><th>措施</th><th>說明</th></tr>
+    <tr><td>無線加密協議</td><td>WEP（已過時）→ WPA → WPA2（現今主流）</td></tr>
+    <tr><td>隱藏 SSID</td><td>關閉 SSID 廣播，防止他人搜尋到網絡</td></tr>
+    <tr><td>MAC 位址過濾</td><td>只允許白名單中的 MAC 位址連接 Wi-Fi</td></tr>
+    <tr><td>避免公共 Wi-Fi</td><td>公共 Wi-Fi 易被監控，敏感活動應避免</td></tr>
+  </table>
+  <p>加密協議的演進：<strong>WEP</strong> 安全性差、可在數分鐘內被破解（已廢棄）；<strong>WPA</strong> 使用 TKIP 動態改變密鑰；<strong>WPA2</strong> 是 WPA 的進階版，為現今標準。</p>
+
+  <h2>6. 資訊加密技術</h2>
+  <p><strong>加密（Encryption）</strong>把明文（Plaintext）轉換為密文（Ciphertext），使未授權人士無法讀取；反向過程稱為<strong>解密（Decryption）</strong>。加密分為兩大類型。</p>
+  <table>
+    <tr><th></th><th>對稱加密</th><th>非對稱加密</th></tr>
+    <tr><td>密鑰數量</td><td>1 個（共同密鑰）</td><td>2 個（公鑰 + 私鑰）</td></tr>
+    <tr><td>速度</td><td>快</td><td>慢</td></tr>
+    <tr><td>安全性</td><td>較低（密鑰傳輸有風險）</td><td>較高（私鑰不需傳輸）</td></tr>
+    <tr><td>密鑰分發</td><td>需要安全通道傳輸密鑰</td><td>公鑰可公開傳播</td></tr>
+    <tr><td>應用</td><td>大量數據加密</td><td>SSL/TLS 握手、數字簽署</td></tr>
+    <tr><td>例子</td><td>AES、DES</td><td>RSA</td></tr>
+  </table>
+
+  <div class="callout">
+    <span class="label">必考考點</span>
+    <strong>對稱加密速度快但安全性較低</strong>（用同一把密鑰，傳輸有風險）；<strong>非對稱加密速度慢但安全性較高</strong>（公鑰加密、私鑰解密，私鑰不需傳輸）。HTTPS 防黑客靠的是<strong>加密</strong>使數據包無法被讀取，而非「建立隧道」。
+  </div>
+
+  <h2>7. 認證方法與雙重認證</h2>
+  <p>認證方法可分為三類：「你知道的」（密碼、安全問題）、「你擁有的」（一次性密碼 OTP、智能卡）、「你是誰」（指紋、人臉、虹膜）。</p>
+  <p><strong>雙重認證（2FA）</strong>要求使用<strong>兩種不同類型</strong>的認證方法，例如密碼（你知道的）加上手機 OTP（你擁有的），以提高安全性。若使用三種或以上方法，則稱為多重認證（MFA）。</p>
+
+  <h2>8. 網上交易安全措施</h2>
+  <h3>SSL/TLS</h3>
+  <p><strong>SSL／TLS</strong>在客戶端與伺服器之間建立加密連接，是 HTTPS 的基礎。握手過程巧妙結合了兩種加密：</p>
+  <pre><code>客戶端 ──建立 SSL 連接請求──► 伺服器
+伺服器 ──發送 SSL 憑證（含公鑰）──► 客戶端
+客戶端 ── 驗證憑證真實性
+客戶端 ──用公鑰加密對稱密鑰──► 伺服器
+伺服器 ── 用私鑰解密，獲得對稱密鑰
+之後雙方用對稱密鑰加密數據通訊（HTTPS）</code></pre>
+
+  <h3>數字簽署（Digital Signature）</h3>
+  <p>以發件人的<strong>私鑰</strong>對文件簽署，接收者用其<strong>公鑰</strong>驗證。其作用有三：</p>
+  <table>
+    <tr><th>功能</th><th>說明</th></tr>
+    <tr><td>驗證身份</td><td>確認發件人是誰</td></tr>
+    <tr><td>確保完整性</td><td>確認文件未被竄改</td></tr>
+    <tr><td>不可否認性</td><td>發件人不能否認曾發送文件</td></tr>
+  </table>
+
+  <h3>SSL 憑證（Digital Certificate）</h3>
+  <p>由受信任的<strong>認證機構（CA）</strong>簽發、確認網站身份的數字文件，包含持有人資訊、公鑰、有效期、發行機構及 CA 的數字簽署。此外，最新措施還包括入侵偵測系統（IDS）、入侵防禦系統（IPS）、內容過濾及電子郵件過濾等。</p>
+
+  <h2>關鍵詞</h2>
+  <p class="keywords">
+    <a href="../reference/glossary-C.html#antivirus">防毒軟件</a>
+    <a href="../reference/glossary-C.html#virus-signature">病毒識別碼</a>
+    <a href="../reference/glossary-C.html#firewall">防火牆</a>
+    <a href="../reference/glossary-C.html#AAA">存取控制（AAA）</a>
+    <a href="../reference/glossary-C.html#VPN">VPN</a>
+    <a href="../reference/glossary-C.html#WPA2">Wi-Fi 加密協議</a>
+    <a href="../reference/glossary-C.html#encryption">加密</a>
+    <a href="../reference/glossary-C.html#symmetric">對稱加密</a>
+    <a href="../reference/glossary-C.html#asymmetric">非對稱加密</a>
+    <a href="../reference/glossary-C.html#SSL">SSL／TLS</a>
+    <a href="../reference/glossary-C.html#digital-signature">數字簽署</a>
+    <a href="../reference/glossary-C.html#digital-certificate">SSL 憑證</a>
+    <a href="../reference/glossary-C.html#2FA">雙重認證（2FA）</a>
+  </p>
+
+  <section class="quiz">
+    <h2>🧠 即時測驗</h2>
+
+    <div class="q">
+      <div class="stem">防毒軟件為甚麼必須定期更新？</div>
+      <button class="opt" data-correct="true">更新病毒識別數據庫</button>
+      <button class="opt" data-correct="false">增加電腦運行速度</button>
+      <button class="opt" data-correct="false">節省硬碟儲存空間</button>
+      <button class="opt" data-correct="false">提升螢幕顯示效果</button>
+      <div class="explain">防毒軟件靠比對病毒識別碼與病毒數據庫辨認威脅，定期更新數據庫才能識別最新的惡意軟件。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">下列哪一項「不是」防火牆過濾流量的依據？</div>
+      <button class="opt" data-correct="false">來源的 IP 位址</button>
+      <button class="opt" data-correct="false">數據包的的類型</button>
+      <button class="opt" data-correct="false">連接的埠號碼</button>
+      <button class="opt" data-correct="true">檔案的副檔名稱</button>
+      <div class="explain">防火牆依 IP 位址、數據包類型及埠號碼過濾流量；它不會以檔案副檔名作為過濾依據。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">在 AAA 模型中，「授權（Authorisation）」負責甚麼？</div>
+      <button class="opt" data-correct="false">驗證你是誰人</button>
+      <button class="opt" data-correct="true">決定你可做甚麼</button>
+      <button class="opt" data-correct="false">記錄你做過甚麼</button>
+      <button class="opt" data-correct="false">加密你的數據包</button>
+      <div class="explain">認證驗證身份（你是誰），授權決定存取權限（你可以做甚麼），帳號管理則監察記錄（你做了甚麼）。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">對稱加密相比非對稱加密，主要特點是甚麼？</div>
+      <button class="opt" data-correct="true">速度快但安全性低</button>
+      <button class="opt" data-correct="false">速度慢但安全性高</button>
+      <button class="opt" data-correct="false">使用一對公私密鑰</button>
+      <button class="opt" data-correct="false">私鑰必須公開傳播</button>
+      <div class="explain">對稱加密用同一把密鑰，速度快但密鑰傳輸有風險、安全性較低；非對稱加密則速度慢但安全性較高。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">數字簽署使用發件人的哪一把密鑰來簽署文件？</div>
+      <button class="opt" data-correct="false">使用發件人公鑰</button>
+      <button class="opt" data-correct="true">使用發件人私鑰</button>
+      <button class="opt" data-correct="false">使用收件人公鑰</button>
+      <button class="opt" data-correct="false">使用收件人私鑰</button>
+      <div class="explain">發件人以自己的私鑰簽署文件，接收者用發件人的公鑰驗證，可確認身份、完整性與不可否認性。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">下列哪一個是現今主流的 Wi-Fi 加密協議？</div>
+      <button class="opt" data-correct="false">採用 WEP 協議</button>
+      <button class="opt" data-correct="true">採用 WPA2 協議</button>
+      <button class="opt" data-correct="false">採用 HTTP 協議</button>
+      <button class="opt" data-correct="false">採用 SMTP 協議</button>
+      <div class="explain">Wi-Fi 加密協議由易破解的 WEP，演進至 WPA，再到現今主流的 WPA2；HTTP 與 SMTP 並非 Wi-Fi 加密協議。</div>
+    </div>
+
+  </section>
+
+  <h2>延伸閱讀</h2>
+  <p class="muted">
+    原文細節可參考教科書《明德資訊及通訊科技 — 互聯網及其應用（必修部分 C2）》第 6 章；
+    備考重點可參考 ICT Vault 的 <em>C6_網絡保安措施</em> 源頁，以及 <em>encryption-types</em>、<em>symmetric-vs-asymmetric-encryption</em> 等備考頁。
+  </p>
+
+  <nav class="nav">
+    <a href="./0013-c5-網絡安全和私隱威脅.html">← 上一課：C5 網絡安全和私隱威脅</a>
+    <a href="../index.html">課程目錄</a>
+    <a href="./0015-d1-問題建構和分析.html">下一課：D1 問題建構和分析 →</a>
+  </nav>
+
+  <div class="ask">💬 有不明白的地方？可以叫「<strong>自學課程agent</strong>」幫你再講深入一點，或出多些練習。</div>
+
+</main>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

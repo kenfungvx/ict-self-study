@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>算法設計及Python基本知識｜ICT 自學課程</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main class="wrap">
+
+  <div class="crumb">ICT 自學課程 · 選修部分 C 算法與程式編寫 · 第 29 / 36 課</div>
+  <h1>選C1　算法設計及Python基本知識</h1>
+
+  <div class="goals">
+    <div class="label">📌 學習重點</div>
+    <ul>
+      <li>理解算法的定義，以及輸入—處理—輸出（IPO）周期的分析框架。</li>
+      <li>掌握偽代碼、流程圖與追蹤表三種表達算法的工具。</li>
+      <li>學會 Python 的輸出、變量、輸入、算術運算符與布爾算式。</li>
+      <li>運用選擇（if-elif-else）與迭代（for、while）兩種控制結構。</li>
+      <li>建立及操作一維陣列（列表）、字串與二維陣列。</li>
+    </ul>
+  </div>
+
+  <h2>1. 算法與 IPO 周期</h2>
+  <p><strong>算法（Algorithm）</strong>是按照特定次序解決問題的一系列步驟。理解一個算法或程式的過程稱為<strong>空運行（Dry Run）</strong>，目的是追蹤算法的運作和輸出結果。</p>
+  <p>分析任何問題時，都可以用<strong>輸入—處理—輸出（IPO）周期</strong>這個框架來拆解。它同時也是算法或程式的重要結構。</p>
+
+  <table>
+    <tr><th>階段</th><th>定義</th><th>例子（計算 BMI）</th></tr>
+    <tr><td>輸入（Input）</td><td>程式所需的數據</td><td>體重（kg）、身高（m）</td></tr>
+    <tr><td>處理（Process）</td><td>程式的方法或步驟</td><td>BMI = 體重 ÷ 身高²</td></tr>
+    <tr><td>輸出（Output）</td><td>程式所傳回的資訊</td><td>BMI 數值</td></tr>
+  </table>
+
+  <div class="callout">
+    <span class="label">定義</span>
+    算法是按照特定次序解決問題的步驟；空運行（Dry Run）是逐句追蹤算法以理解其目的和輸出的過程。
+  </div>
+
+  <h3>偽代碼與流程圖</h3>
+  <p>偽代碼用接近自然語言的方式描述算法步驟；流程圖則用圖形符號表達。兩者可以互相轉換。</p>
+  <table>
+    <tr><th>結構</th><th>偽代碼</th><th>流程圖符號</th></tr>
+    <tr><td>開始 / 結束</td><td>（不適用）</td><td>橢圓形</td></tr>
+    <tr><td>處理 / 賦值</td><td><code>A ← 21</code></td><td>長方形</td></tr>
+    <tr><td>輸入 / 輸出</td><td><code>輸入 A</code>、<code>輸出 B</code></td><td>平行四邊形</td></tr>
+    <tr><td>決策</td><td><code>如果 A = B 則</code></td><td>菱形</td></tr>
+    <tr><td>子程式調用</td><td><code>ProABC</code></td><td>帶雙線的長方形</td></tr>
+  </table>
+
+  <h3>追蹤表</h3>
+  <p><strong>追蹤表（Trace Table）</strong>逐句分析偽代碼，記錄每一步之後各變量的值，是考試幾乎每年必考的技巧。以下是一個追蹤示例：</p>
+<pre><code>偽代碼：
+A ← 2
+B ← 5
+A ← B – A
+A ← A * B
+B ← A – B</code></pre>
+  <table>
+    <tr><th>語句</th><th>A 的值</th><th>B 的值</th></tr>
+    <tr><td>A ← 2</td><td>2</td><td>—</td></tr>
+    <tr><td>B ← 5</td><td>2</td><td>5</td></tr>
+    <tr><td>A ← B – A</td><td>3</td><td>5</td></tr>
+    <tr><td>A ← A * B</td><td>15</td><td>5</td></tr>
+    <tr><td>B ← A – B</td><td>15</td><td>10</td></tr>
+  </table>
+
+  <h2>2. 從偽代碼到 Python</h2>
+  <p>偽代碼可以直接翻譯成 Python 程式。學習編程常用 Thonny 這個適合初學者的 IDE。</p>
+  <table>
+    <tr><th>偽代碼</th><th>Python</th></tr>
+    <tr><td><code>輸出 "area"</code></td><td><code>print(area)</code></td></tr>
+    <tr><td><code>輸入 length</code></td><td><code>length = input("輸入邊長: ")</code></td></tr>
+    <tr><td><code>area ← length * length</code></td><td><code>area = length * length</code></td></tr>
+  </table>
+<pre><code># 計算正方形面積的完整程式
+print("This is to find the area of a square!")
+length = input("Please enter a side length for a square: ")
+length = float(length)
+area = length * length
+print(area)</code></pre>
+
+  <h2>3. 基礎編程概念</h2>
+  <h3>輸出語句 print()</h3>
+<pre><code>print("Text")              # 輸出：Text
+length = 10
+print(length)              # 輸出：10
+name = "Sam"
+print("Hi", name)          # 輸出：Hi Sam
+print("*", end="")         # 不加換行符
+print("Hello", end=" ")    # 以空格結尾</code></pre>
+
+  <h3>變量與數據類型</h3>
+  <p>變量命名規則：只能以英文字母或下劃線（_）開首；只能使用英文字母、數字和下劃線；不能使用關鍵字（如 if、for、while、print）；並且<strong>區分大小寫</strong>（<code>bmi</code> 與 <code>Bmi</code> 是不同變量）。</p>
+  <table>
+    <tr><th>數據類型</th><th>Python</th><th>例子</th></tr>
+    <tr><td>整數</td><td><code>int</code></td><td><code>mark = 98</code></td></tr>
+    <tr><td>浮點數</td><td><code>float</code></td><td><code>height = 1.75</code></td></tr>
+    <tr><td>布爾</td><td><code>bool</code></td><td><code>found = True</code></td></tr>
+    <tr><td>字串</td><td><code>str</code></td><td><code>name = "Alice"</code></td></tr>
+  </table>
+
+  <h3>輸入語句 input()</h3>
+<pre><code>name = input("請輸入名稱：")              # 字串輸入（預設）
+mark = int(input("請輸入分數："))         # 整數輸入
+height = float(input("請輸入身高（m）：")) # 浮點數輸入</code></pre>
+  <div class="callout">
+    <span class="label">必記</span>
+    <code>input()</code> 傳回的永遠是字串。要當作數字運算，必須用 <code>int()</code> 或 <code>float()</code> 轉換。
+  </div>
+
+  <h3>算術運算符</h3>
+  <table>
+    <tr><th>運算符</th><th>功能</th><th>例子</th><th>結果</th></tr>
+    <tr><td><code>+</code></td><td>加法</td><td><code>3 + 4</code></td><td>7</td></tr>
+    <tr><td><code>-</code></td><td>減法</td><td><code>10 - 3</code></td><td>7</td></tr>
+    <tr><td><code>*</code></td><td>乘法</td><td><code>3 * 4</code></td><td>12</td></tr>
+    <tr><td><code>/</code></td><td>除法</td><td><code>10 / 3</code></td><td>3.333…</td></tr>
+    <tr><td><code>//</code></td><td>整數除法</td><td><code>10 // 3</code></td><td>3</td></tr>
+    <tr><td><code>%</code></td><td>模數（餘數）</td><td><code>10 % 3</code></td><td>1</td></tr>
+    <tr><td><code>**</code></td><td>指數</td><td><code>2 ** 3</code></td><td>8</td></tr>
+  </table>
+
+  <h3>布爾算式</h3>
+  <p>關係運算符比較兩個值，結果是 <code>True</code> 或 <code>False</code>：</p>
+  <table>
+    <tr><th>運算符</th><th>意義</th><th>例（mark=50）</th><th>結果</th></tr>
+    <tr><td><code>==</code></td><td>等於</td><td><code>mark == 50</code></td><td>True</td></tr>
+    <tr><td><code>!=</code></td><td>不相等</td><td><code>mark != 50</code></td><td>False</td></tr>
+    <tr><td><code>&lt;</code></td><td>小於</td><td><code>mark &lt; 50</code></td><td>False</td></tr>
+    <tr><td><code>&lt;=</code></td><td>小於或等於</td><td><code>mark &lt;= 50</code></td><td>True</td></tr>
+    <tr><td><code>&gt;</code></td><td>大於</td><td><code>mark &gt; 50</code></td><td>False</td></tr>
+    <tr><td><code>&gt;=</code></td><td>大於或等於</td><td><code>mark &gt;= 50</code></td><td>True</td></tr>
+  </table>
+  <p>布爾運算符 <code>and</code>、<code>or</code>、<code>not</code> 可組合多個條件：</p>
+  <table>
+    <tr><th>A</th><th>B</th><th>A and B</th><th>A or B</th><th>not A</th></tr>
+    <tr><td>True</td><td>True</td><td>True</td><td>True</td><td>False</td></tr>
+    <tr><td>True</td><td>False</td><td>False</td><td>True</td><td>False</td></tr>
+    <tr><td>False</td><td>True</td><td>False</td><td>True</td><td>True</td></tr>
+    <tr><td>False</td><td>False</td><td>False</td><td>False</td><td>True</td></tr>
+  </table>
+
+  <h2>4. 控制結構</h2>
+  <h3>選擇（Selection）</h3>
+<pre><code>mark = int(input("分數："))
+if mark >= 80:
+    print("A")
+elif mark >= 70:
+    print("B")
+elif mark >= 60:
+    print("C")
+elif mark >= 50:
+    print("D")
+else:
+    print("F")</code></pre>
+  <div class="callout">
+    <span class="label">必記</span>
+    縮排（Indentation）在 Python 中非常重要。使用 Tab 鍵縮排，<code>else</code> 必須與對應的 <code>if</code> 對齊；否則程式無法正確分辨哪些語句屬於哪個分支。
+  </div>
+
+  <h3>迭代（Iteration）</h3>
+  <p><code>for</code> 循環配合 <code>range(start, end)</code> 由 start 重複至 end−1：</p>
+<pre><code>for i in range(0, 5):    # i = 0, 1, 2, 3, 4
+    print(i)
+
+total = 0
+for i in range(1, 11):   # 1 至 10
+    total = total + i
+print("Total:", total)   # 55</code></pre>
+  <p><code>while</code> 循環在條件成立時重複執行。以下程式判斷一個數是否質數：</p>
+<pre><code>num = int(input("輸入數字："))
+if num > 1:
+    isPrime = True
+else:
+    isPrime = False
+for i in range(2, num):
+    if num % i == 0:
+        isPrime = False
+if isPrime:
+    print(num, "is a prime number.")
+else:
+    print(num, "is NOT a prime number.")</code></pre>
+
+  <h2>5. 數據結構</h2>
+  <h3>一維陣列（列表）</h3>
+  <p>列表用方括號建立，索引由 0 開始，例如 <code>age[0]</code> 是第一項。以下示範求總和、平均、找最大／最小值，以及在指定位置插入和刪除項目：</p>
+<pre><code>num = [15, 10, 5, 25, 20, 30]
+total = 0
+for i in range(0, 6):
+    total = total + num[i]
+avg = total / 6
+print("Total:", total)   # 105
+print("Average:", avg)   # 17.5
+
+largest = num[0]
+smallest = num[0]
+for i in range(0, len(num)):
+    if num[i] > largest:
+        largest = num[i]
+    if num[i] < smallest:
+        smallest = num[i]
+print("Max:", largest)    # 30
+print("Min:", smallest)   # 5
+
+# 刪除索引 P 的項目
+P = 1
+N = len(num)
+for i in range(P, N-1):
+    num[i] = num[i+1]
+num[N-1] = 0
+
+# 在索引 P 插入新項目 35
+P = 1
+num = num + [0]
+N = len(num)
+for i in range(N-1, P, -1):
+    num[i] = num[i-1]
+num[P] = 35</code></pre>
+
+  <h3>字串處理</h3>
+<pre><code>the_string = "Work Hard!"
+
+# 找出字符索引
+target = "a"
+found = False
+N = len(the_string)
+i = 0
+while i < N and found == False:
+    if target == the_string[i]:
+        index = i
+        found = True
+    i = i + 1
+print(index)    # 6
+
+# 提取子字串
+sub_string = ""
+for i in range(0, 4):
+    sub_string = sub_string + the_string[i]
+print(sub_string)   # Work</code></pre>
+
+  <h3>二維陣列</h3>
+  <div class="callout">
+    <span class="label">定義</span>
+    二維陣列（2D Array）是以表格（矩陣）方式呈現的數據結構，使用 <code>[列][欄]</code> 索引存取，先行後列。
+  </div>
+<pre><code>list2d = [[0,1,2],[3,4,5],[6,7,8],[9,10,11]]
+print(list2d[3][1])   # 10
+print(list2d[1])      # [3, 4, 5]
+
+# 初始化 3x6 二維列表並賦值 i*j
+num = []
+for i in range(0, 3):
+    num = num + [[]]
+    for j in range(0, 6):
+        num[i] = num[i] + [0]
+        num[i][j] = i * j
+# i=0: [0, 0, 0, 0, 0, 0]
+# i=1: [0, 1, 2, 3, 4, 5]
+# i=2: [0, 2, 4, 6, 8, 10]</code></pre>
+
+  <div class="callout">
+    <span class="label">常見錯誤</span>
+    混淆 <code>=</code>（賦值）與 <code>==</code>（比較）；忘記 <code>range(0, n)</code> 生成 0 至 n−1 共 n 個數；二維列表索引須記住先列後欄 <code>list2d[列][欄]</code>。
+  </div>
+
+  <h2>關鍵詞</h2>
+  <p class="keywords">
+    <a href="../reference/glossary-選C.html#algorithm">算法</a>
+    <a href="../reference/glossary-選C.html#dry-run">空運行</a>
+    <a href="../reference/glossary-選C.html#ipo">IPO 周期</a>
+    <a href="../reference/glossary-選C.html#pseudocode">偽代碼</a>
+    <a href="../reference/glossary-選C.html#flowchart">流程圖</a>
+    <a href="../reference/glossary-選C.html#trace-table">追蹤表</a>
+    <a href="../reference/glossary-選C.html#variable">變量</a>
+    <a href="../reference/glossary-選C.html#selection">選擇</a>
+    <a href="../reference/glossary-選C.html#iteration">迭代</a>
+    <a href="../reference/glossary-選C.html#array">一維陣列</a>
+    <a href="../reference/glossary-選C.html#2d-array">二維陣列</a>
+  </p>
+
+  <section class="quiz">
+    <h2>🧠 即時測驗</h2>
+
+    <div class="q">
+      <div class="stem">IPO 周期中，「處理（Process）」階段代表甚麼？</div>
+      <button class="opt" data-correct="false">程式所需的輸入數據</button>
+      <button class="opt" data-correct="true">程式運算的方法步驟</button>
+      <button class="opt" data-correct="false">程式傳回的結果值</button>
+      <button class="opt" data-correct="false">程式佔用的記憶體量</button>
+      <div class="explain">處理階段是程式的方法或步驟，例如把體重除以身高平方來計算 BMI。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">執行 <code>10 // 3</code> 與 <code>10 % 3</code> 的結果分別是？</div>
+      <button class="opt" data-correct="true">3 和 1</button>
+      <button class="opt" data-correct="false">3 和 3</button>
+      <button class="opt" data-correct="false">1 和 3</button>
+      <button class="opt" data-correct="false">3 和 0</button>
+      <div class="explain"><code>//</code> 是整數除法（10÷3 取整為 3），<code>%</code> 是模數即餘數（10÷3 餘 1）。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">關於 <code>input()</code> 函數，以下哪項正確？</div>
+      <button class="opt" data-correct="false">它一定傳回整數類型</button>
+      <button class="opt" data-correct="false">它一定傳回浮點數類型</button>
+      <button class="opt" data-correct="true">它一定傳回字串類型</button>
+      <button class="opt" data-correct="false">它一定傳回布爾類型</button>
+      <div class="explain"><code>input()</code> 永遠傳回字串，要做數字運算須用 <code>int()</code> 或 <code>float()</code> 轉換。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">循環 <code>for i in range(0, 5)</code> 會讓 i 取得哪些值？</div>
+      <button class="opt" data-correct="false">1, 2, 3, 4, 5 五個值</button>
+      <button class="opt" data-correct="true">0, 1, 2, 3, 4 五個值</button>
+      <button class="opt" data-correct="false">0, 1, 2, 3, 4, 5 六值</button>
+      <button class="opt" data-correct="false">1, 2, 3, 4 共四個值</button>
+      <div class="explain"><code>range(0, 5)</code> 由 0 至 5−1，即 0、1、2、3、4 共五個數。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">對於 <code>list2d = [[0,1,2],[3,4,5]]</code>，<code>list2d[1][2]</code> 是甚麼？</div>
+      <button class="opt" data-correct="false">值是 2 這個項目</button>
+      <button class="opt" data-correct="false">值是 3 這個項目</button>
+      <button class="opt" data-correct="true">值是 5 這個項目</button>
+      <button class="opt" data-correct="false">值是 1 這個項目</button>
+      <div class="explain">索引先列後欄：列 1 是 <code>[3,4,5]</code>，欄 2 是其中的 5。</div>
+    </div>
+  </section>
+
+  <h2>延伸閱讀</h2>
+  <p class="muted">
+    原文細節可閱讀教科書：《明德資訊及通訊科技 — 算法與程式編寫（選修部分 C）》第 1 章；
+    備考重點可參考 ICT Vault 的 <em>選修C1_算法設計及Python基本知識</em> 與 entities 中的 <em>python-syntax-reference</em>、<em>flowchart-symbols</em>。
+  </p>
+
+  <nav class="nav">
+    <a href="./0028-xa5-數據庫設計與ER圖.html">← 選A5 數據庫設計與ER圖</a>
+    <a href="../index.html">課程目錄</a>
+    <a href="./0030-xc2-程式測試和除錯.html">選C2 程式測試和除錯 →</a>
+  </nav>
+
+  <div class="ask">💬 有不明白？可以叫「<strong>自學課程agent</strong>」幫你再講深入一點或出多一些練習。</div>
+
+</main>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

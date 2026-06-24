@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>程式編寫在現實生活的應用｜ICT 自學課程</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main class="wrap">
+
+  <div class="crumb">ICT 自學課程 · 選修部分 C 算法與程式編寫 · 第 36 / 36 課</div>
+  <h1>選C8　程式編寫在現實生活的應用</h1>
+
+  <div class="goals">
+    <div class="label">📌 學習重點</div>
+    <ul>
+      <li>理解創客文化與 STEAM 教育的精神。</li>
+      <li>認識常見感應器、手動輸入設備與輸出設備及其應用。</li>
+      <li>認識可編程微控制器，以及設定函數與無限循環函數。</li>
+      <li>運用 IPO 周期設計自動化系統，理解事件驅動程式。</li>
+      <li>認識物聯網（IoT）與人工智能在智能生活的應用。</li>
+    </ul>
+  </div>
+
+  <h2>1. 創客文化與 STEAM</h2>
+  <div class="callout">
+    <span class="label">定義</span>
+    創客文化（Maker Culture）鼓勵人們運用原材料和科技（如機械人、電子感應器、3D 打印），自己動手創作或改裝產品來解決問題，重點是「動手做」而非純理論。
+  </div>
+  <p>STEAM 教育把零散知識交叉結合，培養解難和創新能力，五個字母分別代表科學（Science）、科技（Technology）、工程（Engineering）、藝術（Art）與數學（Mathematics）。創作流程通常是：發現問題 → 設計方案 → 製作原型（Prototype）→ 測試改良 → 完成產品。</p>
+
+  <h2>2. 輸入及輸出設備</h2>
+  <div class="callout">
+    <span class="label">必記</span>
+    電子裝置與電腦一樣遵循輸入—處理—輸出（IPO）周期：感應器或手動設備負責輸入，微控制器負責處理，輸出設備負責回應。
+  </div>
+  <h3>感應器（自動輸入設備）</h3>
+  <table>
+    <tr><th>感應器</th><th>所測量的物理量</th><th>應用例子</th></tr>
+    <tr><td>光感應器</td><td>光亮度</td><td>自動照明</td></tr>
+    <tr><td>超聲波感應器</td><td>距離</td><td>自動水龍頭、倒車雷達</td></tr>
+    <tr><td>溫度與濕度感應器</td><td>空氣溫度與濕度</td><td>智能溫室恆溫</td></tr>
+    <tr><td>人體紅外線感應器</td><td>人類動作</td><td>自動門、自動電梯</td></tr>
+    <tr><td>加速度計與陀螺儀</td><td>加速度與方向</td><td>計步器、無人機平衡</td></tr>
+    <tr><td>懸浮粒子感應器</td><td>懸浮粒子濃度</td><td>空氣污染監察站</td></tr>
+    <tr><td>土壤濕度感應器</td><td>土壤水分</td><td>智能盆栽澆水</td></tr>
+  </table>
+  <h3>手動輸入設備</h3>
+  <p>需要人手調整輸入值，例如按鈕（開關、鍵盤）、搖桿（遊戲控制器）、滑桿電位器（混音器）、旋轉電位器（空調溫度調節）。</p>
+  <div class="callout">
+    <span class="label">常見錯誤</span>
+    感應器是<strong>自動</strong>偵測環境變化，不需人手；手動輸入設備則須人手操作。兩者不可混淆。
+  </div>
+  <h3>輸出設備</h3>
+  <table>
+    <tr><th>輸出設備</th><th>輸出效果</th><th>應用例子</th></tr>
+    <tr><td>LED 燈</td><td>發光</td><td>提示燈、植物生長燈</td></tr>
+    <tr><td>蜂鳴器</td><td>聲響</td><td>門鈴、警報器</td></tr>
+    <tr><td>顯示器</td><td>顯示資訊</td><td>儀表板、溫度顯示</td></tr>
+    <tr><td>直流摩打</td><td>持續轉動（可調速）</td><td>車輪、風扇</td></tr>
+    <tr><td>伺服摩打</td><td>定位到指定角度</td><td>機械臂、水撥、門窗</td></tr>
+    <tr><td>水泵</td><td>抽水</td><td>自動澆水系統</td></tr>
+  </table>
+  <div class="callout">
+    <span class="label">常見錯誤</span>
+    直流摩打是連續轉動（可調速），伺服摩打是定位到指定角度，兩者用途不同，切勿混淆。
+  </div>
+
+  <h2>3. 可編程微控制器</h2>
+  <div class="callout">
+    <span class="label">定義</span>
+    可編程微控制器是電子裝置的「大腦」，是小型電路板，具備多個接口（pins），可自由接駁不同的輸入／輸出設備。
+  </div>
+  <table>
+    <tr><th>特性</th><th>Arduino</th><th>micro:bit</th><th>Raspberry Pi</th></tr>
+    <tr><td>類型</td><td>微控制器</td><td>微控制器</td><td>單板電腦</td></tr>
+    <tr><td>內置功能</td><td>有限</td><td>LED 面板、多種感應器</td><td>無（需外接）</td></tr>
+    <tr><td>程式語言</td><td>C／C++</td><td>MakeCode／Python</td><td>Python、多種</td></tr>
+    <tr><td>適用場景</td><td>電子項目</td><td>教育入門</td><td>複雜應用</td></tr>
+  </table>
+  <p>micro:bit 內置 5×5 LED 面板、加速度計、陀螺儀、溫度感應器、無線電與藍牙。微控制器程式一般由兩部分組成：</p>
+  <div class="callout">
+    <span class="label">必記</span>
+    設定函數（setup）負責初始化，開機後只執行<strong>一次</strong>；無限循環函數（loop）是主程式邏輯，<strong>持續重複</strong>執行直至斷電或重置。
+  </div>
+<pre><code># micro:bit 的 MicroPython 範例
+from microbit import *
+
+display.scroll("Hello!")        # 設定：只執行一次
+
+while True:                      # 無限循環：持續重複
+    if button_a.is_pressed():
+        display.show(Image.HAPPY)
+    else:
+        display.show(Image.SAD)
+    sleep(100)</code></pre>
+
+  <h2>4. 自動化與事件驅動程式</h2>
+  <p>自動化（Automation）是讓電子裝置根據感應器數據自動執行預設動作，無需人手干預。設計時依「輸入（感應器）→ 條件判斷 → 輸出」的流程：</p>
+  <table>
+    <tr><th>應用</th><th>輸入（感應器）</th><th>條件</th><th>輸出</th></tr>
+    <tr><td>自動照明</td><td>光感應器</td><td>光線 &lt; 閾值</td><td>LED 開啟</td></tr>
+    <tr><td>智能空調</td><td>溫度感應器</td><td>溫度 &gt; 25°C</td><td>空調降溫</td></tr>
+    <tr><td>自動澆水</td><td>土壤濕度感應器</td><td>濕度 &lt; 40%</td><td>水泵運作</td></tr>
+    <tr><td>防盜警報</td><td>人體紅外線感應器</td><td>偵測到移動</td><td>蜂鳴器響起</td></tr>
+  </table>
+  <div class="callout">
+    <span class="label">定義</span>
+    事件驅動程式（Event-Driven Programming）在特定事件（如按下按鈕、感應器觸發）發生時，執行對應的事件處理器（Event Handler）。
+  </div>
+<pre><code>from microbit import *
+
+while True:
+    if button_a.was_pressed():    # 事件：A 按鈕被按下
+        display.show("A")          # 事件處理器
+    if button_b.was_pressed():    # 事件：B 按鈕被按下
+        display.show("B")
+    sleep(10)</code></pre>
+
+  <h2>5. 物聯網、人工智能與智能生活</h2>
+  <div class="callout">
+    <span class="label">定義</span>
+    物聯網（Internet of Things，IoT）是指透過互聯網連接的各種智能裝置網絡，裝置能收集數據、相互通訊並自動執行動作。
+  </div>
+  <div class="callout">
+    <span class="label">常見錯誤</span>
+    裝置必須<strong>連接互聯網</strong>才稱為 IoT 裝置；一般不連網的電子裝置（即使有感應器）並非 IoT。
+  </div>
+  <p>人工智能應用於現實編程的例子包括：語音識別（語音控制裝置、虛擬助手）、圖像識別（人臉解鎖、交通監控）、預測算法（智能恆溫器學習用戶習慣）。這些技術結合微控制器與感應器，便構成智能家居、智能農業、智能城市與可穿戴設備等智能生活場景。</p>
+
+  <h2>關鍵詞</h2>
+  <p class="keywords">
+    <a href="../reference/glossary-選C.html#maker-culture">創客文化</a>
+    <a href="../reference/glossary-選C.html#steam">STEAM</a>
+    <a href="../reference/glossary-選C.html#sensor">感應器</a>
+    <a href="../reference/glossary-選C.html#microcontroller">微控制器</a>
+    <a href="../reference/glossary-選C.html#setup-loop">設定與無限循環函數</a>
+    <a href="../reference/glossary-選C.html#automation">自動化</a>
+    <a href="../reference/glossary-選C.html#event-driven">事件驅動程式</a>
+    <a href="../reference/glossary-選C.html#iot">物聯網</a>
+  </p>
+
+  <section class="quiz">
+    <h2>🧠 即時測驗</h2>
+
+    <div class="q">
+      <div class="stem">微控制器的「設定函數（setup）」有甚麼執行特性？</div>
+      <button class="opt" data-correct="true">開機後只會執行一次</button>
+      <button class="opt" data-correct="false">會無限地重複地執行</button>
+      <button class="opt" data-correct="false">只在按下按鈕時執行</button>
+      <button class="opt" data-correct="false">每隔一秒便執行一次</button>
+      <div class="explain">設定函數負責初始化，只在開機後執行一次；持續重複的主邏輯放在無限循環函數內。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">需要把機械臂定位到指定角度，應使用哪種輸出設備？</div>
+      <button class="opt" data-correct="false">使用直流摩打輸出</button>
+      <button class="opt" data-correct="true">使用伺服摩打輸出</button>
+      <button class="opt" data-correct="false">使用蜂鳴器作輸出</button>
+      <button class="opt" data-correct="false">使用 LED 燈作輸出</button>
+      <div class="explain">伺服摩打可定位到指定角度，適合機械臂；直流摩打只能連續轉動。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">下列哪一項是「感應器（自動輸入設備）」？</div>
+      <button class="opt" data-correct="false">遊戲機上的搖桿桿</button>
+      <button class="opt" data-correct="true">偵測動作紅外線感應</button>
+      <button class="opt" data-correct="false">混音器上的滑桿器</button>
+      <button class="opt" data-correct="false">調溫用旋轉電位器</button>
+      <div class="explain">人體紅外線感應器自動偵測動作，屬感應器；搖桿、滑桿、電位器都需人手操作。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">一個裝置要稱為「物聯網（IoT）」裝置，最關鍵的條件是？</div>
+      <button class="opt" data-correct="false">必須裝有多個感應器</button>
+      <button class="opt" data-correct="true">必須連接到互聯網絡</button>
+      <button class="opt" data-correct="false">必須使用伺服摩打件</button>
+      <button class="opt" data-correct="false">必須由電池供電運作</button>
+      <div class="explain">IoT 的核心是透過互聯網連接、通訊與協作；不連網的電子裝置不算 IoT。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">事件驅動程式在事件發生時會執行甚麼？</div>
+      <button class="opt" data-correct="false">執行設定函數的初始</button>
+      <button class="opt" data-correct="true">執行對應的事件處理器</button>
+      <button class="opt" data-correct="false">立即終止整個的程式</button>
+      <button class="opt" data-correct="false">清除全部感應器數據</button>
+      <div class="explain">事件驅動程式在特定事件（如按鈕按下）發生時，執行對應的事件處理器程式碼。</div>
+    </div>
+  </section>
+
+  <h2>延伸閱讀</h2>
+  <p class="muted">
+    原文細節可閱讀教科書：《明德資訊及通訊科技 — 算法與程式編寫（選修部分 C）》第 8 章；
+    備考重點可參考 ICT Vault 的 <em>選修C8_程式編寫在現實生活的應用</em>，並可與必修部分 <em>E1 科技創新</em> 互相對照。
+  </p>
+
+  <nav class="nav">
+    <a href="./0035-xc7-文字檔案處理.html">← 選C7 文字檔案處理</a>
+    <a href="../index.html">課程目錄</a>
+    <span>&nbsp;</span>
+  </nav>
+
+  <div class="ask">💬 有不明白？可以叫「<strong>自學課程agent</strong>」幫你再講深入一點或出多一些練習。</div>
+
+</main>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

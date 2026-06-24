@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>選修部分 A 數據庫 — 詞彙速查｜ICT 自學課程</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main class="wrap">
+
+  <div class="crumb">ICT 自學課程 · 選修部分 A 數據庫 · 詞彙速查</div>
+  <h1>選修部分 A 數據庫　詞彙速查</h1>
+  <p class="muted">本表收錄選A1 至選A5 的關鍵詞，按主題排列。各課的「關鍵詞」會連結至此處對應條目。</p>
+
+  <h2>數據庫基礎</h2>
+
+  <div class="callout" id="database">
+    <span class="label">數據庫 Database</span>
+    電腦系統中有結構的數據集合，方便有系統地儲存和檢索數據。
+  </div>
+
+  <div class="callout" id="dbms">
+    <span class="label">DBMS 數據庫管理系統</span>
+    協助建立、管理和操作數據庫的軟件系統，例如 MySQL、Microsoft Access。
+  </div>
+
+  <div class="callout" id="sql">
+    <span class="label">SQL 結構化查詢語言</span>
+    Structured Query Language，用於管理 DBMS 中數據的標準語言，包含 DDL 與 DML 兩大類語句。
+  </div>
+
+  <div class="callout" id="field">
+    <span class="label">欄位 Field</span>
+    數據表中單一的數據項目（一個直行），對應關聯式模型中的屬性，例如 SID、NAME。
+  </div>
+
+  <div class="callout" id="record">
+    <span class="label">記錄 Record</span>
+    數據表中一行數據，集合該行的所有欄位，例如一位學生的完整資料。
+  </div>
+
+  <div class="callout" id="table">
+    <span class="label">數據表 Table</span>
+    集合多項記錄的二維結構，由欄與列組成，對應關聯式模型中的實體類型。
+  </div>
+
+  <h2>DDL 與 DML</h2>
+
+  <div class="callout" id="ddl">
+    <span class="label">DDL 數據定義語言</span>
+    Data Definition Language，用於定義或修改數據庫結構的語句，例如 CREATE、ALTER、DROP。
+  </div>
+
+  <div class="callout" id="dml">
+    <span class="label">DML 數據操作語言</span>
+    Data Manipulation Language，用於查詢或更改數據表內數據的語句，例如 SELECT、INSERT、UPDATE、DELETE。
+  </div>
+
+  <div class="callout" id="create-table">
+    <span class="label">CREATE TABLE</span>
+    建立新數據表的 DDL 語句，需指定每個欄位的名稱、數據類型及限制。
+  </div>
+
+  <div class="callout" id="alter-table">
+    <span class="label">ALTER TABLE</span>
+    修改現有數據表結構的 DDL 語句，可加入、修改、刪除欄位或限制，亦可重新命名。
+  </div>
+
+  <div class="callout" id="drop">
+    <span class="label">DROP</span>
+    刪除整個數據表（DROP TABLE）或整個數據庫（DROP DATABASE）的 DDL 語句。
+  </div>
+
+  <div class="callout" id="insert">
+    <span class="label">INSERT INTO</span>
+    向數據表插入一項或多項記錄的 DML 語句。
+  </div>
+
+  <div class="callout" id="select">
+    <span class="label">SELECT</span>
+    從數據表查詢並讀取數據的 DML 語句，可配合 WHERE、ORDER BY、GROUP BY 等子句。
+  </div>
+
+  <div class="callout" id="update">
+    <span class="label">UPDATE</span>
+    更改數據表中現有記錄的 DML 語句，通常配合 WHERE 指定要更新的記錄。
+  </div>
+
+  <div class="callout" id="delete">
+    <span class="label">DELETE</span>
+    刪除數據表中符合條件記錄的 DML 語句，通常配合 WHERE 指定範圍。
+  </div>
+
+  <h2>數據類型與限制</h2>
+
+  <div class="callout" id="data-type">
+    <span class="label">數據類型 Data Type</span>
+    規定欄位可儲存的數據種類，常見有 INT、FLOAT、DOUBLE、DECIMAL、CHAR、VARCHAR、BOOL、DATE、DATETIME。
+  </div>
+
+  <div class="callout" id="char-varchar">
+    <span class="label">CHAR 與 VARCHAR</span>
+    CHAR(n) 為固定長度字串，適合長度一致的數據（如班別）；VARCHAR(n) 為可變長度字串，適合長度不定的數據（如姓名）。
+  </div>
+
+  <div class="callout" id="constraint">
+    <span class="label">限制 Constraint</span>
+    在數據表中設定的規則，用於確保數據有效及完整，例如 PRIMARY KEY、NOT NULL、UNIQUE、DEFAULT、CHECK。
+  </div>
+
+  <div class="callout" id="not-null">
+    <span class="label">NOT NULL</span>
+    限制欄位不能留空（不能為 NULL）。
+  </div>
+
+  <div class="callout" id="unique">
+    <span class="label">UNIQUE</span>
+    限制欄位中每個值都必須唯一，不能重複。
+  </div>
+
+  <div class="callout" id="default">
+    <span class="label">DEFAULT</span>
+    為欄位設定預設值，插入記錄時若未提供該欄位的值便採用預設值。
+  </div>
+
+  <div class="callout" id="check">
+    <span class="label">CHECK</span>
+    限制欄位的值必須符合指定條件，例如 CHECK (sex IN ('M','F'))。
+  </div>
+
+  <h2>運算符與函數</h2>
+
+  <div class="callout" id="operator">
+    <span class="label">運算符 Operator</span>
+    用於算式中以修改或篩選數據的符號，分為算術運算符、比較運算符及邏輯運算符三類。
+  </div>
+
+  <div class="callout" id="like">
+    <span class="label">LIKE 與萬用字符</span>
+    比較運算符，用於字串模式比對。<code>%</code> 代替任意數量字符，<code>_</code> 代替單一字符。
+  </div>
+
+  <div class="callout" id="between">
+    <span class="label">BETWEEN</span>
+    比較運算符，檢查值是否落在指定範圍內，包含兩端的端點值。
+  </div>
+
+  <div class="callout" id="in">
+    <span class="label">IN</span>
+    比較運算符，檢查值是否屬於指定列表之中，例如 class IN ('3A','3B')。
+  </div>
+
+  <div class="callout" id="is-null">
+    <span class="label">IS NULL</span>
+    用於檢查值是否為 NULL。NULL 不能用 <code>=</code> 比較，必須用 IS NULL 或 IS NOT NULL。
+  </div>
+
+  <div class="callout" id="aggregate">
+    <span class="label">聚合函數 Aggregation Function</span>
+    對多行數據進行計算並返回單一值的函數，包括 COUNT、SUM、AVG、MAX、MIN。
+  </div>
+
+  <div class="callout" id="group-by">
+    <span class="label">GROUP BY</span>
+    將數據按指定欄位分組，再對每組應用聚合函數。
+  </div>
+
+  <div class="callout" id="having">
+    <span class="label">HAVING</span>
+    用於篩選分組後結果的子句，在 GROUP BY 之後執行，可使用聚合函數作條件。
+  </div>
+
+  <h2>多表操作</h2>
+
+  <div class="callout" id="join">
+    <span class="label">JOIN 連接</span>
+    將兩個或多個數據表的數據按條件合併為一個結果集的操作。
+  </div>
+
+  <div class="callout" id="inner-join">
+    <span class="label">INNER JOIN 內連接</span>
+    只返回兩個數據表都有匹配記錄的結果，外鍵碼為 NULL 或無匹配的記錄不會出現。
+  </div>
+
+  <div class="callout" id="left-join">
+    <span class="label">LEFT JOIN 左外連接</span>
+    返回左數據表的所有記錄，右數據表無匹配時右側欄位顯示 NULL。
+  </div>
+
+  <div class="callout" id="equi-join">
+    <span class="label">等連接 Equi-join</span>
+    INNER JOIN 的另一種寫法，使用 WHERE 子句指定連接條件代替 ON。
+  </div>
+
+  <div class="callout" id="subquery">
+    <span class="label">子查詢 Subquery</span>
+    在一個 SQL 語句中嵌套另一個 SELECT 語句，用於更複雜的查詢條件。
+  </div>
+
+  <div class="callout" id="set-operation">
+    <span class="label">集合運算</span>
+    合併兩個 SELECT 結果的運算，包括 UNION（去重）、UNION ALL（保留重複）、INTERSECT（交集）、EXCEPT（差集）。
+  </div>
+
+  <div class="callout" id="index">
+    <span class="label">索引 Index</span>
+    為特定欄位建立的排序結構，讓 DBMS 能以二分搜索加快檢索速度，但會佔用空間並減慢插入與更新。
+  </div>
+
+  <h2>關聯式數據庫</h2>
+
+  <div class="callout" id="relational-database">
+    <span class="label">關聯式數據庫 Relational Database</span>
+    以數據表形式組織數據的數據庫，數據表由欄與列組成，並以外鍵碼建立表間關係。
+  </div>
+
+  <div class="callout" id="entity-type">
+    <span class="label">實體類型 Entity Type</span>
+    一組擁有類似屬性的實體，對應數據表，例如「所有學生」構成一個實體類型。
+  </div>
+
+  <div class="callout" id="entity">
+    <span class="label">實體 Entity</span>
+    一件實物或一個概念，獨一無二，對應數據表中一項記錄，例如學生 Ada。
+  </div>
+
+  <div class="callout" id="attribute">
+    <span class="label">屬性 Attribute</span>
+    實體的特性，對應數據表中的欄位，例如姓名、班別。
+  </div>
+
+  <div class="callout" id="derived-attribute">
+    <span class="label">衍生屬性 Derived Attribute</span>
+    可由其他屬性計算得出的屬性，例如年齡可由出生日期計算，故宜儲存出生日期而非年齡。
+  </div>
+
+  <div class="callout" id="relationship">
+    <span class="label">關係 Relationship</span>
+    兩個實體類型之間的聯繫，以動詞或動詞短句表示，在 DBMS 中以外鍵碼實現。
+  </div>
+
+  <div class="callout" id="domain">
+    <span class="label">域 Domain</span>
+    屬性所有可能合法值的集合，域內所有值具有相同數據類型。
+  </div>
+
+  <div class="callout" id="schema">
+    <span class="label">模式 Schema</span>
+    描述數據表結構的文字表示，格式為 TABLE_NAME (field1, field2, ...)，主關鍵碼加底線標示。
+  </div>
+
+  <div class="callout" id="candidate-key">
+    <span class="label">候選鍵碼 Candidate Key</span>
+    能唯一識別記錄、不能為 NULL 且最簡化的欄位或欄位組合，可有多個。
+  </div>
+
+  <div class="callout" id="composite-key">
+    <span class="label">複合鍵 Composite Key</span>
+    由多個欄位組合而成的候選鍵碼，每個欄位缺一不可。
+  </div>
+
+  <div class="callout" id="primary-key">
+    <span class="label">主關鍵碼 Primary Key</span>
+    從候選鍵碼中選出的一個，作為數據表的主要識別符，值唯一、不能為 NULL，每表只有一個。
+  </div>
+
+  <div class="callout" id="foreign-key">
+    <span class="label">外鍵碼 Foreign Key</span>
+    參照另一數據表（父數據表）主關鍵碼的欄位，用於表示兩表記錄間的關係，可重複、可為 NULL。
+  </div>
+
+  <div class="callout" id="integrity">
+    <span class="label">完整性 Integrity</span>
+    確保數據庫中數據準確有效，分為實體完整性、參照完整性、域完整性三種。
+  </div>
+
+  <div class="callout" id="entity-integrity">
+    <span class="label">實體完整性 Entity Integrity</span>
+    要求數據表必須有主關鍵碼，且主關鍵碼唯一、非 NULL。
+  </div>
+
+  <div class="callout" id="referential-integrity">
+    <span class="label">參照完整性 Referential Integrity</span>
+    要求外鍵碼的值必須來自父數據表的主鍵（或為 NULL）。
+  </div>
+
+  <div class="callout" id="domain-integrity">
+    <span class="label">域完整性 Domain Integrity</span>
+    要求屬性的值必須落在合理的域（合法值範圍）之內。
+  </div>
+
+  <div class="callout" id="rollback">
+    <span class="label">回滾 Rollback</span>
+    將數據庫恢復至先前的備份狀態，用於修正破壞了數據完整性的錯誤操作。
+  </div>
+
+  <h2>數據庫設計</h2>
+
+  <div class="callout" id="er-diagram">
+    <span class="label">實體關係圖 ER Diagram</span>
+    視覺化表達關聯式數據庫結構的圖：矩形為實體類型、橢圓形為屬性、菱形為關係。
+  </div>
+
+  <div class="callout" id="participation">
+    <span class="label">參與限制 Participation Constraint</span>
+    表示實體是否必須參與某關係，分為強制（Mandatory）與非強制（Optional）。
+  </div>
+
+  <div class="callout" id="cardinality">
+    <span class="label">基數 Cardinality</span>
+    表示一個實體類型的實體可與另一實體類型多少個實體發生關係，分為 1:1、1:N、M:N。
+  </div>
+
+  <div class="callout" id="data-redundancy">
+    <span class="label">數據冗餘度 Data Redundancy</span>
+    數據庫儲存了重複的數據，浪費空間並可能引致更新、插入、刪除三種異常。
+  </div>
+
+  <div class="callout" id="anomaly">
+    <span class="label">異常 Anomaly</span>
+    數據冗餘引致的問題：更新異常（更新需改多筆）、插入異常（無法插入不完整記錄）、刪除異常（刪除時連帶失去重要數據）。
+  </div>
+
+  <div class="callout" id="normalization">
+    <span class="label">規範化 Normalization</span>
+    將數據組織成多個數據表以減少冗餘、消除異常的過程，分為 1NF、2NF、3NF。
+  </div>
+
+  <div class="callout" id="1nf">
+    <span class="label">第一範式 1NF</span>
+    每個屬性只含單一值，且不含重複屬性組（如 ENAME1、ENAME2）。
+  </div>
+
+  <div class="callout" id="2nf">
+    <span class="label">第二範式 2NF</span>
+    符合 1NF，且沒有部分功能相關性（非鍵屬性必須完全依賴整個主鍵，而非主鍵的一部分）。
+  </div>
+
+  <div class="callout" id="3nf">
+    <span class="label">第三範式 3NF</span>
+    符合 2NF，且沒有遞移功能相關性（非鍵屬性不依賴其他非鍵屬性）。
+  </div>
+
+  <div class="callout" id="functional-dependency">
+    <span class="label">功能相關性 Functional Dependency</span>
+    若屬性 A 的值能唯一決定屬性 B 的值，則 B 功能相關於 A，記作 A → B。
+  </div>
+
+  <div class="callout" id="denormalization">
+    <span class="label">非規範化 Denormalization</span>
+    為提升查詢效率而故意加入適量冗餘，需平衡讀寫效率。
+  </div>
+
+  <div class="callout" id="data-privacy">
+    <span class="label">數據私隱 Data Privacy</span>
+    保護數據庫敏感資料的措施，包括存取控制、加密、審計日誌及最小權限原則。
+  </div>
+
+  <nav class="nav">
+    <span>&nbsp;</span>
+    <a href="../index.html">課程目錄</a>
+    <span>&nbsp;</span>
+  </nav>
+
+</main>
+</body>
+</html>

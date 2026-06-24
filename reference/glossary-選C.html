@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>選修部分 C 算法與程式編寫 — 詞彙速查｜ICT 自學課程</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main class="wrap">
+
+  <div class="crumb">ICT 自學課程 · 選修部分 C 算法與程式編寫 · 詞彙速查</div>
+  <h1>選修部分 C 算法與程式編寫　詞彙速查</h1>
+  <p class="muted">本表收錄選C1 至選C8 的關鍵詞，按主題排列。各課的「關鍵詞」會連結至此處對應條目。</p>
+
+  <h2>算法與表達工具</h2>
+
+  <div class="callout" id="algorithm">
+    <span class="label">算法 Algorithm</span>
+    按照特定次序解決問題的一系列步驟。
+  </div>
+
+  <div class="callout" id="dry-run">
+    <span class="label">空運行 Dry Run</span>
+    逐句追蹤算法或程式，以理解其運作目的和輸出結果的過程。
+  </div>
+
+  <div class="callout" id="ipo">
+    <span class="label">IPO 周期</span>
+    輸入（Input）—處理（Process）—輸出（Output）的分析框架，也是算法或程式的基本結構。
+  </div>
+
+  <div class="callout" id="pseudocode">
+    <span class="label">偽代碼 Pseudocode</span>
+    用接近自然語言的方式描述算法步驟，不依賴特定程式語言的語法。
+  </div>
+
+  <div class="callout" id="flowchart">
+    <span class="label">流程圖 Flowchart</span>
+    用圖形符號（橢圓形、長方形、平行四邊形、菱形）表達算法步驟與流程。
+  </div>
+
+  <div class="callout" id="trace-table">
+    <span class="label">追蹤表 Trace Table</span>
+    逐句分析偽代碼或程式，記錄每一步之後各變量值的表格，是常考的算法分析技巧。
+  </div>
+
+  <h2>Python 基礎</h2>
+
+  <div class="callout" id="variable">
+    <span class="label">變量 Variable</span>
+    用於儲存數據的命名空間。命名只能以字母或下劃線開首、區分大小寫、不能使用關鍵字。
+  </div>
+
+  <div class="callout" id="selection">
+    <span class="label">選擇 Selection</span>
+    依條件決定執行哪一分支的控制結構，在 Python 以 <code>if</code>／<code>elif</code>／<code>else</code> 實現。
+  </div>
+
+  <div class="callout" id="iteration">
+    <span class="label">迭代 Iteration</span>
+    重複執行某段程式碼的控制結構，在 Python 以 <code>for</code>（配合 range）與 <code>while</code> 實現。
+  </div>
+
+  <div class="callout" id="array">
+    <span class="label">一維陣列 Array</span>
+    以方括號建立、索引由 0 開始的有序數據集合，在 Python 即列表（list）。
+  </div>
+
+  <div class="callout" id="2d-array">
+    <span class="label">二維陣列 2D Array</span>
+    以表格（矩陣）方式呈現的數據結構，用 <code>[行][列]</code> 索引存取，先行後列。
+  </div>
+
+  <h2>進階控制結構</h2>
+
+  <div class="callout" id="nested-structure">
+    <span class="label">嵌套結構 Nested Structure</span>
+    將一個結構放進另一個結構之內，例如 if 內再放 if，或循環內再放循環。
+  </div>
+
+  <div class="callout" id="nested-loop">
+    <span class="label">嵌套循環 Nested Loop</span>
+    在一個循環之內再放一個循環。內循環體重複的總次數 = 外循環次數 × 內循環次數。
+  </div>
+
+  <div class="callout" id="algorithm-comparison">
+    <span class="label">算法比較</span>
+    從執行步數、資源運用、正確程度與適合程度四方面比較不同算法的優劣。
+  </div>
+
+  <div class="callout" id="time-complexity">
+    <span class="label">時間複雜度 Time Complexity</span>
+    衡量算法所需執行步數隨數據量增長的趨勢，與「執行步數」相關。
+  </div>
+
+  <div class="callout" id="space-complexity">
+    <span class="label">空間複雜度 Space Complexity</span>
+    衡量算法所佔記憶體隨數據量增長的趨勢，與「資源運用」相關。
+  </div>
+
+  <h2>子程式</h2>
+
+  <div class="callout" id="subroutine">
+    <span class="label">子程式 Sub-program / Function</span>
+    代表一連串可被重複調用的獨立程式碼模組，又稱函數。
+  </div>
+
+  <div class="callout" id="modularisation">
+    <span class="label">模組化 Modularisation</span>
+    將大問題拆解為小模組分別解決，方便重用、閱讀、分工與除錯。
+  </div>
+
+  <div class="callout" id="parameter">
+    <span class="label">形式參數 Parameter</span>
+    定義子程式時括號內列出的變量，用以接收調用時傳入的值，屬局部變量。
+  </div>
+
+  <div class="callout" id="return">
+    <span class="label">傳回值 Return</span>
+    子程式用 <code>return</code> 把結果交回調用位置；執行 <code>return</code> 後子程式立即結束。
+  </div>
+
+  <div class="callout" id="local-variable">
+    <span class="label">局部變量 Local Variable</span>
+    在子程式內宣告的變量，只在該子程式內有效，子程式結束後即被捨去。
+  </div>
+
+  <div class="callout" id="global-variable">
+    <span class="label">全程變量 Global Variable</span>
+    在子程式之外宣告的變量，有效範圍涵蓋整個程式；要在子程式內修改須用 <code>global</code> 聲明。
+  </div>
+
+  <div class="callout" id="mutable">
+    <span class="label">可變物件 Mutable Object</span>
+    如列表（list），以引用傳遞，子程式內的修改會影響原始數據；不可變物件（int／str／bool／float）則為值複製。
+  </div>
+
+  <h2>數據結構</h2>
+
+  <div class="callout" id="data-structure">
+    <span class="label">數據結構 Data Structure</span>
+    在電腦記憶體中儲存和組織數據的方式，決定數據的序列和位置。
+  </div>
+
+  <div class="callout" id="pointer">
+    <span class="label">指示標 Pointer</span>
+    儲存記憶體位址的變量，指向另一個變量或節點的位置。
+  </div>
+
+  <div class="callout" id="stack">
+    <span class="label">堆疊 Stack</span>
+    採用後進先出（LIFO）模式的數據結構，以推入（push）和彈出（pop）操作頂端。
+  </div>
+
+  <div class="callout" id="lifo">
+    <span class="label">LIFO 後進先出</span>
+    Last-In First-Out，最後加入的數據最先被取出，是堆疊的操作模式。
+  </div>
+
+  <div class="callout" id="queue">
+    <span class="label">隊列 Queue</span>
+    採用先進先出（FIFO）模式的數據結構，以排隊（enqueue，末端加入）和離隊（dequeue，前端取出）操作。
+  </div>
+
+  <div class="callout" id="fifo">
+    <span class="label">FIFO 先進先出</span>
+    First-In First-Out，最先加入的數據最先被取出，是隊列的操作模式。
+  </div>
+
+  <div class="callout" id="linked-list">
+    <span class="label">鏈表 Linked List</span>
+    由節點組成的數據結構，每個節點儲存自身數據及指向下一個節點的指示標。
+  </div>
+
+  <div class="callout" id="node">
+    <span class="label">節點 Node</span>
+    鏈表的基本單位，包含數據與指向下一個節點的指示標。
+  </div>
+
+  <h2>檢索及排序</h2>
+
+  <div class="callout" id="linear-search">
+    <span class="label">線性搜尋 Linear Search</span>
+    從頭逐項比較直至找到目標或到達末端，適用於未排序列表，最壞需 N 次比較。
+  </div>
+
+  <div class="callout" id="binary-search">
+    <span class="label">二分搜尋 Binary Search</span>
+    每次比較中間項目並將範圍減半，只適用於已排序列表，最壞需 ⌈log₂N⌉ 次比較。
+  </div>
+
+  <div class="callout" id="swapping">
+    <span class="label">交換 Swapping</span>
+    互換兩個變量的值，可用暫存變量 temp，或用 Python 語法 <code>A, B = B, A</code>。
+  </div>
+
+  <div class="callout" id="selection-sort">
+    <span class="label">選擇排序 Selection Sort</span>
+    重複在未排序部分搜尋最大／最小值，與未排序首項交換；比較次數 N(N−1)/2，O(N²)。
+  </div>
+
+  <div class="callout" id="insertion-sort">
+    <span class="label">插入排序 Insertion Sort</span>
+    逐一取出關鍵值插入已排序部分的正確位置；列表已排序時最好（N−1 次）。
+  </div>
+
+  <div class="callout" id="bubble-sort">
+    <span class="label">冒泡排序 Bubble Sort</span>
+    比較相鄰兩項，順序錯誤則交換，使極值逐輪沉到末端；比較次數 N(N−1)/2，O(N²)。
+  </div>
+
+  <div class="callout" id="merge-sort">
+    <span class="label">合併排序 Merge Sort</span>
+    以分而治之把列表不斷分半再兩兩合併，時間複雜度 O(N log N)。
+  </div>
+
+  <div class="callout" id="big-o">
+    <span class="label">時間複雜度 O 表示法</span>
+    三種基本排序為 O(N²)，合併排序與快速排序為 O(N log N)；N 越大差距越懸殊。
+  </div>
+
+  <h2>文字檔案處理</h2>
+
+  <div class="callout" id="open">
+    <span class="label">open()</span>
+    開啟文字檔案的函數，須指定檔名與模式；完成後須 <code>close()</code>，或用 <code>with</code> 自動關閉。
+  </div>
+
+  <div class="callout" id="file-mode">
+    <span class="label">檔案模式 File Mode</span>
+    <code>"r"</code> 讀取、<code>"x"</code> 建立、<code>"w"</code> 覆寫（清除原內容）、<code>"a"</code> 追加。
+  </div>
+
+  <div class="callout" id="read-functions">
+    <span class="label">讀取函數</span>
+    <code>read()</code> 讀全部（str）、<code>readline()</code> 讀一行（str，含 \n）、<code>readlines()</code> 讀所有行（list）。
+  </div>
+
+  <div class="callout" id="eof">
+    <span class="label">EOF 檔案結尾</span>
+    End Of File，檔案結尾標記。<code>readline()</code> 傳回空字串 <code>""</code> 代表已到達 EOF。
+  </div>
+
+  <div class="callout" id="split">
+    <span class="label">split()</span>
+    以定界符號把字串分拆為列表，常用 <code>split(",")</code> 解析 CSV 記錄。
+  </div>
+
+  <div class="callout" id="strip">
+    <span class="label">strip()</span>
+    移除字串首尾的空白與換行字符，常用於去除 <code>readline()</code> 所含的 <code>\n</code>。
+  </div>
+
+  <div class="callout" id="csv">
+    <span class="label">CSV</span>
+    以逗號分隔各欄位的文字檔案格式，每行一筆記錄，可用 <code>split(",")</code> 解析。
+  </div>
+
+  <div class="callout" id="update-record">
+    <span class="label">更新記錄</span>
+    因不能直接改寫檔案中間一行，標準三步驟為：讀取整個檔案至列表 → 修改 → 用 <code>"w"</code> 覆寫。
+  </div>
+
+  <h2>程式測試和除錯</h2>
+
+  <div class="callout" id="overflow">
+    <span class="label">溢出錯誤 Overflow</span>
+    數字超出數據類型可儲存的最大值（上溢）或低於最小值（下溢）。
+  </div>
+
+  <div class="callout" id="truncation-error">
+    <span class="label">截尾誤差 Truncation Error</span>
+    直接截除多餘數位（不作四捨五入）所產生的誤差 = |真實值 − 實際儲存值|。
+  </div>
+
+  <div class="callout" id="rounding-error">
+    <span class="label">捨入誤差 Rounding Error</span>
+    經四捨五入／上捨／下捨後的誤差，且捨入誤差 ≤ 截尾誤差。
+  </div>
+
+  <div class="callout" id="syntax-error">
+    <span class="label">語法錯誤 Syntax Error</span>
+    違反語言語法規則而無法被編譯的錯誤，由 IDE 自動偵測。
+  </div>
+
+  <div class="callout" id="logic-error">
+    <span class="label">邏輯錯誤 Logic Error</span>
+    邏輯有誤而產生錯誤結果，但不會令程式終止，須以測試數據找出。
+  </div>
+
+  <div class="callout" id="runtime-error">
+    <span class="label">運行時錯誤 Run-time Error</span>
+    執行中遇到問題（如除以零、索引越界）而令程式意外終止。
+  </div>
+
+  <div class="callout" id="test-data">
+    <span class="label">測試數據 Test Data</span>
+    分為正常（範圍內）、邊界（範圍邊界值）與錯誤（超出範圍）三類。
+  </div>
+
+  <div class="callout" id="breakpoint">
+    <span class="label">斷點 Breakpoint</span>
+    程式暫停執行的位置，暫停時可檢視當刻各變量的數值以定位錯誤。
+  </div>
+
+  <div class="callout" id="flag">
+    <span class="label">標記 Flag</span>
+    用於監視程式狀態的布爾變量，常用於記錄「是否已找到目標」。
+  </div>
+
+  <div class="callout" id="stub">
+    <span class="label">子程式存根 Stub</span>
+    以短小、臨時的程式碼取代子程式本體，令主程式在子程式未完成時也能運行，縮窄除錯範圍。
+  </div>
+
+  <h2>現實生活的應用</h2>
+
+  <div class="callout" id="maker-culture">
+    <span class="label">創客文化 Maker Culture</span>
+    鼓勵運用原材料和科技自己動手創作或改裝產品來解決問題，重點是「動手做」。
+  </div>
+
+  <div class="callout" id="steam">
+    <span class="label">STEAM 教育</span>
+    結合科學、科技、工程、藝術與數學的跨學科教育，培養解難與創新能力。
+  </div>
+
+  <div class="callout" id="sensor">
+    <span class="label">感應器 Sensor</span>
+    自動偵測環境變化的輸入設備（如光、溫度、超聲波、紅外線感應器），不需人手操作。
+  </div>
+
+  <div class="callout" id="microcontroller">
+    <span class="label">可編程微控制器 Microcontroller</span>
+    電子裝置的「大腦」，小型電路板，具備多個接口可接駁輸入／輸出設備，如 Arduino、micro:bit。
+  </div>
+
+  <div class="callout" id="setup-loop">
+    <span class="label">設定與無限循環函數</span>
+    設定函數（setup）初始化只執行一次；無限循環函數（loop）持續重複主邏輯直至斷電或重置。
+  </div>
+
+  <div class="callout" id="automation">
+    <span class="label">自動化 Automation</span>
+    讓電子裝置依「感應器輸入 → 條件判斷 → 輸出」自動執行預設動作，無需人手干預。
+  </div>
+
+  <div class="callout" id="event-driven">
+    <span class="label">事件驅動程式 Event-Driven Programming</span>
+    在特定事件（如按鈕按下、感應器觸發）發生時，執行對應的事件處理器（Event Handler）。
+  </div>
+
+  <div class="callout" id="iot">
+    <span class="label">物聯網 IoT</span>
+    Internet of Things，透過互聯網連接的智能裝置網絡，能收集數據、相互通訊並自動執行動作。
+  </div>
+
+  <nav class="nav">
+    <span>&nbsp;</span>
+    <a href="../index.html">課程目錄</a>
+    <span>&nbsp;</span>
+  </nav>
+
+</main>
+</body>
+</html>

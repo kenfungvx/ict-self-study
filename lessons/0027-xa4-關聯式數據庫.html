@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>關聯式數據庫｜ICT 自學課程</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main class="wrap">
+
+  <div class="crumb">ICT 自學課程 · 選修部分 A 數據庫 · 第 27 / 36 課</div>
+  <h1>選A4　關聯式數據庫</h1>
+
+  <div class="goals">
+    <div class="label">📌 學習重點</div>
+    <ul>
+      <li>認識關聯式數據庫的核心概念：實體類型、實體、屬性、關係、域，及其與 DBMS 元素的對應。</li>
+      <li>理解衍生屬性，並能寫出數據表的模式（Schema）。</li>
+      <li>分辨候選鍵碼、複合鍵、主關鍵碼、外鍵碼的特性與用途。</li>
+      <li>掌握三種完整性：實體完整性、參照完整性、域完整性，並能判斷違反情況。</li>
+      <li>認識回滾（Rollback）的用途及備份的重要性。</li>
+    </ul>
+  </div>
+
+  <h2>一、關聯式數據庫的概念</h2>
+  <div class="callout">
+    <span class="label">必記定義</span>
+    <strong>關聯式數據庫（Relational Database）</strong>：以數據表形式組織數據，數據表由欄和列組成，每一列是一項記錄，並以外鍵碼建立數據表之間的關係。
+  </div>
+
+  <h3>核心概念與 DBMS 元素對照</h3>
+  <table>
+    <tr><th>關聯式數據庫概念</th><th>DBMS 對應元素</th></tr>
+    <tr><td>實體類型（Entity Type）</td><td>數據表（Table）</td></tr>
+    <tr><td>實體（Entity）</td><td>記錄（Record）</td></tr>
+    <tr><td>屬性（Attribute）</td><td>欄位（Field）</td></tr>
+    <tr><td>關係（Relationship）</td><td>外鍵碼（Foreign Key）</td></tr>
+    <tr><td>域（Domain）</td><td>數據類型與限制</td></tr>
+  </table>
+
+  <h3>A 實體類型與實體</h3>
+  <div class="callout">
+    <span class="label">定義</span>
+    <strong>實體（Entity）</strong>：一件實物（如學生、產品）或一個概念（如課程、交易），每個實體必須獨一無二，對應一項記錄。<br>
+    <strong>實體類型（Entity Type）</strong>：一組擁有類似屬性的實體，例如「所有學生」構成一個實體類型，對應一張數據表。
+  </div>
+  <pre><code>STUDENT 數據表：
+SID   | NAME | SEX | CLASS | CNO
+------|------|-----|-------|----
+03493 | Ada  |  F  |  1A   |  1    ← 實體（一位特定學生）
+03496 | Clem |  F  |  1B   | 15    ← 實體
+   ↑
+實體類型（學生群體）</code></pre>
+
+  <h3>B 屬性與衍生屬性</h3>
+  <p><strong>屬性（Attribute）</strong>是實體的特性，一個實體可有多項屬性。某些屬性的值可從其他屬性計算得出，稱為<strong>衍生屬性（Derived Attribute）</strong>。</p>
+  <div class="callout">
+    <span class="label">必考點：宜存出生日期而非年齡</span>
+    年齡是衍生屬性，每年都會改變，需頻繁更新；而出生日期固定不變。故宜儲存出生日期（dob），需要年齡時再計算：<code>YEAR(NOW()) - YEAR(dob)</code>。
+  </div>
+
+  <h3>C 關係</h3>
+  <p><strong>關係（Relationship）</strong>表示兩個實體類型之間的聯繫，以<strong>動詞或動詞短句</strong>表示，在 DBMS 中以外鍵碼實現。例如「學生<em>加入</em>學會」、「顧客<em>購買</em>產品」。</p>
+  <div class="callout">
+    <span class="label">注意</span>
+    關係應為動詞／動詞短句，而非名詞或形容詞。屬性（如身高、年齡）不是實體類型，不能作為關係的對象。
+  </div>
+
+  <h3>D 域</h3>
+  <p><strong>域（Domain）</strong>是屬性所有可能合法值的集合，域內所有值具有相同的數據類型。例如性別（SEX）的域是 {'M', 'F'}，班號（CNO）的域是 {1..30}。在 DBMS 中用數據類型與限制（如 CHECK）定義域。</p>
+
+  <h2>二、模式（Schema）</h2>
+  <div class="callout">
+    <span class="label">必記定義</span>
+    <strong>模式（Schema）</strong>：描述數據表結構的文字表示，格式為 <code>TABLE_NAME (field1, field2, ...)</code>，主關鍵碼加底線標示。
+  </div>
+  <pre><code>STUDENT (SID, SNAME, SEX, DOB, CLASS, CNO, SCORE, EMAIL, CID)
+         ↑主鍵（加底線）                              ↑外鍵
+外鍵碼：CID → CLUB(CID)</code></pre>
+
+  <h2>三、關鍵欄位</h2>
+  <h3>候選鍵碼（Candidate Key）</h3>
+  <div class="callout">
+    <span class="label">定義</span>
+    <strong>候選鍵碼</strong>能唯一識別記錄的欄位或欄位組合，須具備三項特性：(1) 對每項記錄獨一無二；(2) 不能為 NULL；(3) 最簡化（缺少任一欄位便會出現重複值）。一個數據表可有多個候選鍵碼。
+  </div>
+  <pre><code>STUDENT 數據表中：
+  SID         是候選鍵碼（每位學生有唯一 SID）
+  EMAIL       是候選鍵碼（每位學生有唯一電郵）
+  CLASS + CNO 是複合候選鍵碼（同班內班號不重複）
+  NAME        不是候選鍵碼（可能有同名學生）</code></pre>
+
+  <h3>複合鍵（Composite Key）</h3>
+  <p>由多個欄位組合而成的候選鍵碼，每個欄位缺一不可。例如 CLASS + CNO：單獨 CLASS（如 '3A'）有多位學生、單獨 CNO（如 1 號）多班皆有，但兩者組合即唯一。</p>
+  <div class="callout">
+    <span class="label">必考點：複合鍵須最簡化</span>
+    SID + EMAIL <strong>不是</strong>複合鍵，因為單獨 SID 已能唯一識別記錄，加上 EMAIL 並不必要，違反「最簡化」原則。
+  </div>
+
+  <h3>主關鍵碼（Primary Key）</h3>
+  <div class="callout">
+    <span class="label">定義</span>
+    <strong>主關鍵碼</strong>：從候選鍵碼中選出的一個，作為數據表的主要識別符。值必須唯一、不能為 NULL，每個數據表<strong>只能有一個</strong>，可以是複合鍵。選擇原則：選不會改變、較簡單的欄位（如 SID 比 CLASS+CNO 更穩定、更簡單）。
+  </div>
+
+  <h3>外鍵碼（Foreign Key）</h3>
+  <div class="callout">
+    <span class="label">定義</span>
+    <strong>外鍵碼</strong>：一個數據表中的欄位，參照另一數據表（父數據表）的主關鍵碼，用於表示兩表記錄間的關係。其值<strong>可重複、可為 NULL</strong>。
+  </div>
+  <p>使用外鍵碼的好處：(1) 更新學會資訊時只需更新 CLUB 表，不需改 STUDENT 表；(2) 即使所有成員退出，學會記錄仍保留於 CLUB 表中。</p>
+
+  <h3>鍵碼比較</h3>
+  <table>
+    <tr><th>類型</th><th>唯一性</th><th>可否 NULL</th><th>數量</th></tr>
+    <tr><td>候選鍵碼</td><td>必須唯一</td><td>不可</td><td>多個</td></tr>
+    <tr><td>主關鍵碼</td><td>必須唯一</td><td>不可</td><td>只有一個</td></tr>
+    <tr><td>外鍵碼</td><td>可重複</td><td>可以</td><td>多個</td></tr>
+  </table>
+
+  <h2>四、完整性（Integrity）</h2>
+  <div class="callout">
+    <span class="label">必記定義</span>
+    <strong>完整性（Integrity）</strong>：確保數據庫中數據準確、有效。分為三種：實體完整性、參照完整性、域完整性。
+  </div>
+
+  <h3>A 實體完整性（Entity Integrity）</h3>
+  <p>關注<strong>主關鍵碼</strong>。要求：(1) 數據表必須定義主關鍵碼；(2) 主關鍵碼必須唯一；(3) 主關鍵碼不能為 NULL。</p>
+  <pre><code>ALTER TABLE student ADD PRIMARY KEY (sid);
+
+-- 定義主鍵後，以下操作會被 DBMS 拒絕：
+INSERT INTO student VALUES ('03493', ...);  -- SID 03493 已存在（重複主鍵）
+INSERT INTO student VALUES (NULL, ...);     -- 主鍵不能為 NULL</code></pre>
+
+  <h3>B 參照完整性（Referential Integrity）</h3>
+  <p>關注<strong>外鍵碼</strong>。要求：數據表中外鍵碼的值必須來自父數據表的主鍵（或為 NULL）。</p>
+  <pre><code>STUDENT.CID 是外鍵碼，參照 CLUB.CID；CLUB.CID 現有值為 {1,2,3,4}
+
+-- 允許：Ben 未加入任何學會
+INSERT INTO student VALUES ('03517', 'Ben', 'M', '3A', NULL);  -- CID = NULL，合法
+
+-- 不允許：CID = 5 不存在於 CLUB 中
+INSERT INTO student VALUES ('03518', 'Gal', 'F', '3A', 5);     -- 違反參照完整性</code></pre>
+  <div class="callout">
+    <span class="label">必考點：被禁止的操作</span>
+    除了插入不存在的外鍵值，DBMS 還會禁止：刪除 CLUB 中被 STUDENT 參照的記錄（如 CID = 1），或將該被參照的主鍵值改掉，否則 STUDENT 中的外鍵會「指向不存在的記錄」。
+  </div>
+
+  <h3>C 域完整性（Domain Integrity）</h3>
+  <p>關注<strong>屬性值的範圍</strong>。要求屬性的值必須落在合理的域（合法值範圍）內，通常以數據類型及 CHECK 限制實現。</p>
+  <pre><code>CREATE TABLE student (
+    sid   CHAR(5)  CHECK (LENGTH(sid) = 5),       -- 必須 5 個字符
+    sex   CHAR(1)  CHECK (sex IN ('M', 'F')),      -- 只能 M 或 F
+    cno   INT      CHECK (cno BETWEEN 1 AND 30)    -- 班號 1 至 30
+);</code></pre>
+
+  <h3>完整性總覽</h3>
+  <table>
+    <tr><th>完整性</th><th>關注點</th><th>常見違反情況</th></tr>
+    <tr><td>實體完整性</td><td>主關鍵碼有效性</td><td>無主鍵、重複主鍵、NULL 主鍵</td></tr>
+    <tr><td>參照完整性</td><td>外鍵碼有效性</td><td>外鍵值不存在於父表、刪除被參照記錄</td></tr>
+    <tr><td>域完整性</td><td>屬性值在域內</td><td>無效數據類型、超出範圍的值</td></tr>
+  </table>
+
+  <h2>五、回滾（Rollback）</h2>
+  <div class="callout">
+    <span class="label">定義</span>
+    <strong>回滾（Rollback）</strong>：將數據庫恢復至先前的備份狀態，用於修正破壞了數據完整性的錯誤操作。
+  </div>
+  <pre><code>-- 錯誤操作（搞反順序，導致所有學生被刪除）
+DELETE FROM student WHERE class = '6A';            -- 先刪除所有 6A
+UPDATE student SET class = '6A' WHERE class = '5A'; -- 再把 5A 升 6A
+
+-- 良好實踐：定期備份，需要時回滾
+-- 備份： mysqldump -u root -p school > school_backup.sql
+-- 回滾： mysql  -u root -p school < school_backup.sql</code></pre>
+
+  <h2>關鍵詞</h2>
+  <p class="keywords">
+    <a href="../reference/glossary-選A.html#relational-database">關聯式數據庫</a>
+    <a href="../reference/glossary-選A.html#entity-type">實體類型</a>
+    <a href="../reference/glossary-選A.html#entity">實體</a>
+    <a href="../reference/glossary-選A.html#attribute">屬性</a>
+    <a href="../reference/glossary-選A.html#derived-attribute">衍生屬性</a>
+    <a href="../reference/glossary-選A.html#relationship">關係</a>
+    <a href="../reference/glossary-選A.html#domain">域</a>
+    <a href="../reference/glossary-選A.html#schema">模式</a>
+    <a href="../reference/glossary-選A.html#candidate-key">候選鍵碼</a>
+    <a href="../reference/glossary-選A.html#composite-key">複合鍵</a>
+    <a href="../reference/glossary-選A.html#primary-key">主關鍵碼</a>
+    <a href="../reference/glossary-選A.html#foreign-key">外鍵碼</a>
+    <a href="../reference/glossary-選A.html#integrity">完整性</a>
+    <a href="../reference/glossary-選A.html#entity-integrity">實體完整性</a>
+    <a href="../reference/glossary-選A.html#referential-integrity">參照完整性</a>
+    <a href="../reference/glossary-選A.html#domain-integrity">域完整性</a>
+    <a href="../reference/glossary-選A.html#rollback">回滾</a>
+  </p>
+
+  <section class="quiz">
+    <h2>🧠 即時測驗</h2>
+
+    <div class="q">
+      <div class="stem">關聯式數據庫中的「實體類型」對應 DBMS 的哪個元素？</div>
+      <button class="opt" data-correct="true">對應一張數據表</button>
+      <button class="opt" data-correct="false">對應一項記錄</button>
+      <button class="opt" data-correct="false">對應一個欄位</button>
+      <button class="opt" data-correct="false">對應一個外鍵</button>
+      <div class="explain">實體類型對應數據表，實體對應記錄，屬性對應欄位，關係對應外鍵碼。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">下列關於主關鍵碼的描述，哪一項正確？</div>
+      <button class="opt" data-correct="false">每表可有多個主鍵</button>
+      <button class="opt" data-correct="true">值唯一且不能為 NULL</button>
+      <button class="opt" data-correct="false">允許出現重複的值</button>
+      <button class="opt" data-correct="false">允許留空為 NULL</button>
+      <div class="explain">主關鍵碼值必須唯一、不能為 NULL，且每個數據表只能有一個。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">為何 SID + EMAIL 不能視為複合鍵？</div>
+      <button class="opt" data-correct="false">因為 EMAIL 會重複</button>
+      <button class="opt" data-correct="true">因為 SID 單獨已能識別</button>
+      <button class="opt" data-correct="false">因為兩者都可為 NULL</button>
+      <button class="opt" data-correct="false">因為複合鍵只准兩欄</button>
+      <div class="explain">複合鍵須最簡化；SID 單獨已能唯一識別記錄，加上 EMAIL 屬多餘，故不算複合鍵。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">向 STUDENT 插入一筆外鍵 CID = 5，但 CLUB 中無 CID = 5，違反哪種完整性？</div>
+      <button class="opt" data-correct="false">違反了實體完整性</button>
+      <button class="opt" data-correct="true">違反了參照完整性</button>
+      <button class="opt" data-correct="false">違反了域完整性</button>
+      <button class="opt" data-correct="false">沒有違反任何完整性</button>
+      <div class="explain">外鍵碼的值必須來自父表主鍵或為 NULL；CID = 5 不存在於父表，違反參照完整性。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">將年齡改存為出生日期，主要好處是甚麼？</div>
+      <button class="opt" data-correct="false">可節省大量儲存空間</button>
+      <button class="opt" data-correct="true">出生日期固定不需更新</button>
+      <button class="opt" data-correct="false">可作為數據表主鍵</button>
+      <button class="opt" data-correct="false">可避免出現 NULL 值</button>
+      <div class="explain">年齡是衍生屬性、每年改變需更新；出生日期固定不變，需要時再計算年齡即可。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">老師誤刪了大量學生記錄，最適合用哪種做法補救？</div>
+      <button class="opt" data-correct="false">重新建立整個數據表</button>
+      <button class="opt" data-correct="true">由備份回滾數據庫</button>
+      <button class="opt" data-correct="false">為欄位加上索引</button>
+      <button class="opt" data-correct="false">更改主關鍵碼設定</button>
+      <div class="explain">回滾（Rollback）將數據庫恢復至先前的備份狀態，故定期備份十分重要。</div>
+    </div>
+
+  </section>
+
+  <h2>延伸閱讀</h2>
+  <p class="muted">
+    原文細節可參閱教科書：《明德資訊及通訊科技 — 數據庫（選修部分 A）》第 4 章；
+    備考重點可參考 ICT Vault 的 <em>選修A4_關聯式數據庫</em> 源頁。
+  </p>
+
+  <nav class="nav">
+    <a href="./0026-xa3-數據表之間的SQL操作.html">← 上一課：選A3 數據表之間的SQL操作</a>
+    <a href="../index.html">課程目錄</a>
+    <a href="./0028-xa5-數據庫設計與ER圖.html">下一課：選A5 數據庫設計與ER圖 →</a>
+  </nav>
+
+  <div class="ask">💬 有不明白？可以叫「<strong>自學課程agent</strong>」幫你再講深入一點或出多些練習。</div>
+
+</main>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

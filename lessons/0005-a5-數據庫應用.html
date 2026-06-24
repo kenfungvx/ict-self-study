@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>數據庫應用｜ICT 自學課程</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main class="wrap">
+
+  <div class="crumb">ICT 自學課程 · 單元 A 資訊處理 · 第 5 / 36 課</div>
+  <h1>A5　數據庫應用</h1>
+
+  <div class="goals">
+    <div class="label">📌 學習重點</div>
+    <ul>
+      <li>認識 Access 的四大物件：數據表、查詢、表單、報表。</li>
+      <li>掌握數據類型選擇、主關鍵碼、複合鍵及 NULL 值的概念。</li>
+      <li>理解輸入遮罩與格式屬性的常見字符及作用。</li>
+      <li>能讀寫含 SELECT、WHERE、ORDER BY、GROUP BY 的 SQL 查詢。</li>
+      <li>認識 IIF、DateDiff 等 Access 查詢函數，並掌握良好數據庫設計原則。</li>
+    </ul>
+  </div>
+
+  <h2>Access 的四大物件</h2>
+  <p>Microsoft Access 是桌面型 DBMS，其數據庫由四種物件組成：</p>
+  <table>
+    <tr><th>物件</th><th>用途</th></tr>
+    <tr><td>數據表（Table）</td><td>儲存原始數據，是所有物件的基礎，行為記錄、欄為欄位</td></tr>
+    <tr><td>查詢（Query）</td><td>從數據表中提取、篩選及計算數據</td></tr>
+    <tr><td>表單（Form）</td><td>提供友好的數據輸入和查閱介面</td></tr>
+    <tr><td>報表（Report）</td><td>將數據格式化和匯總，用於列印和顯示</td></tr>
+  </table>
+  <div class="callout">
+    <span class="label">必記</span>
+    <strong>數據表視圖（Datasheet View）</strong>顯示和編輯實際數據；<strong>設計視圖（Design View）</strong>則用來設計表格結構（定義欄位名稱、數據類型、屬性）。
+  </div>
+
+  <h2>數據表結構</h2>
+  <h3>數據類型</h3>
+  <table>
+    <tr><th>數據類型</th><th>用途</th><th>例子</th></tr>
+    <tr><td>短文字</td><td>文字或文字與數字的組合</td><td>姓名、地址、電話號碼</td></tr>
+    <tr><td>長文字</td><td>長段文字</td><td>備註、描述</td></tr>
+    <tr><td>數字</td><td>用於計算的數值</td><td>年齡、分數</td></tr>
+    <tr><td>日期／時間</td><td>日期和時間值</td><td>出生日期、入學日期</td></tr>
+    <tr><td>貨幣</td><td>貨幣金額（避免四捨五入誤差）</td><td>薪金、售價</td></tr>
+    <tr><td>自動編號</td><td>自動遞增的唯一整數</td><td>系統自動分配的編號</td></tr>
+    <tr><td>是／否</td><td>布爾值（真／假）</td><td>是否已交費</td></tr>
+  </table>
+  <div class="callout">
+    <span class="label">常見錯誤</span>
+    <strong>電話號碼</strong>應使用<strong>文字</strong>類型，因為可能以 0 開頭，而且不需計算；<strong>自動編號</strong>由系統生成，不能手動輸入。
+  </div>
+  <h3>主關鍵碼、複合鍵與 NULL</h3>
+  <p><strong>主關鍵碼（Primary Key）</strong>是能唯一識別每一條記錄的欄位或欄位組合，其值必須唯一、不能為 NULL，每個數據表只能有一個。當單一欄位無法唯一識別記錄時，可用<strong>複合鍵（Composite Key）</strong>，由兩個或多個欄位組合而成（例如「學號 + 科目代號」）。</p>
+  <div class="callout">
+    <span class="label">必記</span>
+    <strong>NULL</strong> 表示欄位值未知或不存在，與空字符串或 0 不同；NULL 不等於任何值，包括另一個 NULL。主關鍵碼欄位不能有 NULL 值。
+  </div>
+
+  <h2>輸入遮罩與格式屬性</h2>
+  <p><strong>輸入遮罩（Input Mask）</strong>控制用戶輸入的格式，常見字符如下：</p>
+  <table>
+    <tr><th>字符</th><th>意義</th><th>例子</th></tr>
+    <tr><td>0</td><td>必須輸入一個數字（0–9）</td><td>0000 → 必須輸入 4 個數字</td></tr>
+    <tr><td>9</td><td>可選輸入一個數字</td><td>9999 → 可輸入 0 至 4 個數字</td></tr>
+    <tr><td>L</td><td>必須輸入一個字母</td><td>LL0000 → 2 字母 + 4 數字</td></tr>
+    <tr><td>&gt;</td><td>後面的字母全轉為大寫</td><td>&gt;L → 字母轉大寫</td></tr>
+    <tr><td>\</td><td>下一個字符原樣顯示（文字）</td><td>\HK0000 → HK 固定顯示後接 4 個數字</td></tr>
+  </table>
+  <p><strong>格式屬性（Format）</strong>只控制欄位的<strong>顯示方式</strong>，不影響實際儲存的數據（例如「000」會把 5 顯示為 005）。</p>
+
+  <h2>SQL 查詢</h2>
+  <p><strong>SQL（Structured Query Language）</strong>是結構化查詢語言。SELECT 語句的基本結構如下：</p>
+  <pre><code>SELECT [DISTINCT] 欄位1, 欄位2
+FROM 數據表
+WHERE 條件
+ORDER BY 欄位 [ASC|DESC]
+GROUP BY 欄位
+HAVING 分組條件;</code></pre>
+  <table>
+    <tr><th>子句</th><th>說明</th></tr>
+    <tr><td>SELECT</td><td>指定要顯示的欄位（* 代表全部）</td></tr>
+    <tr><td>FROM</td><td>指定數據來源的數據表</td></tr>
+    <tr><td>WHERE</td><td>對記錄設定篩選條件</td></tr>
+    <tr><td>ORDER BY</td><td>排序結果（ASC 升序、DESC 降序）</td></tr>
+    <tr><td>GROUP BY</td><td>按欄位分組匯總</td></tr>
+    <tr><td>HAVING</td><td>對分組後的結果設定篩選條件</td></tr>
+    <tr><td>DISTINCT</td><td>消除重複結果</td></tr>
+    <tr><td>AS</td><td>為欄位或計算結果設定別名</td></tr>
+  </table>
+  <h3>常用範例</h3>
+  <pre><code>-- 查詢成績達 60 分的 A 班學生，按成績由高至低排列
+SELECT 姓名, 成績
+FROM 學生表
+WHERE 班別 = 'A' AND 成績 &gt;= 60
+ORDER BY 成績 DESC;
+
+-- 計算各班的平均成績
+SELECT 班別, AVG(成績) AS 平均成績
+FROM 學生表
+GROUP BY 班別;
+
+-- 查詢人數超過 20 人的班別
+SELECT 班別, COUNT(*) AS 人數
+FROM 學生表
+GROUP BY 班別
+HAVING COUNT(*) &gt; 20;</code></pre>
+  <div class="callout">
+    <span class="label">常見錯誤</span>
+    SQL 的字符串值用<strong>單引號</strong>（如 'A'）；Access 中日期值用 <strong>#</strong> 號括起（如 #2020/01/01#）；<code>BETWEEN … AND …</code> 包含兩端；Access 的 <code>LIKE</code> 用 <strong>*</strong> 作萬用字符（標準 SQL 用 %）；<code>WHERE</code> 篩選記錄、<code>HAVING</code> 篩選分組結果；<code>GROUP BY</code> 須搭配聚合函數使用。
+  </div>
+
+  <h2>Access 查詢函數</h2>
+  <table>
+    <tr><th>函數</th><th>語法</th><th>說明</th></tr>
+    <tr><td>IIF</td><td>IIF(條件, 真值, 假值)</td><td>條件判斷（類似試算表的 IF）</td></tr>
+    <tr><td>DateDiff</td><td>DateDiff("單位", 日期1, 日期2)</td><td>計算日期差，常用於計算年齡</td></tr>
+    <tr><td>Date()</td><td>Date()</td><td>傳回今天的日期</td></tr>
+    <tr><td>Left／Right／Mid</td><td>Mid(文字, 起始, 長度)</td><td>截取字符</td></tr>
+    <tr><td>Format</td><td>Format(值, 格式)</td><td>格式化輸出</td></tr>
+  </table>
+  <p>例如 <code>IIF(成績&gt;=60, "及格", "不及格")</code> 可按成績判斷及格與否；<code>DateDiff("yyyy", 出生日期, Date())</code> 可計算年齡。DateDiff 的時間單位包括 "yyyy"（年）、"m"（月）、"d"（日）等。</p>
+
+  <h2>良好數據庫設計原則</h2>
+  <p>良好的數據庫設計應：<strong>消除數據重複</strong>（每個數據只在一處儲存）、<strong>確保數據完整性</strong>（主關鍵碼不能為 NULL）、<strong>正確選擇數據類型</strong>（最合適且最節省空間），以及<strong>合理設計主鍵</strong>。把數據分離成多個相關表，並透過外鍵連結，可減少重複並使更新一處即可全局生效。</p>
+
+  <h2>關鍵詞</h2>
+  <p class="keywords">
+    <a href="../reference/glossary-A.html#數據表物件">數據表</a>
+    <a href="../reference/glossary-A.html#查詢">查詢</a>
+    <a href="../reference/glossary-A.html#表單">表單</a>
+    <a href="../reference/glossary-A.html#報表">報表</a>
+    <a href="../reference/glossary-A.html#主關鍵碼">主關鍵碼</a>
+    <a href="../reference/glossary-A.html#複合鍵">複合鍵</a>
+    <a href="../reference/glossary-A.html#NULL值">NULL 值</a>
+    <a href="../reference/glossary-A.html#輸入遮罩">輸入遮罩</a>
+    <a href="../reference/glossary-A.html#SQL">SQL</a>
+    <a href="../reference/glossary-A.html#IIF">IIF 函數</a>
+    <a href="../reference/glossary-A.html#DateDiff">DateDiff 函數</a>
+    <a href="../reference/glossary-A.html#DBMS">數據庫管理系統</a>
+  </p>
+
+  <section class="quiz">
+    <h2>🧠 即時測驗</h2>
+
+    <div class="q">
+      <div class="stem">Access 中提供友好數據輸入介面的物件是哪一個？</div>
+      <button class="opt" data-correct="false">數據表（Table）物件</button>
+      <button class="opt" data-correct="false">查詢（Query）物件</button>
+      <button class="opt" data-correct="true">表單（Form）物件</button>
+      <button class="opt" data-correct="false">報表（Report）物件</button>
+      <div class="explain">表單提供友好的數據輸入和查閱介面；報表用於格式化和列印，查詢用於提取數據。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">儲存電話號碼時，最適合採用哪種數據類型？</div>
+      <button class="opt" data-correct="true">文字類型（可保留前導 0）</button>
+      <button class="opt" data-correct="false">數字類型（方便作計算）</button>
+      <button class="opt" data-correct="false">貨幣類型（避免捨入誤差）</button>
+      <button class="opt" data-correct="false">自動編號（系統自動分配）</button>
+      <div class="explain">電話號碼可能以 0 開頭且不需計算，應用文字類型，否則前導 0 會消失。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">關於主關鍵碼，下列哪項說法正確？</div>
+      <button class="opt" data-correct="false">主關鍵碼值可以重複出現</button>
+      <button class="opt" data-correct="true">主關鍵碼值唯一且非 NULL</button>
+      <button class="opt" data-correct="false">一個表可有多個主關鍵碼</button>
+      <button class="opt" data-correct="false">主關鍵碼可以留空為 NULL</button>
+      <div class="explain">主關鍵碼能唯一識別記錄，值必須唯一、不能為 NULL，每個數據表只能有一個。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">在 Access SQL 中，字符串值應如何括起？</div>
+      <button class="opt" data-correct="true">用單引號，例如 'A' 這樣</button>
+      <button class="opt" data-correct="false">用雙引號，例如 "A" 這樣</button>
+      <button class="opt" data-correct="false">用井號，例如 #A# 這樣寫</button>
+      <button class="opt" data-correct="false">完全不需要任何符號括起</button>
+      <div class="explain">Access SQL 的字符串用單引號（如 'A'）；日期值才用井號 # 括起（如 #2020/01/01#）。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">要按班別計算各班平均成績，SQL 應使用哪個子句分組？</div>
+      <button class="opt" data-correct="false">用 ORDER BY 班別 子句</button>
+      <button class="opt" data-correct="true">用 GROUP BY 班別 子句</button>
+      <button class="opt" data-correct="false">用 WHERE 班別 條件子句</button>
+      <button class="opt" data-correct="false">用 DISTINCT 班別 的子句</button>
+      <div class="explain">GROUP BY 按欄位分組匯總，須搭配聚合函數（如 AVG）；ORDER BY 只負責排序。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">要在查詢中根據成績顯示「及格／不及格」，應使用哪個函數？</div>
+      <button class="opt" data-correct="true">使用 IIF 條件判斷函數</button>
+      <button class="opt" data-correct="false">使用 DateDiff 日期函數</button>
+      <button class="opt" data-correct="false">使用 Format 格式化函數</button>
+      <button class="opt" data-correct="false">使用 COUNT 計數的函數</button>
+      <div class="explain">IIF(條件, 真值, 假值) 在 Access 查詢中作條件判斷，作用類似試算表的 IF。</div>
+    </div>
+
+  </section>
+
+  <h2>延伸閱讀</h2>
+  <p class="muted">
+    原文細節可參考教科書：《明德資訊及通訊科技 — 資訊處理（必修部分 A2）》第 5 章；
+    備考重點可參考 ICT Vault 的 <em>單元 A 資訊處理 · A5 數據庫應用</em> 源頁。
+  </p>
+
+  <nav class="nav">
+    <a href="./0004-a4-試算表.html">← 上一課：A4 試算表</a>
+    <a href="../index.html">課程目錄</a>
+    <a href="./0006-b1-輸入及輸出設備.html">下一課：B1 輸入及輸出設備 →</a>
+  </nav>
+
+  <div class="ask">💬 有不明白的地方？可以請「<strong>自學課程agent</strong>」再講解詳細一點，或多出一些練習。</div>
+
+</main>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

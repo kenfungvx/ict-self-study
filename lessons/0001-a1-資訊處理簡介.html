@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>資訊處理簡介｜ICT 自學課程</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main class="wrap">
+
+  <div class="crumb">ICT 自學課程 · 單元 A 資訊處理 · 第 1 / 36 課</div>
+  <h1>A1　資訊處理簡介</h1>
+
+  <div class="goals">
+    <div class="label">📌 學習重點</div>
+    <ul>
+      <li>認識資訊系統的定義，以及數據、硬件、軟件、流程、從業員五大部件。</li>
+      <li>區分「數據」與「資訊」，並理解輸入－處理－輸出（IPO）周期。</li>
+      <li>掌握文本、圖像、音頻、視頻四種多媒體數據類型，以及點陣圖與向量圖的分別。</li>
+      <li>認識資訊處理的七個階段：收集、組織、儲存、處理、分析、傳輸、演示。</li>
+      <li>了解資訊時代的發展（物聯網、大數據、人工智能）及資訊素養的四個範疇。</li>
+    </ul>
+  </div>
+
+  <h2>甚麼是資訊系統</h2>
+  <p>我們可以把<strong>資訊系統（information system）</strong>想像成一間運作順暢的辦公室：把原本要人手逐項處理的工作自動化，從而減少人為錯誤、提升效率。常見例子有圖書館管理系統、醫院資訊系統。</p>
+  <p>一個完整的資訊系統由五大部件組成，缺一不可：</p>
+  <table>
+    <tr><th>部件</th><th>說明</th><th>例子</th></tr>
+    <tr><td>數據（data）</td><td>儲存在電腦的事實，可以是文本、圖像、音頻或視頻</td><td>病人病歷、天氣數據</td></tr>
+    <tr><td>硬件（hardware）</td><td>系統中使用的實體設備</td><td>中央處理器、顯示器、麥克風、路由器</td></tr>
+    <tr><td>軟件（software）</td><td>在系統中運行的程式</td><td>Windows、文書處理器、防毒軟件</td></tr>
+    <tr><td>流程（process）</td><td>確保數據與分析能準確達到目的的步驟</td><td>醫院收費流程</td></tr>
+    <tr><td>從業員（personnel）</td><td>設計、建構和使用系統的人員</td><td>程式員、系統分析師、數據庫管理員</td></tr>
+  </table>
+
+  <h3>硬件的功能分類</h3>
+  <p>硬件按功能可以分為以下幾類，考試時須能正確歸類：</p>
+  <table>
+    <tr><th>功能</th><th>硬件例子</th></tr>
+    <tr><td>處理</td><td>中央處理器（CPU）</td></tr>
+    <tr><td>連接電子部件</td><td>主機板</td></tr>
+    <tr><td>網絡通訊</td><td>路由器、交換器、藍牙適配器</td></tr>
+    <tr><td>輸入</td><td>鍵盤、麥克風、條碼掃描器</td></tr>
+    <tr><td>輸出</td><td>顯示器、揚聲器、投影機</td></tr>
+  </table>
+
+  <h3>軟件的兩大類別</h3>
+  <p>軟件分為<strong>系統軟件</strong>與<strong>應用軟件</strong>。系統軟件負責管理電腦本身，包括操作系統（如 Windows、macOS）、實用程式（如工作管理員、防毒軟件）及驅動程式（如打印機驅動程式）；應用軟件則用來完成特定工作，例如文書處理器、數據庫管理系統。</p>
+
+  <h3>從業員的職責</h3>
+  <table>
+    <tr><th>從業員</th><th>職責</th></tr>
+    <tr><td>電腦工程師</td><td>設計、建構及整合硬件、軟件和網絡</td></tr>
+    <tr><td>程式員</td><td>根據系統分析師的設計開發系統</td></tr>
+    <tr><td>系統分析師</td><td>設計系統以滿足用戶需求，分析時間、成本和可行性</td></tr>
+    <tr><td>網絡管理員</td><td>監控電腦系統之間的網絡通訊</td></tr>
+    <tr><td>數據庫管理員</td><td>設計和管理數據庫</td></tr>
+    <tr><td>技術支援</td><td>協助終端用戶使用資訊系統</td></tr>
+  </table>
+  <div class="callout">
+    <span class="label">常見錯誤</span>
+    「從業員」是指<strong>人員</strong>（如程式員、系統分析師），並非軟件。例如「文書處理器」是應用軟件，不是從業員。這是常見陷阱（參考 DSE 2016 卷一 A 部 Q13）。
+  </div>
+
+  <h2>數據與資訊</h2>
+  <p>很多同學會把「數據」與「資訊」混為一談，其實兩者分別明顯：</p>
+  <div class="callout">
+    <span class="label">必記</span>
+    <strong>數據（data）</strong>是一組未經整理的原始事實，單獨來看通常沒有意義；<strong>資訊（information）</strong>是數據經處理後，配合前文後理，轉換而成的有意義內容。
+  </div>
+  <p>例如一組原始溫度數值「40.3、38.4、34.5……」本身是數據；經過計算平均值、找出趨勢，再整理成一幅天氣預報圖表，就成為有意義的資訊。這個由數據變成資訊的過程，正好對應<strong>輸入－處理－輸出周期（IPO Cycle）</strong>：</p>
+  <pre><code>輸入（Input） →  處理（Process）  →  輸出（Output）
+   ↑                                    │
+   └──────────── 回饋 ──────────────────┘</code></pre>
+  <p>系統先接收輸入，再進行處理，最後產生輸出，並可透過回饋改善下一次的輸入。</p>
+
+  <h3>多媒體的數據類型</h3>
+  <table>
+    <tr><th>類型</th><th>說明</th><th>特點</th></tr>
+    <tr><td>文本（text）</td><td>字符、數字、字母、符號</td><td>純文字只儲存字符；格式化文本另含字型等格式資訊，檔案較大</td></tr>
+    <tr><td>圖像（image）</td><td>由相機捕捉或軟件製作</td><td>分為點陣圖（像素）與向量圖（數學公式）</td></tr>
+    <tr><td>音頻（audio）</td><td>可轉換為聲音的數據</td><td>聲音本是模擬信號，錄製後轉為數碼</td></tr>
+    <tr><td>視頻（video）</td><td>圖像和音效的組合</td><td>一連串圖像形成動態影像，通常需要壓縮</td></tr>
+  </table>
+
+  <h4>點陣圖與向量圖的分別</h4>
+  <table>
+    <tr><th>屬性</th><th>點陣圖（Bitmap）</th><th>向量圖（Vector）</th></tr>
+    <tr><td>儲存方式</td><td>一系列像素（小正方形）</td><td>數學公式（點與線）</td></tr>
+    <tr><td>優點</td><td>適合寫實照片，可用常見軟件編輯</td><td>檔案通常較小，縮放不會模糊</td></tr>
+    <tr><td>缺點</td><td>放大後出現鋸齒</td><td>不適合複雜照片</td></tr>
+  </table>
+  <div class="callout">
+    <span class="label">常見錯誤</span>
+    向量圖<strong>不是</strong>由像素組成，而是用數學公式描述；點陣圖才是由像素組成。另外，MIDI 檔案只儲存音符或數碼採樣聲音，<strong>不能</strong>儲存人聲。
+  </div>
+
+  <h2>資訊處理的七個階段</h2>
+  <p><strong>資訊處理（information processing）</strong>是把原始數據轉換成有意義資訊的過程，共有七個階段：</p>
+  <pre><code>收集 → 組織 → 儲存 → 處理 → 分析 → 傳輸 → 演示</code></pre>
+  <table>
+    <tr><th>階段</th><th>說明</th><th>例子</th></tr>
+    <tr><td>收集</td><td>透過觀察、實驗、訪談、調查等方法收集數據</td><td>問卷調查、感應器、相機</td></tr>
+    <tr><td>組織</td><td>整理和分類數據，包括有效性檢驗、類型轉換</td><td>將問卷分類放入資料夾</td></tr>
+    <tr><td>儲存</td><td>儲存為實體副本或數碼形式</td><td>硬碟、USB 快閃記憶體</td></tr>
+    <tr><td>處理</td><td>編輯、修改和更新數據</td><td>視像編輯（刪除片段、消除雜音）</td></tr>
+    <tr><td>分析</td><td>從已處理數據中提取有意義的資訊</td><td>分析氣候趨勢</td></tr>
+    <tr><td>傳輸</td><td>在多個設備之間傳輸數據和資訊</td><td>以 HTTP 協定傳送網站內容</td></tr>
+    <tr><td>演示</td><td>透過各種媒體輸出數據或資訊</td><td>列印折線圖、投影幻燈片</td></tr>
+  </table>
+  <p>舉一個試題例子：要更有效率地搜尋大量視像檔案，在檔名中註明創建日期、把同週拍攝的素材放在同一資料夾都有幫助（屬於「組織」階段）；而加字幕雖有助理解內容，卻無助於搜尋（參考 DSE 2015 卷一 B 部 Q5）。</p>
+
+  <h2>資訊時代與資訊素養</h2>
+  <p><strong>資訊時代（Information Age）</strong>是指隨着資訊及通訊科技飛速發展，存取和發佈資訊變得更容易、更普遍的時代。其成因包括個人電腦及流動設備普及、應用程式的互動設計，以及光導纖維、5G 等通信網絡的進步。</p>
+  <p>資訊時代衍生出三項重要發展：</p>
+  <table>
+    <tr><th>發展</th><th>說明</th></tr>
+    <tr><td>物聯網（IoT）</td><td>不同物件之間互相連接的網絡，使日常裝置能收集和交換數據</td></tr>
+    <tr><td>大數據（Big Data）</td><td>由大量數碼設備和網上平台產生的龐大數據集</td></tr>
+    <tr><td>人工智能（AI）</td><td>利用深度學習等技術，自動處理和分析數據</td></tr>
+  </table>
+  <p>面對海量資訊，我們需要<strong>資訊素養（information literacy）</strong>，即在接受和使用資訊前應考慮的不同層面：</p>
+  <table>
+    <tr><th>範疇</th><th>說明</th></tr>
+    <tr><td>知識產權</td><td>未經許可不得使用他人的無形創造，例如不可聲稱他人文章是自己所寫</td></tr>
+    <tr><td>數據私隱</td><td>分享資訊時尊重他人私隱，例如不在未經允許下分享朋友的私人資訊</td></tr>
+    <tr><td>可信度</td><td>考慮資訊的權威性、有效性和相關性，多方查證網上文章的真偽</td></tr>
+    <tr><td>提取和組織</td><td>從各種媒體中提取資訊，並組織成自己的觀點</td></tr>
+  </table>
+
+  <h2>關鍵詞</h2>
+  <p class="keywords">
+    <a href="../reference/glossary-A.html#資訊系統">資訊系統</a>
+    <a href="../reference/glossary-A.html#數據">數據</a>
+    <a href="../reference/glossary-A.html#資訊">資訊</a>
+    <a href="../reference/glossary-A.html#IPO周期">IPO 周期</a>
+    <a href="../reference/glossary-A.html#硬件">硬件</a>
+    <a href="../reference/glossary-A.html#軟件">軟件</a>
+    <a href="../reference/glossary-A.html#從業員">從業員</a>
+    <a href="../reference/glossary-A.html#點陣圖">點陣圖</a>
+    <a href="../reference/glossary-A.html#向量圖">向量圖</a>
+    <a href="../reference/glossary-A.html#資訊處理">資訊處理</a>
+    <a href="../reference/glossary-A.html#資訊時代">資訊時代</a>
+    <a href="../reference/glossary-A.html#物聯網">物聯網</a>
+    <a href="../reference/glossary-A.html#大數據">大數據</a>
+    <a href="../reference/glossary-A.html#人工智能">人工智能</a>
+    <a href="../reference/glossary-A.html#資訊素養">資訊素養</a>
+  </p>
+
+  <section class="quiz">
+    <h2>🧠 即時測驗</h2>
+
+    <div class="q">
+      <div class="stem">下列哪一項<strong>不是</strong>資訊系統的五大部件之一？</div>
+      <button class="opt" data-correct="false">數據與資訊內容</button>
+      <button class="opt" data-correct="false">硬件實體設備</button>
+      <button class="opt" data-correct="true">市場推廣方案</button>
+      <button class="opt" data-correct="false">系統相關流程</button>
+      <div class="explain">五大部件是數據、硬件、軟件、流程、從業員；市場推廣方案並不屬於其中。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">關於「數據」與「資訊」，以下哪項說法正確？</div>
+      <button class="opt" data-correct="true">數據是未整理事實，資訊有意義</button>
+      <button class="opt" data-correct="false">資訊是未整理事實，數據有意義</button>
+      <button class="opt" data-correct="false">數據與資訊兩者完全相同</button>
+      <button class="opt" data-correct="false">數據必定比資訊更有價值</button>
+      <div class="explain">數據是未經整理的原始事實；資訊是數據經處理後配合前文後理而成的有意義內容。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">下列哪一個從業員的描述其實並非「人員」？</div>
+      <button class="opt" data-correct="false">系統分析師設計系統</button>
+      <button class="opt" data-correct="false">程式員開發系統程式</button>
+      <button class="opt" data-correct="true">文書處理器這套程式</button>
+      <button class="opt" data-correct="false">數據庫管理員管理庫</button>
+      <div class="explain">文書處理器是應用軟件，並非人員；從業員必須是人，例如系統分析師、程式員。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">關於點陣圖與向量圖，下列哪項正確？</div>
+      <button class="opt" data-correct="false">向量圖由一系列像素組成</button>
+      <button class="opt" data-correct="true">向量圖以數學公式描述圖形</button>
+      <button class="opt" data-correct="false">點陣圖放大後不會有鋸齒</button>
+      <button class="opt" data-correct="false">點陣圖最適合無限縮放使用</button>
+      <div class="explain">向量圖用數學公式（點與線）描述，縮放不模糊；點陣圖由像素組成，放大會出現鋸齒。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">資訊處理七個階段的正確次序是甚麼？</div>
+      <button class="opt" data-correct="false">組織、收集、處理、儲存、分析、傳輸、演示</button>
+      <button class="opt" data-correct="true">收集、組織、儲存、處理、分析、傳輸、演示</button>
+      <button class="opt" data-correct="false">收集、儲存、組織、分析、處理、演示、傳輸</button>
+      <button class="opt" data-correct="false">處理、收集、組織、儲存、傳輸、分析、演示</button>
+      <div class="explain">正確次序為收集、組織、儲存、處理、分析、傳輸、演示，先收集數據才能逐步轉化成資訊。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">下列哪一項屬於資訊素養中的「數據私隱」範疇？</div>
+      <button class="opt" data-correct="false">多方查證網上文章真偽</button>
+      <button class="opt" data-correct="false">不抄襲他人創作的文章</button>
+      <button class="opt" data-correct="true">未經允許不分享朋友資料</button>
+      <button class="opt" data-correct="false">把資料整理成個人觀點</button>
+      <div class="explain">數據私隱強調尊重他人私隱，未經允許不應分享朋友的私人資訊；查證真偽屬可信度。</div>
+    </div>
+
+  </section>
+
+  <h2>延伸閱讀</h2>
+  <p class="muted">
+    原文細節可參考教科書：《明德資訊及通訊科技 — 資訊處理（必修部分 A1）》第 1 章；
+    備考重點可參考 ICT Vault 的 <em>單元 A 資訊處理 · A1 資訊處理簡介</em> 源頁。
+  </p>
+
+  <nav class="nav">
+    <span>&nbsp;</span>
+    <a href="../index.html">課程目錄</a>
+    <a href="./0002-a2-數據控制及數據組織.html">下一課：A2 數據控制及數據組織 →</a>
+  </nav>
+
+  <div class="ask">💬 有不明白的地方？可以請「<strong>自學課程agent</strong>」再講解詳細一點，或多出一些練習。</div>
+
+</main>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

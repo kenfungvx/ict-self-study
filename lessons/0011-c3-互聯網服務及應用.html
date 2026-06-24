@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>互聯網服務及應用｜ICT 自學課程</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main class="wrap">
+
+  <div class="crumb">ICT 自學課程 · 單元 C 互聯網及其應用 · 第 11 / 36 課</div>
+  <h1>C3　互聯網服務及應用</h1>
+
+  <div class="goals">
+    <div class="label">📌 學習重點</div>
+    <ul>
+      <li>認識物聯網（IoT）及其常用無線通訊技術（Wi-Fi、藍牙、RFID、NFC）的範圍與應用</li>
+      <li>了解雲端服務三大類型及使用雲端服務的好處</li>
+      <li>掌握智慧城市六大範疇及常見數碼支付方式</li>
+      <li>學會以 CRAAP 五項準則評估網上資訊的可信性</li>
+      <li>分辨有損與無損壓縮，並比較串流傳輸與下載後播放</li>
+    </ul>
+  </div>
+
+  <h2>1. 物聯網（IoT）</h2>
+  <p><strong>物聯網（Internet of Things, IoT）</strong>把家用電器、電子裝置、可穿戴技術及車輛等不同物件連接成網絡，使它們共享數據並提供新功能。例如智能家居可以讓手機遠程控制冷氣與燈光，聯網車輛可以即時報告路況。</p>
+
+  <h3>常用無線通訊技術</h3>
+  <table>
+    <tr><th>技術</th><th>範圍</th><th>應用</th></tr>
+    <tr><td>Wi-Fi</td><td>中等（數十米）</td><td>家庭、辦公室上網</td></tr>
+    <tr><td>藍牙（Bluetooth）</td><td>短距離（約 10 米）</td><td>藍牙揚聲器、耳機</td></tr>
+    <tr><td>RFID（無線射頻識別）</td><td>短至中距離</td><td>商品標籤、門禁</td></tr>
+    <tr><td>NFC（近場通訊）</td><td>極短距離（少於 4 厘米）</td><td>非接觸式支付、裝置配對</td></tr>
+  </table>
+
+  <div class="callout">
+    <span class="label">必記</span>
+    四種技術的範圍由短至長排序為 <strong>NFC（&lt;4 厘米）&lt; 藍牙（約 10 米）&lt; Wi-Fi（數十米）</strong>；NFC 常用於八達通等非接觸式支付。
+  </div>
+
+  <h2>2. 雲端服務</h2>
+  <p><strong>雲端服務</strong>把所有內容儲存在第三方的遠程伺服器，透過互聯網存取，用戶無需自行升級硬件或安裝軟件。</p>
+  <table>
+    <tr><th>類型</th><th>說明</th><th>例子</th></tr>
+    <tr><td>儲存空間</td><td>把檔案儲存在雲端</td><td>Google Drive、OneDrive、iCloud</td></tr>
+    <tr><td>託管應用程式</td><td>在瀏覽器使用網上軟件</td><td>Google 文件、Office 365</td></tr>
+    <tr><td>虛擬機器</td><td>租用雲端運算資源</td><td>Microsoft Azure、Google Compute Engine</td></tr>
+  </table>
+  <p>使用雲端服務的好處：可<strong>隨時隨地存取數據</strong>、可按需要更改服務計劃（靈活性高）、系統維護由供應商負責。</p>
+
+  <h2>3. 智慧城市</h2>
+  <p><strong>智慧城市</strong>運用資訊及通訊科技提升城市生活質素，涵蓋六大範疇。</p>
+  <table>
+    <tr><th>範疇</th><th>內容例子</th></tr>
+    <tr><td>智慧經濟</td><td>無現金社會、數碼支付</td></tr>
+    <tr><td>智慧生活</td><td>安全、健康、文化</td></tr>
+    <tr><td>智慧出行</td><td>混合交通模式、資訊科技整合</td></tr>
+    <tr><td>智慧環境</td><td>潔淨能源、綠色建築</td></tr>
+    <tr><td>智慧市民</td><td>共融社會、二十一世紀教育</td></tr>
+    <tr><td>智慧政府</td><td>提升透明度、開放數據</td></tr>
+  </table>
+
+  <h3>智慧經濟：數碼支付方式</h3>
+  <table>
+    <tr><th>支付方式</th><th>技術</th><th>例子</th></tr>
+    <tr><td>可增值智能卡</td><td>NFC</td><td>八達通</td></tr>
+    <tr><td>非接觸式信用卡／扣帳卡</td><td>NFC／RFID</td><td>Visa PayWave</td></tr>
+    <tr><td>電子錢包</td><td>互聯網／NFC</td><td>PayPal、AlipayHK</td></tr>
+    <tr><td>網上支付平台</td><td>互聯網</td><td>轉數快（FPS）、繳費靈（PPS）</td></tr>
+  </table>
+
+  <h2>4. 網上服務</h2>
+  <p>互聯網提供多種服務，各自依賴不同的協定。</p>
+  <table>
+    <tr><th>服務</th><th>協定</th><th>說明</th></tr>
+    <tr><td>電子郵件</td><td>SMTP／POP3／IMAP</td><td>非同步文字通訊</td></tr>
+    <tr><td>遠程登入</td><td>Telnet／SSH</td><td>遠程控制電腦</td></tr>
+    <tr><td>網上交談</td><td>即時通訊協定</td><td>即時文字通訊</td></tr>
+    <tr><td>論壇</td><td>HTTP</td><td>非同步討論</td></tr>
+    <tr><td>檔案傳輸</td><td>FTP</td><td>傳輸大型檔案，預設用埠 21</td></tr>
+    <tr><td>網上銀行</td><td>HTTPS</td><td>安全金融交易</td></tr>
+  </table>
+
+  <h2>5. 資訊搜尋：評估可信性（CRAAP）</h2>
+  <p>網上資訊良莠不齊，可用 CRAAP 五項準則評估其可信程度。</p>
+  <table>
+    <tr><th>準則</th><th>提問</th></tr>
+    <tr><td>時效性（Currency）</td><td>資訊是否最新？</td></tr>
+    <tr><td>相關性（Relevance）</td><td>資訊是否符合需求？</td></tr>
+    <tr><td>權威性（Authority）</td><td>作者或來源是否可信？</td></tr>
+    <tr><td>準確性（Accuracy）</td><td>資訊是否有事實根據？</td></tr>
+    <tr><td>目的（Purpose）</td><td>資訊的發布目的是甚麼？</td></tr>
+  </table>
+
+  <h2>6. 網絡多媒體與壓縮</h2>
+  <p>多媒體檔案通常很大，需要壓縮以減少儲存與傳輸成本。壓縮分為兩類：</p>
+  <ul>
+    <li><strong>有損壓縮</strong>：刪除人類感官難以察覺的數據以減少檔案大小，會降低質素且無法完整還原，例如 JPEG、MP3、MP4。</li>
+    <li><strong>無損壓縮</strong>：不損失任何數據、可完整還原，壓縮率較低，例如 PNG、WAV、FLAC。</li>
+  </ul>
+  <table>
+    <tr><th>類型</th><th>有損格式</th><th>無損格式</th></tr>
+    <tr><td>圖像</td><td>JPEG</td><td>PNG、BMP、GIF</td></tr>
+    <tr><td>音訊</td><td>MP3、AAC</td><td>WAV、FLAC</td></tr>
+    <tr><td>影片</td><td>MP4、AVI</td><td>—</td></tr>
+  </table>
+
+  <h2>7. 串流傳輸</h2>
+  <p><strong>串流傳輸（Streaming）</strong>是在下載媒體的過程中同時播放，無需等待完整下載。串流伺服器把數據持續傳送到用戶裝置的緩衝區，再即時播放；當頻寬不足時，緩衝區來不及填滿便會出現卡頓。</p>
+  <table>
+    <tr><th></th><th>串流傳輸</th><th>下載後播放</th></tr>
+    <tr><td>開始播放時間</td><td>快（數秒）</td><td>慢（需完整下載）</td></tr>
+    <tr><td>儲存空間</td><td>不需要</td><td>需要</td></tr>
+    <tr><td>離線觀看</td><td>不可</td><td>可</td></tr>
+    <tr><td>頻寬需求</td><td>需穩定連線</td><td>可間歇性下載</td></tr>
+  </table>
+
+  <div class="callout">
+    <span class="label">常見錯誤</span>
+    串流傳輸需要<strong>穩定</strong>的網絡連接，而不是單純「快速」。此外，<strong>網上廣播（直播）是單向</strong>傳送，與雙向即時通訊的<strong>視像會議</strong>並不相同。視像會議的品質主要取決於頻寬（bps）。
+  </div>
+
+  <h2>關鍵詞</h2>
+  <p class="keywords">
+    <a href="../reference/glossary-C.html#IoT">物聯網（IoT）</a>
+    <a href="../reference/glossary-C.html#wireless-tech">無線通訊技術</a>
+    <a href="../reference/glossary-C.html#NFC">NFC</a>
+    <a href="../reference/glossary-C.html#cloud">雲端服務</a>
+    <a href="../reference/glossary-C.html#smart-city">智慧城市</a>
+    <a href="../reference/glossary-C.html#FTP">FTP</a>
+    <a href="../reference/glossary-C.html#CRAAP">資訊可信性評估（CRAAP）</a>
+    <a href="../reference/glossary-C.html#lossy">有損壓縮</a>
+    <a href="../reference/glossary-C.html#lossless">無損壓縮</a>
+    <a href="../reference/glossary-C.html#streaming">串流傳輸</a>
+  </p>
+
+  <section class="quiz">
+    <h2>🧠 即時測驗</h2>
+
+    <div class="q">
+      <div class="stem">下列哪一種無線技術最適合作非接觸式支付（如八達通）？</div>
+      <button class="opt" data-correct="false">採用 Wi-Fi 技術</button>
+      <button class="opt" data-correct="false">採用 藍牙 技術</button>
+      <button class="opt" data-correct="true">採用 NFC 近場通訊</button>
+      <button class="opt" data-correct="false">採用 衛星 技術</button>
+      <div class="explain">NFC 範圍極短（少於 4 厘米），常用於非接觸式支付與裝置快速配對，八達通便是典型例子。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">使用雲端服務的主要好處是甚麼？</div>
+      <button class="opt" data-correct="true">隨時隨地存取數據</button>
+      <button class="opt" data-correct="false">完全不需要互聯網</button>
+      <button class="opt" data-correct="false">資料只能存在本機</button>
+      <button class="opt" data-correct="false">必須自行升級硬件</button>
+      <div class="explain">雲端把內容存於遠程伺服器，可透過互聯網隨時隨地存取，無需自行升級硬件或維護系統。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">CRAAP 準則中的「Authority」是用來評估資訊的甚麼？</div>
+      <button class="opt" data-correct="false">是否最為新近</button>
+      <button class="opt" data-correct="true">來源是否可信</button>
+      <button class="opt" data-correct="false">是否符合需求</button>
+      <button class="opt" data-correct="false">發布甚麼目的</button>
+      <div class="explain">Authority（權威性）評估作者或來源是否可信；Currency 是時效性，Relevance 是相關性，Purpose 是目的。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">下列哪一種屬於無損壓縮格式？</div>
+      <button class="opt" data-correct="false">JPEG 圖像格式</button>
+      <button class="opt" data-correct="true">PNG 圖像格式</button>
+      <button class="opt" data-correct="false">MP3 音訊格式</button>
+      <button class="opt" data-correct="false">MP4 影片格式</button>
+      <div class="explain">PNG、WAV、FLAC 屬無損壓縮，可完整還原；JPEG、MP3、MP4 屬有損壓縮，會刪除部分數據以縮小檔案。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">關於串流傳輸，下列哪一項描述正確？</div>
+      <button class="opt" data-correct="false">必須先完整下載</button>
+      <button class="opt" data-correct="true">下載同時即播放</button>
+      <button class="opt" data-correct="false">完全不需要連線</button>
+      <button class="opt" data-correct="false">一定可離線觀看</button>
+      <div class="explain">串流是在下載過程中同時播放，無需等待完整下載；它需要穩定連線，且通常不能離線觀看。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">視像會議的品質主要取決於下列哪一項？</div>
+      <button class="opt" data-correct="true">網絡頻寬的高低</button>
+      <button class="opt" data-correct="false">螢幕解像的高低</button>
+      <button class="opt" data-correct="false">本機儲存的多少</button>
+      <button class="opt" data-correct="false">鍵盤反應的快慢</button>
+      <div class="explain">視像會議是雙向即時串流，需要足夠且穩定的頻寬（bps）；頻寬不足便會出現卡頓或畫面模糊。</div>
+    </div>
+
+  </section>
+
+  <h2>延伸閱讀</h2>
+  <p class="muted">
+    原文細節可參考教科書《明德資訊及通訊科技 — 互聯網及其應用（必修部分 C1／C2）》第 3 章；
+    備考重點可參考 ICT Vault 的 <em>C3_互聯網服務及應用</em> 源頁。
+  </p>
+
+  <nav class="nav">
+    <a href="./0010-c2-互聯網協定.html">← 上一課：C2 互聯網協定</a>
+    <a href="../index.html">課程目錄</a>
+    <a href="./0012-c4-初級網頁創作.html">下一課：C4 初級網頁創作 →</a>
+  </nav>
+
+  <div class="ask">💬 有不明白的地方？可以叫「<strong>自學課程agent</strong>」幫你再講深入一點，或出多些練習。</div>
+
+</main>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

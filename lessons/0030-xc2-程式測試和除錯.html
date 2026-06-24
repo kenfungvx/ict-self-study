@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>程式測試和除錯｜ICT 自學課程</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main class="wrap">
+
+  <div class="crumb">ICT 自學課程 · 選修部分 C 算法與程式編寫 · 第 30 / 36 課</div>
+  <h1>選C2　程式測試和除錯</h1>
+
+  <div class="goals">
+    <div class="label">📌 學習重點</div>
+    <ul>
+      <li>分辨溢出錯誤、數字誤差，以及語法、邏輯、運行時三類錯誤。</li>
+      <li>計算截尾誤差與捨入誤差，理解「捨入誤差 ≤ 截尾誤差」。</li>
+      <li>認識正常、邊界、錯誤三類測試數據。</li>
+      <li>運用程式追蹤、斷點、標記與子程式存根進行除錯。</li>
+    </ul>
+  </div>
+
+  <h2>1. 程式錯誤類型</h2>
+  <h3>溢出錯誤（Overflow Error）</h3>
+  <div class="callout">
+    <span class="label">定義</span>
+    溢出錯誤（上溢，Overflow）：數字超出數據類型可儲存的最大值。下溢錯誤（Underflow）：數字低於數據類型可儲存的最小值。
+  </div>
+<pre><code>import sys
+print(sys.float_info.max)    # 1.7976931348623157e+308
+print(sys.float_info.min)    # 2.2250738585072014e-308
+# 例如 math.exp(1000) 會產生溢出</code></pre>
+  <p>常見溢出情況包括：存取超出陣列索引的項目；計算二進制補碼數字後得到超出範圍的結果。</p>
+
+  <h3>數字誤差</h3>
+  <p><strong>截尾誤差（Truncation Error）</strong>是直接把多餘數位截除（不作四捨五入）所產生的誤差：</p>
+  <div class="callout">
+    <span class="label">公式</span>
+    截尾誤差 = |真實數值 − 實際儲存數值|
+  </div>
+<pre><code>import math
+num = 1234.56789
+print(math.trunc(num))   # 1234（截尾）
+print(int(num))          # 1234</code></pre>
+  <p>例：π = 3.141592653…，截尾至 3 位小數 = 3.141，截尾誤差約 0.000592。</p>
+  <p><strong>捨入誤差（Rounding Error）</strong>則是經過捨入後的誤差，並且<strong>捨入誤差 ≤ 截尾誤差</strong>。捨入有三種方法：</p>
+  <table>
+    <tr><th>方法</th><th>描述</th><th>例（π 至 2 位）</th><th>誤差</th></tr>
+    <tr><td>四捨五入</td><td>第 n+1 位 ≥5 進位，&lt;5 截除</td><td>3.14</td><td>0.00159…</td></tr>
+    <tr><td>上捨（Round Up）</td><td>向上調整至指定精度</td><td>3.15</td><td>0.00841…</td></tr>
+    <tr><td>下捨（Round Down）</td><td>向下調整至指定精度</td><td>3.14</td><td>0.00159…</td></tr>
+  </table>
+<pre><code>import math
+PI = math.pi             # 3.141592653589793
+print(round(PI, 2))     # 3.14（四捨五入）
+print(math.trunc(PI))   # 3（截尾）
+print(math.floor(PI))   # 3（下捨）
+print(math.ceil(PI))    # 4（上捨）</code></pre>
+  <div class="callout">
+    <span class="label">必記</span>
+    對負數而言，截尾與下捨結果不同。例如 −3.456 截尾至 2 位是 −3.45，下捨至 2 位是 −3.46（絕對值更大）。
+  </div>
+
+  <h3>語法、邏輯與運行時錯誤</h3>
+  <table>
+    <tr><th>錯誤類型</th><th>定義</th><th>例子</th><th>如何偵測</th></tr>
+    <tr><td>語法錯誤<br>（Syntax Error）</td><td>違反語言語法規則，無法被編譯</td><td>缺冒號、關鍵字拼錯、縮排錯誤</td><td>IDE 自動偵測</td></tr>
+    <tr><td>邏輯錯誤<br>（Logic Error）</td><td>邏輯有誤，產生錯誤結果</td><td>條件寫錯、無限循環、運算順序錯</td><td>用測試數據測試</td></tr>
+    <tr><td>運行時錯誤<br>（Run-time Error）</td><td>執行中遇到問題，意外終止</td><td>除以零、負數開平方根、索引越界</td><td>IDE 顯示錯誤訊息</td></tr>
+  </table>
+  <div class="callout">
+    <span class="label">必記</span>
+    運行時錯誤會令程式<strong>終止</strong>；邏輯錯誤不會終止程式，但會產生<strong>錯誤結果</strong>。兩者不可混淆。
+  </div>
+
+  <h2>2. 軟件除錯工具</h2>
+  <h3>測試數據</h3>
+  <table>
+    <tr><th>類型</th><th>描述</th><th>例子（有效範圍 0–15）</th></tr>
+    <tr><td>正常數據（Normal）</td><td>有效範圍內的一般數值</td><td>5, 8, 10</td></tr>
+    <tr><td>邊界數據（Boundary）</td><td>有效範圍的邊界值</td><td>0, 15</td></tr>
+    <tr><td>錯誤數據（Erroneous）</td><td>超出有效範圍的數值</td><td>−1, 16, 100</td></tr>
+  </table>
+  <p>邊界數據是正常數據範圍與錯誤數據範圍的分界值，測試這些極端值可確保算法在邊緣情況下仍然正確。</p>
+
+  <h3>程式追蹤（Program Trace）</h3>
+  <p>透過 IDE 的除錯模式逐步執行程式碼並監察變量值，找出錯漏。常用方法有三：使用空運行及追蹤表；使用 IDE 的單步執行（Step Through）；在關鍵位置插入 <code>print()</code> 輸出變量值（稱為迴聲測試 Echo Test）。</p>
+<pre><code>marks = [98, 79, 56, 68, 77, 93]
+total_mark = 0
+for i in range(0, len(marks)):
+    total_mark = total_mark + marks[i]
+print("Debug - total_mark:", total_mark)    # 除錯輸出
+avg_mark = total_mark / len(marks)
+print("Debug - avg_mark:", avg_mark)        # 除錯輸出
+if avg_mark >= 50:
+    print("Pass")
+else:
+    print("Fail")</code></pre>
+
+  <h3>斷點（Breakpoint）</h3>
+  <div class="callout">
+    <span class="label">定義</span>
+    斷點（Breakpoint）是程式暫停執行的位置。程式被暫停時，可透過 IDE 檢視當刻變量的數值，從而判斷錯誤位置。
+  </div>
+  <p>在 Thonny 中使用斷點：雙擊行號右邊的空間出現紅點即為斷點；點擊 Debug 啟動除錯模式；程式在斷點處暫停，右側顯示所有變量及其值；點擊 Continue 繼續至下一個斷點。斷點常設於條件語句的分支前、循環體前後、子程式調用前後。若程式在斷點處被暫停，代表該分支會被執行；若沒有停止，代表條件不成立。</p>
+
+  <h3>標記（Flag）</h3>
+  <p>標記（旗標）是用於監視程式狀態的布爾變量，常用於搜尋算法中記錄「是否已找到目標」：</p>
+<pre><code>target = 80
+found = False    # 旗標初始化
+for i in range(0, len(marks)):
+    if marks[i] == target:
+        found = True    # 找到目標，舉起旗標
+if found:
+    print("Found!")
+else:
+    print("Not found")</code></pre>
+
+  <h3>子程式存根（Stub）</h3>
+  <div class="callout">
+    <span class="label">定義</span>
+    子程式存根（Stub）是以短小、簡單、臨時的程式碼取代子程式的本體，令主程式在子程式尚未完成時也能運行。
+  </div>
+<pre><code>def calculateBMI():
+    return 21.5    # 有傳回值的存根（臨時固定值）
+
+def printReport():
+    print()        # 沒有傳回值的存根</code></pre>
+  <p>存根的用途：讓主程式在子程式未完成時也能運行；縮窄除錯範圍，逐個子程式測試。</p>
+
+  <h2>3. 數字誤差比較</h2>
+  <p>以 e = 2.718281828459045 為例，儲存至 2 個小數位：</p>
+  <table>
+    <tr><th>方法</th><th>實際儲存數值</th><th>誤差</th></tr>
+    <tr><td>四捨五入</td><td>2.72</td><td>0.001718…</td></tr>
+    <tr><td>上捨</td><td>2.72</td><td>0.001718…</td></tr>
+    <tr><td>下捨</td><td>2.71</td><td>0.008281…</td></tr>
+    <tr><td>截尾</td><td>2.71</td><td>0.008281…</td></tr>
+  </table>
+  <p>由此可見捨入誤差（四捨五入／上捨／下捨）≤ 截尾誤差，因此浮點數通常預設使用四捨五入。</p>
+
+  <h2>關鍵詞</h2>
+  <p class="keywords">
+    <a href="../reference/glossary-選C.html#overflow">溢出錯誤</a>
+    <a href="../reference/glossary-選C.html#truncation-error">截尾誤差</a>
+    <a href="../reference/glossary-選C.html#rounding-error">捨入誤差</a>
+    <a href="../reference/glossary-選C.html#syntax-error">語法錯誤</a>
+    <a href="../reference/glossary-選C.html#logic-error">邏輯錯誤</a>
+    <a href="../reference/glossary-選C.html#runtime-error">運行時錯誤</a>
+    <a href="../reference/glossary-選C.html#test-data">測試數據</a>
+    <a href="../reference/glossary-選C.html#breakpoint">斷點</a>
+    <a href="../reference/glossary-選C.html#flag">標記</a>
+    <a href="../reference/glossary-選C.html#stub">子程式存根</a>
+  </p>
+
+  <section class="quiz">
+    <h2>🧠 即時測驗</h2>
+
+    <div class="q">
+      <div class="stem">程式因「除以零」而意外終止，屬於哪類錯誤？</div>
+      <button class="opt" data-correct="false">語法錯誤（Syntax）</button>
+      <button class="opt" data-correct="false">邏輯錯誤（Logic）</button>
+      <button class="opt" data-correct="true">運行時錯誤（Run-time）</button>
+      <button class="opt" data-correct="false">截尾錯誤（Truncation）</button>
+      <div class="explain">除以零屬運行時錯誤，程式執行中遇到問題而終止；語法錯誤在編譯前已被偵測。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">關於截尾誤差與捨入誤差，哪項陳述正確？</div>
+      <button class="opt" data-correct="false">捨入誤差永遠大於截尾誤差</button>
+      <button class="opt" data-correct="true">捨入誤差不大於截尾誤差</button>
+      <button class="opt" data-correct="false">兩者對任何數值都相等</button>
+      <button class="opt" data-correct="false">截尾會作四捨五入處理</button>
+      <div class="explain">捨入誤差 ≤ 截尾誤差；截尾是直接去掉多餘數位，不作四捨五入。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">有效範圍為 0 至 15，下列哪一組屬於「邊界數據」？</div>
+      <button class="opt" data-correct="false">數值 5 和 8 兩個</button>
+      <button class="opt" data-correct="true">數值 0 和 15 兩個</button>
+      <button class="opt" data-correct="false">數值 −1 和 16 兩</button>
+      <button class="opt" data-correct="false">數值 7 和 100 兩個</button>
+      <div class="explain">邊界數據是有效範圍的邊界值，即 0 和 15；−1、16 是錯誤數據。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">「子程式存根（Stub）」的主要用途是甚麼？</div>
+      <button class="opt" data-correct="false">永久取代整個主程式邏輯</button>
+      <button class="opt" data-correct="true">讓未完成子程式也能測試</button>
+      <button class="opt" data-correct="false">把浮點數轉換成整數值</button>
+      <button class="opt" data-correct="false">自動修正所有語法錯誤</button>
+      <div class="explain">存根以臨時程式碼取代未完成的子程式本體，讓主程式運行並縮窄除錯範圍。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">在 Thonny 設置「斷點」的主要目的是？</div>
+      <button class="opt" data-correct="false">加快程式整體執行速度</button>
+      <button class="opt" data-correct="true">暫停以檢視當刻變量值</button>
+      <button class="opt" data-correct="false">自動刪除多餘的程式碼</button>
+      <button class="opt" data-correct="false">將程式碼編譯成機器碼</button>
+      <div class="explain">斷點使程式在指定位置暫停，方便檢視當刻變量值以定位錯誤。</div>
+    </div>
+  </section>
+
+  <h2>延伸閱讀</h2>
+  <p class="muted">
+    原文細節可閱讀教科書：《明德資訊及通訊科技 — 算法與程式編寫（選修部分 C）》第 2 章；
+    備考重點可參考 ICT Vault 的 <em>選修C2_程式測試和除錯</em>，可與必修部分 <em>D6 程式測試和除錯</em> 互相對照。
+  </p>
+
+  <nav class="nav">
+    <a href="./0029-xc1-算法設計及Python基本知識.html">← 選C1 算法設計及Python基本知識</a>
+    <a href="../index.html">課程目錄</a>
+    <a href="./0031-xc3-進階控制結構.html">選C3 進階控制結構 →</a>
+  </nav>
+
+  <div class="ask">💬 有不明白？可以叫「<strong>自學課程agent</strong>」幫你再講深入一點或出多一些練習。</div>
+
+</main>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

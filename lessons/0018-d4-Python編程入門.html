@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python 編程入門｜ICT 自學課程</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main class="wrap">
+
+  <div class="crumb">ICT 自學課程 · 單元 D 計算思維與程式編寫 · 第 18 / 36 課</div>
+  <h1>D4　Python 編程入門</h1>
+
+  <div class="goals">
+    <div class="label">📌 學習重點</div>
+    <ul>
+      <li>認識整合開發環境（IDE，如 Thonny），並懂得把偽代碼翻譯成 Python。</li>
+      <li>掌握 Python 變量、四種數據類型、類型轉換（Type Casting）及運算符。</li>
+      <li>熟記輸入輸出語句，明白 input() 永遠傳回字串、Python 除法結果必為浮點數。</li>
+      <li>掌握 if／elif／else 選擇結構及縮排規則。</li>
+      <li>掌握 for 循環（配合 range()）與 while 循環，並懂得模擬後測循環。</li>
+    </ul>
+  </div>
+
+  <h2>1. 程式開發與 IDE</h2>
+  <p><strong>整合開發環境</strong>（Integrated Development Environment，IDE）是附有程式碼編輯器及各種編程功能的應用程式，例如 <strong>Thonny</strong>。Thonny 會用紫色顯示關鍵字，遇到語法錯誤時亦會用不同顏色提示，方便初學者編寫和檢查程式。</p>
+
+  <h3>由偽代碼到 Python</h3>
+  <table>
+    <tr><th>功能</th><th>偽代碼</th><th>Python</th></tr>
+    <tr><td>輸出</td><td>輸出 "Hello"</td><td><code>print("Hello")</code></td></tr>
+    <tr><td>輸入</td><td>輸入 length</td><td><code>length = input()</code></td></tr>
+    <tr><td>賦值</td><td>bmi ← weight/(height²)</td><td><code>bmi = weight/(height**2)</code></td></tr>
+  </table>
+  <p>最簡單的 Python 程式：</p>
+  <pre><code>print("Hello World!")</code></pre>
+
+  <h2>2. 變量與數據類型</h2>
+  <p>Python 會自動為變量標籤類型，毋須事先宣告。四種常見數據類型如下：</p>
+  <table>
+    <tr><th>數據類型</th><th>Python</th><th>例子</th></tr>
+    <tr><td>整數</td><td><code>int</code></td><td>288, -101</td></tr>
+    <tr><td>浮點數</td><td><code>float</code></td><td>56.5, -30.0</td></tr>
+    <tr><td>布爾</td><td><code>bool</code></td><td>True, False</td></tr>
+    <tr><td>字串</td><td><code>str</code></td><td>"abc", "123"</td></tr>
+  </table>
+  <pre><code>length = 12          # int
+length = 12.0        # float
+length = "twelve"    # str
+print(type(length))  # &lt;class 'str'&gt;</code></pre>
+
+  <h3>類型轉換（Type Casting）</h3>
+  <pre><code>length = "12"
+length = int(length)    # str → int，得 12
+
+length = "12.5"
+length = float(length)  # str → float，得 12.5
+
+num = 42
+num = str(num)          # int → str，得 "42"
+
+length = 12.9
+length = int(length)    # float → int，得 12（向下截斷，不是四捨五入）</code></pre>
+  <div class="callout">
+    <span class="label">常見錯誤</span>
+    <code>int("12.1")</code> 會出錯！含小數的字串不能直接轉整數，須先 <code>float()</code> 再 <code>int()</code>。<code>int("abc")</code> 同樣出錯，非數字字串不能轉換。
+  </div>
+
+  <h2>3. 運算符</h2>
+  <table>
+    <tr><th>運算</th><th>偽代碼</th><th>Python</th><th>例子</th><th>結果</th></tr>
+    <tr><td>加法</td><td>+</td><td><code>+</code></td><td>1 + 2</td><td>3</td></tr>
+    <tr><td>減法</td><td>-</td><td><code>-</code></td><td>5 - 2</td><td>3</td></tr>
+    <tr><td>乘法</td><td>×</td><td><code>*</code></td><td>2 * 3</td><td>6</td></tr>
+    <tr><td>除法</td><td>÷</td><td><code>/</code></td><td>10 / 3</td><td>3.333…</td></tr>
+    <tr><td>整數除法</td><td>DIV</td><td><code>//</code></td><td>10 // 3</td><td>3（商數）</td></tr>
+    <tr><td>取餘數</td><td>MOD</td><td><code>%</code></td><td>10 % 3</td><td>1（餘數）</td></tr>
+    <tr><td>指數</td><td>^</td><td><code>**</code></td><td>2 ** 3</td><td>8</td></tr>
+  </table>
+  <div class="callout">
+    <span class="label">必記</span>
+    Python 的 <code>/</code> 除法結果<strong>必定是浮點數</strong>，即使整除也是（<code>6 / 2</code> 得 3.0，不是 3）。
+  </div>
+  <p><strong>複合賦值運算符</strong>是常用的縮寫寫法：</p>
+  <pre><code>y += 2    # 等同 y = y + 2
+y -= 3    # 等同 y = y - 3
+y *= 4    # 等同 y = y * 4
+y /= 5    # 等同 y = y / 5</code></pre>
+
+  <h2>4. 輸入及輸出語句</h2>
+  <p><strong>輸出（print）</strong>可顯示字串或變量，多個項目以逗號分隔時會自動加空格：</p>
+  <pre><code>print("Text")              # 輸出字串
+name = "David"
+print(name)                # 輸出變量
+print("Hi", name)          # Hi David（自動加空格）
+print("Hi", end="")        # 不換行
+print("Say \"hello\"")     # 用 \ 輸出引號</code></pre>
+  <p><strong>輸入（input）</strong>會等候用戶輸入：</p>
+  <pre><code>length = input()                # 結果是 str 類型
+length = int(input())           # 輸入並轉為整數
+weight = float(input("Enter weight: "))  # 帶提示語輸入</code></pre>
+  <div class="callout">
+    <span class="label">必記</span>
+    <code>input()</code> 永遠傳回<strong>字串</strong>（str），必須手動轉換類型才能進行數學運算。例如 <code>a = input()</code>、<code>b = input()</code> 後 <code>print(a + b)</code> 會得到字串拼接「53」而非數字 8。
+  </div>
+
+  <h3>常用函數</h3>
+  <pre><code>abs(-10)         # 10（絕對值）
+round(10/3, 2)   # 3.33（四捨五入至 2 位小數）
+len("Hello")     # 5（字串長度）
+type(x)          # 傳回數據類型
+
+import math
+math.sqrt(16)    # 4.0（平方根）
+math.pi          # 3.14159…（圓周率常數）
+
+import random
+random.randint(1, 10)   # 1 至 10 之間的隨機整數（包含兩端）</code></pre>
+
+  <h3>完整例子：BMI 計算器</h3>
+  <pre><code>print("This is a BMI Calculator!")
+height = float(input("Please enter your height in meters: "))
+weight = float(input("Please enter your weight in kg: "))
+bmi = weight / (height ** 2)
+print("Your BMI is", bmi)</code></pre>
+
+  <h2>5. 選擇結構（Selection）</h2>
+  <p>關係運算符對照如下，注意 <code>==</code> 與 <code>=</code> 截然不同：</p>
+  <table>
+    <tr><th>偽代碼</th><th>Python</th><th>意義</th></tr>
+    <tr><td>=</td><td><code>==</code></td><td>等於（判斷）</td></tr>
+    <tr><td>!= 或 &lt;&gt;</td><td><code>!=</code></td><td>不等於</td></tr>
+    <tr><td>&lt;</td><td><code>&lt;</code></td><td>小於</td></tr>
+    <tr><td>&gt;</td><td><code>&gt;</code></td><td>大於</td></tr>
+  </table>
+  <div class="callout">
+    <span class="label">必記</span>
+    <code>==</code> 是關係運算符，判斷兩者是否相等（傳回 True／False）；<code>=</code> 是賦值運算符，把右邊的值放入左邊的變量。寫成 <code>if mark = 100:</code> 是語法錯誤。
+  </div>
+
+  <p><strong>if…else（對分選擇）</strong>：</p>
+  <pre><code>mark = 70
+if mark >= 50:
+    grade = "Pass"
+else:
+    grade = "Fail"
+print(grade)</code></pre>
+  <p><strong>if…elif…else（多向選擇）</strong>：</p>
+  <pre><code>mark = 70
+if mark >= 85:
+    grade = "A"
+elif mark >= 50:
+    grade = "B"
+else:
+    grade = "F"
+print(grade)</code></pre>
+  <div class="callout">
+    <span class="label">縮排規則</span>
+    每個分支前需要一個<strong>冒號</strong>（:）；分支內的語句必須<strong>縮排</strong>（用 Tab 或 4 個空格）；<code>else</code> 必須與相應的 <code>if</code> 對齊。在 Python 中縮排是強制語法。
+  </div>
+  <p><strong>布爾運算符</strong>用 <code>and</code>、<code>or</code>、<code>not</code>：</p>
+  <pre><code>if mark >= 0 and mark <= 100:
+    print("Valid")
+if mark < 0 or mark > 100:
+    print("Invalid")
+if not (mark >= 50):
+    print("Fail")</code></pre>
+
+  <h2>6. 迭代（Iteration）</h2>
+
+  <h3>for 循環與 range()</h3>
+  <p>for 循環適用於已知重複次數的情況，常配合 <code>range()</code> 函數產生數列。</p>
+  <table>
+    <tr><th>range() 用法</th><th>產生的數列</th></tr>
+    <tr><td><code>range(4)</code></td><td>0, 1, 2, 3</td></tr>
+    <tr><td><code>range(2, 5)</code></td><td>2, 3, 4</td></tr>
+    <tr><td><code>range(1, 6)</code></td><td>1, 2, 3, 4, 5（不含 6）</td></tr>
+    <tr><td><code>range(2, 10, 3)</code></td><td>2, 5, 8</td></tr>
+    <tr><td><code>range(5, 0, -1)</code></td><td>5, 4, 3, 2, 1</td></tr>
+  </table>
+  <div class="callout">
+    <span class="label">必記</span>
+    <code>range()</code> <strong>不包含</strong>最終值。偽代碼「設 i 由 1 至 5」對應 Python 的 <code>range(1, 5+1)</code> 即 <code>range(1, 6)</code>。
+  </div>
+  <pre><code>for i in range(1, 6):
+    print(3 * i)
+# 輸出：3 6 9 12 15</code></pre>
+  <p>計算階乘 n!：</p>
+  <pre><code>n = int(input())
+factorial = 1
+for i in range(1, n+1):
+    factorial = factorial * i
+print(factorial)</code></pre>
+
+  <h3>while 循環</h3>
+  <p>while 循環適用於未知重複次數，只要條件成立便繼續。</p>
+  <pre><code>num = 17
+while num < 100:
+    print(num)
+    num = num + 17
+# 輸出：17 34 51 68 85</code></pre>
+
+  <h3>後測循環的模擬</h3>
+  <p>Python <strong>沒有</strong> do-while 語法，但可以用 while 模擬「先執行、再判斷」的後測循環：</p>
+  <pre><code>num = float(input())
+while num <= 0:
+    num = float(input())</code></pre>
+
+  <h3>偽代碼對照表（摘要）</h3>
+  <table>
+    <tr><th>偽代碼</th><th>Python</th></tr>
+    <tr><td>如果 條件 則</td><td><code>if 條件:</code></td></tr>
+    <tr><td>否則如果 條件 則</td><td><code>elif 條件:</code></td></tr>
+    <tr><td>否則</td><td><code>else:</code></td></tr>
+    <tr><td>當 條件</td><td><code>while 條件:</code></td></tr>
+    <tr><td>設 i 由 1 至 N</td><td><code>for i in range(1, N+1):</code></td></tr>
+    <tr><td>A AND B</td><td><code>A and B</code></td></tr>
+  </table>
+
+  <h2>關鍵詞</h2>
+  <p class="keywords">
+    <a href="../reference/glossary-D.html#ide">整合開發環境</a>
+    <a href="../reference/glossary-D.html#python">Python</a>
+    <a href="../reference/glossary-D.html#type-casting">類型轉換</a>
+    <a href="../reference/glossary-D.html#input-function">input()</a>
+    <a href="../reference/glossary-D.html#range">range()</a>
+    <a href="../reference/glossary-D.html#integer-division">整數除法</a>
+    <a href="../reference/glossary-D.html#modulus">模數</a>
+    <a href="../reference/glossary-D.html#equality-operator">相等運算符</a>
+  </p>
+
+  <section class="quiz">
+    <h2>🧠 即時測驗</h2>
+
+    <div class="q">
+      <div class="stem">Python 的 input() 函數傳回的數據類型一定是？</div>
+      <button class="opt" data-correct="false">必定是整數類型</button>
+      <button class="opt" data-correct="true">必定是字串類型</button>
+      <button class="opt" data-correct="false">必定是浮點數型</button>
+      <button class="opt" data-correct="false">視乎用戶輸入定</button>
+      <div class="explain">input() 永遠傳回字串（str），要做數學運算前須以 int() 或 float() 轉換類型。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">在 Python 中，10 / 3 的運算結果類型是？</div>
+      <button class="opt" data-correct="false">必定是整數類型</button>
+      <button class="opt" data-correct="true">必定是浮點數型</button>
+      <button class="opt" data-correct="false">必定是字串類型</button>
+      <button class="opt" data-correct="false">必定是布爾類型</button>
+      <div class="explain">Python 的 / 除法結果必定是浮點數，即使整除如 6/2 也會得到 3.0。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">range(1, 6) 會產生哪一個數列？</div>
+      <button class="opt" data-correct="true">1, 2, 3, 4, 5 五個</button>
+      <button class="opt" data-correct="false">1, 2, 3, 4, 5, 6 六個</button>
+      <button class="opt" data-correct="false">0, 1, 2, 3, 4, 5 六個</button>
+      <button class="opt" data-correct="false">2, 3, 4, 5, 6 共五個</button>
+      <div class="explain">range() 不包含最終值，所以 range(1, 6) 產生 1,2,3,4,5，並不包含 6。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">判斷兩個變量是否相等，應使用哪個運算符？</div>
+      <button class="opt" data-correct="false">使用單個的 =</button>
+      <button class="opt" data-correct="true">使用雙個的 ==</button>
+      <button class="opt" data-correct="false">使用箭咀的 ←</button>
+      <button class="opt" data-correct="false">使用感歎的 !=</button>
+      <div class="explain">== 是判斷相等的關係運算符；= 是賦值運算符。寫成 if x = 5: 會造成語法錯誤。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">int("12.1") 在 Python 中會出現甚麼情況？</div>
+      <button class="opt" data-correct="false">順利得出整數 12</button>
+      <button class="opt" data-correct="true">出錯不能直接轉換</button>
+      <button class="opt" data-correct="false">四捨五入成整數</button>
+      <button class="opt" data-correct="false">自動轉成浮點數</button>
+      <div class="explain">含小數的字串不能直接用 int() 轉換，須先 float("12.1") 再 int()，否則出錯。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">已知要重複固定的次數，最適合使用哪一種循環？</div>
+      <button class="opt" data-correct="true">使用 for 的循環</button>
+      <button class="opt" data-correct="false">使用 while 循環</button>
+      <button class="opt" data-correct="false">使用後測的循環</button>
+      <button class="opt" data-correct="false">完全不用任循環</button>
+      <div class="explain">for 循環配合 range() 適用於已知固定次數；while 循環適用於未知次數的情況。</div>
+    </div>
+
+  </section>
+
+  <h2>延伸閱讀</h2>
+  <p class="muted">
+    原文細節可閱讀教科書：《明德資訊及通訊科技 — 計算思維與程式編寫（必修部分 D2）》第 4 章；
+    備考重點可參考 ICT Vault 的 <em>D4_Python編程入門</em> 源頁。
+  </p>
+
+  <nav class="nav">
+    <a href="./0017-d3-算法設計二.html">← 上一課：D3 算法設計二</a>
+    <a href="../index.html">課程目錄</a>
+    <a href="./0019-d5-Python綜合解難.html">下一課：D5 Python 綜合解難 →</a>
+  </nav>
+
+  <div class="ask">💬 有不明白？可以叫「<strong>自學課程agent</strong>」幫你再講深入一點或出多些練習。</div>
+
+</main>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

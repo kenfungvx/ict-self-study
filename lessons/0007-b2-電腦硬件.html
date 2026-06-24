@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>電腦硬件｜ICT 自學課程</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main class="wrap">
+
+  <div class="crumb">ICT 自學課程 · 單元 B 電腦系統基礎 · 第 7 / 36 課</div>
+  <h1>B2　電腦硬件</h1>
+
+  <div class="goals">
+    <div class="label">📌 學習重點</div>
+    <ul>
+      <li>認識主機的主要部件：主機板、處理器（CPU 與 GPU）、儲存設備、電源供應器及匯流排。</li>
+      <li>掌握 CPU 的內部結構（ALU、CU、各種寄存器、快取記憶體）及機器周期的七個步驟。</li>
+      <li>理解 CPU 規格（時鐘頻率、核心數目、字長）的意義及常見誤解。</li>
+      <li>分清主記憶體 RAM 與 ROM 的分別，以及各種輔助儲存器的容量、速度與耐用度。</li>
+      <li>掌握記憶體階層（由快至慢），並能比較桌上、手提及平板電腦。</li>
+    </ul>
+  </div>
+
+  <h2>主機（System Unit）</h2>
+  <p><strong>主機（System Unit）</strong>內含電腦系統的主要部件，包括主機板、處理器、儲存設備（主記憶體與輔助儲存器）、界面卡及電源供應器。連接到主機外部的設備（通常是輸入或輸出設備）稱為<strong>周邊設備</strong>。</p>
+  <table>
+    <tr><th>部件</th><th>功能</th></tr>
+    <tr><td>主機板（Motherboard）</td><td>連接電腦各部件的平台</td></tr>
+    <tr><td>處理器（Processor）</td><td>處理數據和指令，控制電腦系統的運作</td></tr>
+    <tr><td>主記憶體</td><td>RAM 暫存數據供處理；ROM 儲存韌體（啟動指令）</td></tr>
+    <tr><td>輔助儲存器</td><td>儲存數據供日後使用</td></tr>
+    <tr><td>電源供應器（PSU）</td><td>提供電力使電腦運作</td></tr>
+  </table>
+
+  <h3>A　主機板（Motherboard）</h3>
+  <p><strong>主機板</strong>是設有插槽和連接埠的電路板，可供連接各種電子部件或周邊設備。</p>
+  <table>
+    <tr><th>插槽或連接埠</th><th>所連接部件</th></tr>
+    <tr><td>SATA 插槽</td><td>輔助儲存設備（硬碟、SSD）</td></tr>
+    <tr><td>PCIe 插槽</td><td>圖形卡、聲效卡、網絡界面卡（NIC）</td></tr>
+    <tr><td>USB 連接埠</td><td>滑鼠、鍵盤、USB 快閃記憶體</td></tr>
+    <tr><td>VGA／HDMI 連接埠</td><td>顯示器、投影機</td></tr>
+    <tr><td>M.2 埠</td><td>輔助儲存器及圖形卡等</td></tr>
+  </table>
+  <p>現時主機板有時會集合不同界面（網絡、圖形、聲效），用以取代較昂貴的外部界面卡，從而<strong>減低建立電腦系統的成本</strong>。</p>
+
+  <h3>B　處理器（CPU 與 GPU）</h3>
+  <p><strong>CPU（中央處理器，Central Processing Unit）</strong>是電腦的「大腦」，內有大批晶片以處理數據與指令，控制電腦的大部分作業。由於運作時產生大量熱力，CPU 一般設有散熱風扇或散熱片。</p>
+  <p><strong>GPU（圖形處理器，Graphics Processing Unit）</strong>則專門負責產生圖像，擁有更多核心，多工作業能力較強。</p>
+  <table>
+    <tr><th>屬性</th><th>CPU</th><th>GPU</th></tr>
+    <tr><td>主要功能</td><td>處理不同種類的工作</td><td>專門負責產生圖像</td></tr>
+    <tr><td>核心數目</td><td>較少</td><td>更多</td></tr>
+    <tr><td>多工能力</td><td>較弱</td><td>較強</td></tr>
+  </table>
+  <p>一塊<strong>圖形卡（Graphics Card）</strong>包括 GPU、只用於圖像處理的 RAM，以及把訊號輸出至顯示器的數碼模擬轉換器。圖形卡與 iGPU（集成圖形處理器）的選擇：</p>
+  <table>
+    <tr><th>種類</th><th>優點</th><th>適合</th></tr>
+    <tr><td>圖形卡（獨立）</td><td>圖形處理能力較高</td><td>電腦輔助設計、剪輯影片、電腦遊戲</td></tr>
+    <tr><td>iGPU（集成）</td><td>成本較低、消耗較少能源</td><td>一般文書處理</td></tr>
+  </table>
+
+  <h3>C　電源供應器（PSU）</h3>
+  <p><strong>PSU（Power Supply Unit）</strong>把高壓交流電（AC）轉換成低壓直流電（DC），為電腦提供運作所需的電力，功率以瓦特（W）量度。CPU 與 GPU 一般是主機中消耗最多電力的部件，所以組裝電腦前應評估各部件的耗電量，選擇合適功率的 PSU。</p>
+
+  <h3>D　匯流排（Bus）</h3>
+  <p><strong>匯流排（Bus）</strong>是電腦系統用來傳輸數據和控制訊號、連接各部件的通道。<strong>系統匯流排（System Bus）</strong>在處理器與不同部件之間傳輸數據和控制訊號，其<strong>匯流排寬度</strong>（每次可傳輸的數據量）通常與 CPU 字長相同。系統匯流排分為三種：</p>
+  <table>
+    <tr><th>種類</th><th>傳輸的物件</th><th>方向</th></tr>
+    <tr><td>控制匯流排（Control Bus）</td><td>控制訊號</td><td><strong>單向</strong>（處理器 → 各部件）</td></tr>
+    <tr><td>位址匯流排（Address Bus）</td><td>記憶體位址</td><td><strong>單向</strong>（處理器 → 各部件）</td></tr>
+    <tr><td>數據匯流排（Data Bus）</td><td>數據或指令</td><td><strong>雙向</strong>（處理器 ↔ 各部件）</td></tr>
+  </table>
+  <div class="callout">
+    <span class="label">必記</span>
+    <strong>數據匯流排是雙向的；控制匯流排和位址匯流排是單向的。</strong>這是非常常考的分辨點。
+  </div>
+  <p>此外還有其他匯流排：<strong>SATA bus</strong>連接輔助儲存設備（硬碟、SSD、光碟機）；<strong>PCIe bus</strong>連接圖形卡、聲效卡、網絡界面卡，數據傳輸速度快；<strong>USB（通用串列匯流排）</strong>連接外部設備（鍵盤、滑鼠、打印機等），支援<strong>熱插拔</strong>。USB 標準可用顏色分辨：USB 1.0 為白色、USB 2.0 為黑色、USB 3.0 為藍色。</p>
+
+  <h2>中央處理器（CPU）的內部結構</h2>
+  <p>CPU 包含兩個主要部件——<strong>控制部件（CU）</strong>和<strong>算術及邏輯運算部件（ALU）</strong>——以及各種<strong>寄存器（Registers）</strong>。</p>
+  <h3>A　算術及邏輯運算部件（ALU）</h3>
+  <p>ALU 負責進行<strong>算術運算</strong>（加、減、乘、除）和<strong>邏輯運算</strong>（比較 =、≠、&lt;、&gt;，以及 AND、OR、NOT）。運算結果會由數據匯流排傳輸至<strong>累加器</strong>寄存器。</p>
+  <h3>B　控制部件（CU）</h3>
+  <p>CU 負責控制 ALU 及其他設備對指令的回應，並控制 CPU、其他部件和設備之間的數據流動。</p>
+  <h3>C　寄存器（Registers）</h3>
+  <p><strong>寄存器</strong>是 CPU 可快速存取的記憶體，儲存容量通常為 32 或 64 位元。</p>
+  <table>
+    <tr><th>寄存器</th><th>縮寫</th><th>功能</th></tr>
+    <tr><td>現行指令寄存器</td><td>CIR</td><td>儲存 CPU 目前執行的指令</td></tr>
+    <tr><td>程式計數器</td><td>PC</td><td>儲存下一個要執行的指令的位址；提取後自動更新</td></tr>
+    <tr><td>記憶體位址寄存器</td><td>MAR</td><td>儲存須讀取或寫入數據的記憶體位置；由位址匯流排連接至主記憶體</td></tr>
+    <tr><td>記憶體數據寄存器</td><td>MDR</td><td>儲存將於 MAR 所存位址讀取或寫入的數據；由數據匯流排連接</td></tr>
+    <tr><td>累加器</td><td>ACC</td><td>儲存來自 ALU 的算術運算結果</td></tr>
+  </table>
+  <h3>D　快取記憶體（Cache Memory）</h3>
+  <p><strong>快取記憶體（Cache Memory）</strong>位於 CPU 內，是存取速度比 RAM 更快的易失性記憶體，用作暫存「預計會最頻密存取」的數據或指令，藉此提高效率。</p>
+
+  <h2>機器周期（Machine Cycle）</h2>
+  <p><strong>機器周期（Machine Cycle，又稱指令周期）</strong>基於馮紐曼架構，包含四個階段：<strong>提取（Fetch）、譯碼（Decode）、執行（Execute）、儲存（Store）</strong>。更詳細地，可拆成七個步驟：</p>
+  <table>
+    <tr><th>步驟</th><th>階段</th><th>描述</th></tr>
+    <tr><td>1</td><td>提取</td><td>PC 儲存的記憶體位址提取至 MAR</td></tr>
+    <tr><td>2</td><td>提取</td><td>PC 更新至再下一個指令的位址</td></tr>
+    <tr><td>3</td><td>提取</td><td>MAR 儲存的位址經<strong>位址匯流排</strong>傳輸至主記憶體</td></tr>
+    <tr><td>4</td><td>提取</td><td>指令／數據經<strong>數據匯流排</strong>由主記憶體傳輸至 MDR</td></tr>
+    <tr><td>5</td><td>提取</td><td>MDR 儲存的指令／數據複製至 CIR</td></tr>
+    <tr><td>6</td><td>譯碼和執行</td><td>CIR 儲存的指令由 <strong>CU 譯碼</strong>，然後由 <strong>ALU 執行</strong></td></tr>
+    <tr><td>7</td><td>儲存</td><td>處理結果儲存於<strong>累加器</strong></td></tr>
+  </table>
+  <div class="callout">
+    <span class="label">必記</span>
+    機器周期四階段次序：<strong>提取 → 譯碼 → 執行 → 儲存</strong>。提取靠 PC、MAR、MDR、CIR 互相配合；譯碼由 CU 負責，執行由 ALU 負責，結果存入累加器。
+  </div>
+
+  <h2>CPU 規格</h2>
+  <h3>時鐘頻率（Clock Rate）</h3>
+  <p><strong>時鐘頻率</strong>是 CPU 在一秒內進行的時鐘周期數目，以<strong>赫茲（Hz）</strong>為單位：1 kHz＝10³ 次／秒、1 MHz＝10⁶ 次／秒、1 GHz＝10⁹ 次／秒。</p>
+  <h3>核心數目（Cores）</h3>
+  <p><strong>核心（Core）</strong>是 CPU 內的處理器單元，決定可同時執行的程序數目。核心愈多，多工作業能力愈強。</p>
+  <h3>字長（Word Length）</h3>
+  <p><strong>字長（Word Length）</strong>是 CPU 每次處理的位元數目，現時電腦一般為 32 位元或 64 位元。64 位元處理器勝於 32 位元之處，在於可定址更多記憶體及處理更複雜的功能。</p>
+  <div class="callout">
+    <span class="label">常見錯誤</span>
+    時鐘頻率、核心數目、字長與電腦整體表現<strong>都不是直接成比例</strong>。例如若 RAM 和硬碟遠慢於 CPU，CPU 會因欠缺數據而無法加速；64 位元處理器的效率<strong>並非</strong>32 位元的兩倍。
+  </div>
+
+  <h2>儲存設備</h2>
+  <h3>A　主記憶體：RAM 與 ROM</h3>
+  <p><strong>RAM（隨機存取記憶體，Random Access Memory）</strong>是易失性記憶體，數據在關機時消失，用來暫存數據供 CPU 處理。RAM 的儲存容量和數據存取速度，很大程度影響 CPU 的表現；其存取速度低於 CPU 快取，但高於其他輔助儲存設備。常見版本有 DDR3、DDR4、DDR5 SDRAM（形狀不同，須與主機板匹配）。</p>
+  <p><strong>ROM（唯讀記憶體，Read-Only Memory）</strong>是非易失性記憶體，數據在關機後仍會保存，通常不可重寫，用來儲存<strong>韌體（BIOS）</strong>。<strong>BIOS（Basic Input/Output System）</strong>就是儲存於 ROM 中、啟動電腦所需的一組指令。ROM 按可重寫性又分 PROM（編程後不能重寫）、EPROM（可藉紫外光刪去內容）、EEPROM（可藉電力刪去內容）。</p>
+  <table>
+    <tr><th>屬性</th><th>RAM</th><th>ROM</th></tr>
+    <tr><td>易失性</td><td><strong>易失</strong>（關機後數據消失）</td><td><strong>非易失</strong>（關機後保存）</td></tr>
+    <tr><td>可重寫性</td><td>可以高速重寫</td><td>通常不可重寫</td></tr>
+    <tr><td>用途</td><td>暫存數據供 CPU 處理</td><td>儲存韌體（BIOS）以啟動電腦</td></tr>
+  </table>
+  <div class="callout">
+    <span class="label">必記</span>
+    <strong>RAM 易失、可重寫、暫存處理數據；ROM 非易失、通常不可重寫、儲存 BIOS。</strong>因為 ROM 通常不可重寫，所以一般數據不能改為儲存在 ROM。
+  </div>
+
+  <h3>B　輔助儲存器（Secondary Storage）</h3>
+  <p>所有<strong>輔助儲存器</strong>都是<strong>非易失性</strong>的，用於儲存數據供日後使用。存取方法有兩種：</p>
+  <table>
+    <tr><th>存取方法</th><th>特點</th><th>設備例子</th></tr>
+    <tr><td>順序存取（Sequential Access）</td><td>必須按順序搜尋；速度不穩定且較低</td><td>磁帶</td></tr>
+    <tr><td>直接存取（Direct Access）</td><td>可直接存取任何位址；速度穩定且較高</td><td>硬碟、SSD、光碟</td></tr>
+  </table>
+  <div class="callout">
+    <span class="label">常見錯誤</span>
+    使用直接存取的設備<strong>亦可</strong>使用順序存取（例如硬碟可順序讀取）；但使用順序存取的設備<strong>不可</strong>使用直接存取（例如磁帶只能順序存取）。
+  </div>
+  <p>各類輔助儲存器的全面比較（必考）：</p>
+  <table>
+    <tr><th>屬性</th><th>磁帶</th><th>硬碟（HDD）</th><th>固態硬碟（SSD）</th><th>光碟</th></tr>
+    <tr><td>儲存媒介</td><td>磁</td><td>磁</td><td>快閃記憶體</td><td>光</td></tr>
+    <tr><td>儲存容量</td><td>最大</td><td>大</td><td>中</td><td>小</td></tr>
+    <tr><td>每容量價格</td><td>低</td><td>低</td><td>高</td><td>低至中</td></tr>
+    <tr><td>存取方法</td><td>順序存取</td><td>直接存取</td><td>直接存取</td><td>直接存取</td></tr>
+    <tr><td>存取速度</td><td>不穩定、最低</td><td>中</td><td>高</td><td>中</td></tr>
+    <tr><td>耐用度</td><td>潮濕易損</td><td>撞擊易損</td><td>耐用</td><td>刮花易損</td></tr>
+  </table>
+  <p>補充細節：<strong>磁帶</strong>容量最大、每容量價格低廉，但只能順序存取、速度低，常用於備份。<strong>硬碟（HDD）</strong>以讀寫頭和塗磁性物料的金屬圓片組成，可直接存取，但讀寫頭可能因撞擊損壞，應避免移動運作中的硬碟。<strong>固態硬碟（SSD）</strong>由快閃記憶體和控制器組成，無移動部分，耐用、便攜、耗電少，但每容量價格較高。此外，記憶卡（如 SD 卡）和 USB 快閃記憶體同樣以快閃記憶體製成。光碟方面：CD 通常 700 MB、DVD 通常 4.7 GB、藍光光碟（BD）通常 25 GB 至 128 GB；按可重寫性分為唯讀（CD-ROM）、只可寫一次（CD-R）、可重寫（CD-RW）等。</p>
+  <p>網絡儲存方面：<strong>RAID（冗餘磁碟組）</strong>把多個儲存設備組合，提升傳輸速率和偵錯能力，減少數據損失；<strong>NAS（網絡儲存設備）</strong>是由多個硬碟組成 RAID 的檔案伺服器，讓區域網絡（LAN）用戶同時存取；<strong>雲端儲存（Cloud Storage）</strong>由 ISP 提供，可隨時隨地存取，但可能需定期付款。</p>
+
+  <h3>C　記憶體階層</h3>
+  <p>各種記憶體在速度、容量和價格之間有取捨，由快至慢、由貴至平排成<strong>記憶體階層</strong>：</p>
+  <pre><code>寄存器  →  快取記憶體  →  主記憶體 RAM  →  SSD  →  硬碟 HDD  →  磁帶
+（最快、最小、最貴）                                    （最慢、最大、最平）</code></pre>
+  <div class="callout">
+    <span class="label">必記</span>
+    記憶體階層由快至慢：<strong>寄存器 &gt; 快取 &gt; RAM &gt; SSD &gt; HDD &gt; 磁帶</strong>。愈上層速度愈快、容量愈小、每容量價格愈高。
+  </div>
+
+  <h2>電腦種類</h2>
+  <table>
+    <tr><th>屬性</th><th>桌上電腦</th><th>手提電腦</th><th>平板電腦</th></tr>
+    <tr><td>屏幕大小</td><td>無嵌入屏幕，通常較大</td><td>中</td><td>小</td></tr>
+    <tr><td>便攜程度</td><td>低（需周邊設備）</td><td>中</td><td>高（體積小、輕）</td></tr>
+    <tr><td>運算能力</td><td>高</td><td>中</td><td>低</td></tr>
+    <tr><td>儲存容量</td><td>大</td><td>中</td><td>小</td></tr>
+    <tr><td>嵌入設備</td><td>無</td><td>顯示器、鍵盤、觸控板、揚聲器、麥克風、網絡攝影機</td><td>顯示器、觸控式屏幕、揚聲器、麥克風、相機</td></tr>
+  </table>
+  <p>硬件的最新發展趨勢：CPU 運算能力更高、核心更多、能源效益更高；儲存設備容量更大、速度更高、體積更小、壽命更長；顯示器解像度和像素密度更高、可折疊；麥克風／揚聲器／耳機聲音質素更高、取樣頻率與位元深度更高。</p>
+  <div class="callout">
+    <span class="label">常見錯誤</span>
+    RAM 必定在主機中，但硬碟<strong>不一定</strong>（可用 SSD 代替）；磁碟重組軟件不適合 SSD（反而會損耗 SSD）。
+  </div>
+
+  <h2>關鍵詞</h2>
+  <p class="keywords">
+    <a href="../reference/glossary-B.html#system-unit">主機</a>
+    <a href="../reference/glossary-B.html#motherboard">主機板</a>
+    <a href="../reference/glossary-B.html#cpu">CPU</a>
+    <a href="../reference/glossary-B.html#gpu">GPU</a>
+    <a href="../reference/glossary-B.html#alu">ALU</a>
+    <a href="../reference/glossary-B.html#cu">CU</a>
+    <a href="../reference/glossary-B.html#register">寄存器</a>
+    <a href="../reference/glossary-B.html#cache">快取記憶體</a>
+    <a href="../reference/glossary-B.html#machine-cycle">機器周期</a>
+    <a href="../reference/glossary-B.html#bus">匯流排</a>
+    <a href="../reference/glossary-B.html#clock-rate">時鐘頻率</a>
+    <a href="../reference/glossary-B.html#word-length">字長</a>
+    <a href="../reference/glossary-B.html#ram">RAM</a>
+    <a href="../reference/glossary-B.html#rom">ROM</a>
+    <a href="../reference/glossary-B.html#bios">BIOS</a>
+    <a href="../reference/glossary-B.html#secondary-storage">輔助儲存器</a>
+    <a href="../reference/glossary-B.html#ssd">SSD</a>
+    <a href="../reference/glossary-B.html#memory-hierarchy">記憶體階層</a>
+  </p>
+
+  <section class="quiz">
+    <h2>🧠 即時測驗</h2>
+
+    <div class="q">
+      <div class="stem">三種系統匯流排中，哪一種是雙向傳輸？</div>
+      <button class="opt" data-correct="false">控制匯流排（Control Bus）</button>
+      <button class="opt" data-correct="false">位址匯流排（Address Bus）</button>
+      <button class="opt" data-correct="true">數據匯流排（Data Bus）</button>
+      <button class="opt" data-correct="false">三者都是雙向傳輸</button>
+      <div class="explain">數據匯流排雙向（可傳入傳出數據／指令）；控制匯流排和位址匯流排都是單向（處理器到各部件）。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">機器周期四個階段的正確次序是甚麼？</div>
+      <button class="opt" data-correct="false">譯碼 → 提取 → 執行 → 儲存</button>
+      <button class="opt" data-correct="true">提取 → 譯碼 → 執行 → 儲存</button>
+      <button class="opt" data-correct="false">提取 → 執行 → 譯碼 → 儲存</button>
+      <button class="opt" data-correct="false">執行 → 提取 → 儲存 → 譯碼</button>
+      <div class="explain">機器周期次序為提取（Fetch）、譯碼（Decode）、執行（Execute）、儲存（Store）。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">下列關於 RAM 與 ROM 的說法，哪一項正確？</div>
+      <button class="opt" data-correct="false">RAM 非易失，ROM 易失性</button>
+      <button class="opt" data-correct="true">RAM 易失性，ROM 非易失</button>
+      <button class="opt" data-correct="false">兩者關機後都會保存數據</button>
+      <button class="opt" data-correct="false">兩者關機後都會失去數據</button>
+      <div class="explain">RAM 是易失性（關機後消失），ROM 是非易失性（關機後保存，存放 BIOS）。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">下列哪一種輔助儲存設備只能使用順序存取？</div>
+      <button class="opt" data-correct="false">固態硬碟（SSD）</button>
+      <button class="opt" data-correct="true">磁帶（Magnetic Tape）</button>
+      <button class="opt" data-correct="false">硬碟（Hard Disk）</button>
+      <button class="opt" data-correct="false">光碟（Optical Disc）</button>
+      <div class="explain">磁帶只能順序存取；硬碟、SSD、光碟都屬直接存取（直接存取設備亦可順序讀取）。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">在記憶體階層中，下列哪一項的存取速度最快？</div>
+      <button class="opt" data-correct="true">CPU 內的寄存器（Register）</button>
+      <button class="opt" data-correct="false">主記憶體（RAM 模組）</button>
+      <button class="opt" data-correct="false">固態硬碟（SSD 裝置）</button>
+      <button class="opt" data-correct="false">傳統硬碟（HDD 裝置）</button>
+      <div class="explain">階層由快至慢：寄存器 &gt; 快取 &gt; RAM &gt; SSD &gt; HDD &gt; 磁帶，寄存器最快。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">關於 CPU 規格與表現，下列哪項說法正確？</div>
+      <button class="opt" data-correct="false">64 位元效率剛好是 32 位元兩倍</button>
+      <button class="opt" data-correct="false">時鐘頻率與表現完全成正比</button>
+      <button class="opt" data-correct="true">規格與整體表現並非直接成比例</button>
+      <button class="opt" data-correct="false">核心愈多就一定愈快兩倍</button>
+      <div class="explain">時鐘頻率、核心數目、字長都與整體表現非直接成比例；若 RAM／硬碟太慢，CPU 也無法加速。</div>
+    </div>
+
+  </section>
+
+  <h2>延伸閱讀</h2>
+  <p class="muted">
+    原文細節可參考教科書：《明德資訊及通訊科技 — 電腦系統基礎（必修部分 B）》第 2 章；
+    備考重點可參考 ICT Vault 的 <em>單元 B 電腦系統基礎 · B2 電腦硬件</em> 源頁。
+  </p>
+
+  <nav class="nav">
+    <a href="./0006-b1-輸入及輸出設備.html">← 上一課：B1 輸入及輸出設備</a>
+    <a href="../index.html">課程目錄</a>
+    <a href="./0008-b3-電腦軟件.html">下一課：B3 電腦軟件 →</a>
+  </nav>
+
+  <div class="ask">💬 有不明白的地方？可以請「<strong>自學課程agent</strong>」再講深入一點，或多出一些練習。</div>
+
+</main>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

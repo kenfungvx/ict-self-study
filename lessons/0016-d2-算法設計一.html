@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>算法設計一｜ICT 自學課程</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main class="wrap">
+
+  <div class="crumb">ICT 自學課程 · 單元 D 計算思維與程式編寫 · 第 16 / 36 課</div>
+  <h1>D2　算法設計（一）</h1>
+
+  <div class="goals">
+    <div class="label">📌 學習重點</div>
+    <ul>
+      <li>認識算法、偽代碼與流程圖，並熟記四種主要流程圖符號。</li>
+      <li>掌握變量、賦值、命名規則、數據類型和交換兩個變量的技巧。</li>
+      <li>理解布爾算式、關係運算符與布爾運算符，並懂得讀真值表。</li>
+      <li>掌握三種基本控制結構：序列、選擇、迭代（循環）。</li>
+      <li>分辨前測循環與後測循環、for 循環與 while 循環的不同。</li>
+    </ul>
+  </div>
+
+  <h2>1. 算法（Algorithm）</h2>
+  <p>算法指按照特定次序解決問題的步驟。把問題分析好之後，就要用算法把解法明確寫出來。我們可以用兩種方式表達算法：<strong>偽代碼</strong>（Pseudocode，用近似自然語言的文字描述步驟）和<strong>流程圖</strong>（Flowchart，用圖形符號表示步驟）。<strong>空運行</strong>（Dry Run）則是逐步追蹤算法、理解其目的和輸出的過程。</p>
+
+  <h3>流程圖符號</h3>
+  <table>
+    <tr><th>形狀</th><th>用途</th></tr>
+    <tr><td>橢圓形</td><td>開始 / 結束（Start / End）</td></tr>
+    <tr><td>矩形（長方形）</td><td>處理 / 賦值（Process）</td></tr>
+    <tr><td>菱形</td><td>判斷 / 決策（Decision）</td></tr>
+    <tr><td>平行四邊形</td><td>輸入 / 輸出（I/O）</td></tr>
+    <tr><td>帶雙豎線的矩形</td><td>調用模組（Module Call）</td></tr>
+  </table>
+
+  <div class="callout">
+    <span class="label">必記</span>
+    四種主要流程圖符號：橢圓（開始/結束）、矩形（處理）、菱形（判斷）、平行四邊形（輸入/輸出）。
+  </div>
+
+  <h3>偽代碼語法對照表</h3>
+  <table>
+    <tr><th>功能</th><th>偽代碼</th><th>Python</th></tr>
+    <tr><td>輸入</td><td>輸入 weight, height</td><td><code>weight = input()</code></td></tr>
+    <tr><td>輸出</td><td>輸出 bmi</td><td><code>print(bmi)</code></td></tr>
+    <tr><td>賦值</td><td>bmi ← weight/(height*height)</td><td><code>bmi = weight/(height**2)</code></td></tr>
+    <tr><td>加減乘除</td><td>+ &nbsp; - &nbsp; * &nbsp; /</td><td>+ &nbsp; - &nbsp; * &nbsp; /</td></tr>
+    <tr><td>整數除法</td><td>DIV</td><td><code>//</code></td></tr>
+    <tr><td>取餘數</td><td>MOD</td><td><code>%</code></td></tr>
+  </table>
+
+  <h3>算法例子：計算 BMI</h3>
+  <p>偽代碼：</p>
+  <pre><code>輸入 weight, height
+bmi ← weight/(height*height)
+輸出 bmi</code></pre>
+  <p>對應的文字流程圖（由上而下）：</p>
+  <pre><code>( 開始 )
+   │
+[ 輸入 weight, height ]   ← 平行四邊形（I/O）
+   │
+[ bmi ← weight ÷ height² ] ← 矩形（處理）
+   │
+[ 輸出 bmi ]              ← 平行四邊形（I/O）
+   │
+( 結束 )</code></pre>
+
+  <h2>2. 變量與賦值</h2>
+  <p><strong>變量</strong>（Variable）是電腦記憶體內用於儲存數據的位置。每個變量有一個名稱，名稱要遵守命名規則。</p>
+
+  <h3>命名規則</h3>
+  <ol>
+    <li>只能以<strong>英文字母</strong>（A-Z, a-z）或<strong>下劃線</strong>（_）開首。</li>
+    <li>只能使用英文字母、數字和下劃線，<strong>不可含空格或特殊符號</strong>。</li>
+    <li>不能使用<strong>關鍵字</strong>（如 print、if、for、while）。</li>
+    <li>區分大小寫（<code>bmi</code> 和 <code>Bmi</code> 是兩個不同變量）。</li>
+    <li>常數（Constant）習慣以<strong>全大寫字母</strong>命名，例如 <code>PI</code>。</li>
+  </ol>
+
+  <h3>賦值（Assignment）</h3>
+  <p>賦值是把一個值放進變量。偽代碼用 <code>←</code>，Python 用 <code>=</code>。</p>
+  <table>
+    <tr><th>偽代碼</th><th>說明</th></tr>
+    <tr><td>price ← 8000</td><td>將 8000 放入 price</td></tr>
+    <tr><td>new ← price</td><td>將 price 的值<strong>複製</strong>到 new（price 值不變）</td></tr>
+    <tr><td>price ← price + 1</td><td>price 的值增加 1</td></tr>
+  </table>
+  <div class="callout">
+    <span class="label">常見錯誤</span>
+    <code>new ← price</code> 是<strong>複製</strong>，不是轉移！賦值後 price 原來的值仍然存在。
+  </div>
+
+  <h3>交換兩個變量的值（Swapping）</h3>
+  <p>要交換兩個變量 X 和 Y 的值，必須借助第三個暫存變量 temp：</p>
+  <pre><code>temp ← X
+X ← Y
+Y ← temp</code></pre>
+  <div class="callout">
+    <span class="label">必記</span>
+    直接寫 <code>X ← Y</code> 再 <code>Y ← X</code> 無法交換，會丟失 X 的原始值！必須使用第三個暫存變量 temp。
+  </div>
+
+  <h2>3. 數據類型（Data Type）</h2>
+  <table>
+    <tr><th>數據類型</th><th>英文</th><th>Python</th><th>例子</th></tr>
+    <tr><td>整數</td><td>Integer</td><td><code>int</code></td><td>288, -101</td></tr>
+    <tr><td>實數 / 浮點數</td><td>Real / Float</td><td><code>float</code></td><td>56.5, -30.0</td></tr>
+    <tr><td>字符</td><td>Character</td><td>str</td><td>'a', 'B'</td></tr>
+    <tr><td>布爾</td><td>Boolean</td><td><code>bool</code></td><td>True, False</td></tr>
+    <tr><td>字串</td><td>String</td><td><code>str</code></td><td>"abc", "123"</td></tr>
+  </table>
+  <p><strong>選擇原則</strong>：</p>
+  <ul>
+    <li><strong>數字類別</strong>（int / float）：用作計算的數字，如身高、年齡、分數。</li>
+    <li><strong>文字類別</strong>（str）：名稱、電郵、電話號碼等不用作運算的資料。</li>
+    <li><strong>邏輯類別</strong>（bool）：只有兩種可能性（True / False）的值。</li>
+  </ul>
+  <div class="callout">
+    <span class="label">提示</span>
+    電話號碼用 str 而不用 int，因為它有時需要 +852 或括號，而且不需進行數學運算。
+  </div>
+
+  <h2>4. 布爾算式（Boolean Expression）</h2>
+  <p>布爾算式只會判斷出「真」（True）或「假」（False）兩種結果，常用於控制程式的選擇和循環。</p>
+
+  <h3>關係運算符（Relational Operators）</h3>
+  <table>
+    <tr><th>偽代碼</th><th>Python</th><th>意義</th></tr>
+    <tr><td>=</td><td><code>==</code></td><td>等於</td></tr>
+    <tr><td>&lt;</td><td><code>&lt;</code></td><td>小於</td></tr>
+    <tr><td>&lt;=</td><td><code>&lt;=</code></td><td>小於或等於</td></tr>
+    <tr><td>&gt;</td><td><code>&gt;</code></td><td>大於</td></tr>
+    <tr><td>&gt;=</td><td><code>&gt;=</code></td><td>大於或等於</td></tr>
+    <tr><td>&lt;&gt; 或 !=</td><td><code>!=</code></td><td>不相等</td></tr>
+  </table>
+
+  <h3>布爾運算符（Boolean / Logical Operators）與真值表</h3>
+  <p><strong>AND 真值表</strong>（兩者都成立才成立）：</p>
+  <table>
+    <tr><th>X</th><th>Y</th><th>X AND Y</th></tr>
+    <tr><td>True</td><td>True</td><td><strong>True</strong></td></tr>
+    <tr><td>True</td><td>False</td><td>False</td></tr>
+    <tr><td>False</td><td>True</td><td>False</td></tr>
+    <tr><td>False</td><td>False</td><td>False</td></tr>
+  </table>
+  <p><strong>OR 真值表</strong>（至少一個成立便成立）：</p>
+  <table>
+    <tr><th>X</th><th>Y</th><th>X OR Y</th></tr>
+    <tr><td>True</td><td>True</td><td><strong>True</strong></td></tr>
+    <tr><td>True</td><td>False</td><td><strong>True</strong></td></tr>
+    <tr><td>False</td><td>True</td><td><strong>True</strong></td></tr>
+    <tr><td>False</td><td>False</td><td>False</td></tr>
+  </table>
+  <p><strong>NOT 真值表</strong>（反值）：</p>
+  <table>
+    <tr><th>X</th><th>NOT X</th></tr>
+    <tr><td>True</td><td>False</td></tr>
+    <tr><td>False</td><td>True</td></tr>
+  </table>
+  <div class="callout">
+    <span class="label">必記</span>
+    優先運算次序是 <strong>NOT &gt; AND &gt; OR</strong>。
+  </div>
+
+  <h2>5. 基本控制結構</h2>
+
+  <h3>A. 序列（Sequence）</h3>
+  <p>序列控制結構讓程式根據編寫次序<strong>順序執行</strong>每一句語句。</p>
+  <pre><code>語句 1
+語句 2
+語句 3
+...
+語句 n</code></pre>
+
+  <h3>B. 選擇（Selection）</h3>
+  <p><strong>「如果…則」（if…then）</strong>——條件成立才執行：</p>
+  <pre><code>如果 mark >= 50 則
+    grade ← "及格"
+輸出 grade</code></pre>
+  <p><strong>「如果…則…否則」（if…then…else）</strong>——對分選擇：</p>
+  <pre><code>如果 mark >= 50 則
+    grade ← "及格"
+否則
+    grade ← "不及格"
+輸出 grade</code></pre>
+  <p><strong>「如果…否則如果」（if…elseif）</strong>——多向選擇：</p>
+  <pre><code>如果 mark >= 85 則
+    grade ← "A"
+否則如果 mark >= 50 則
+    grade ← "B"
+否則
+    grade ← "F"
+輸出 grade</code></pre>
+  <div class="callout">
+    <span class="label">縮排（Indentation）</span>
+    縮排用於顯示哪些語句屬於哪個分支。在 Python 中，縮排是<strong>強制語法要求</strong>。
+  </div>
+
+  <h3>C. 迭代（Iteration）/ 循環（Loop）</h3>
+  <p>迭代控制結構又稱循環，意指<strong>重複執行</strong>某段語句（循環體），直至條件不再成立為止。</p>
+
+  <p><strong>for 循環（固定次數）</strong>——適用於已知重複次數：</p>
+  <pre><code>設 i 由 1 至 5
+    輸出 3 * i
+# 輸出：3 6 9 12 15</code></pre>
+  <p>遞增寫法為「設 i 由 {起始值} 至 {最終值}」；遞減寫法為「設 i 由 {起始值} 下至 {最終值}」。</p>
+
+  <p><strong>while 循環（未知次數）</strong>——條件成立便繼續：</p>
+  <pre><code>num ← 17
+當 num < 100
+    輸出 num
+    num ← num + 17
+# 輸出：17 34 51 68 85</code></pre>
+  <div class="callout">
+    <span class="label">無限循環</span>
+    若循環體內沒有更新循環計數器，循環條件永遠成立，便會形成<strong>無限循環</strong>（Infinite Loop）。
+  </div>
+
+  <p><strong>後測循環</strong>有兩種：</p>
+  <pre><code>執行
+    {循環體}
+當 {條件}        ← do-while：條件成立繼續
+
+重複
+    {循環體}
+直至 {條件}      ← repeat-until：條件不成立繼續</code></pre>
+  <p>do-while 與 repeat-until 可以互相轉換，只需把條件取反（NOT）。</p>
+
+  <h3>前測循環 vs 後測循環</h3>
+  <table>
+    <tr><th></th><th>前測循環</th><th>後測循環</th></tr>
+    <tr><td>類型</td><td>for 循環、while 循環</td><td>do-while、repeat-until</td></tr>
+    <tr><td>條件判斷時機</td><td>先判斷，再執行</td><td>先執行，再判斷</td></tr>
+    <tr><td>最少執行次數</td><td><strong>0 次</strong></td><td><strong>1 次</strong></td></tr>
+  </table>
+
+  <h3>for 循環 vs while 循環</h3>
+  <table>
+    <tr><th></th><th>for 循環</th><th>while 循環</th></tr>
+    <tr><td>適用場合</td><td>已知重複<strong>固定次數</strong></td><td><strong>未知</strong>重複次數</td></tr>
+    <tr><td>例子</td><td>跑十圈</td><td>跑到體能耗盡</td></tr>
+  </table>
+
+  <h2>6. 追蹤表（Trace Table）基礎</h2>
+  <p>追蹤表用來逐步記錄各變量的變化。技巧是只記錄改變了的值，刪去舊值。看以下算法：</p>
+  <pre><code>A ← 2
+B ← 5
+A ← B - A
+A ← A * B
+B ← A - B
+輸出 A</code></pre>
+  <table>
+    <tr><th>A</th><th>B</th></tr>
+    <tr><td>2</td><td></td></tr>
+    <tr><td></td><td>5</td></tr>
+    <tr><td>3</td><td></td></tr>
+    <tr><td>15</td><td></td></tr>
+    <tr><td></td><td>10</td></tr>
+  </table>
+  <p>最終輸出：<strong>15</strong>。</p>
+
+  <h2>關鍵詞</h2>
+  <p class="keywords">
+    <a href="../reference/glossary-D.html#algorithm">算法</a>
+    <a href="../reference/glossary-D.html#pseudocode">偽代碼</a>
+    <a href="../reference/glossary-D.html#flowchart">流程圖</a>
+    <a href="../reference/glossary-D.html#dry-run">空運行</a>
+    <a href="../reference/glossary-D.html#variable">變量</a>
+    <a href="../reference/glossary-D.html#assignment">賦值</a>
+    <a href="../reference/glossary-D.html#data-type">數據類型</a>
+    <a href="../reference/glossary-D.html#boolean-expression">布爾算式</a>
+    <a href="../reference/glossary-D.html#relational-operator">關係運算符</a>
+    <a href="../reference/glossary-D.html#boolean-operator">布爾運算符</a>
+    <a href="../reference/glossary-D.html#truth-table">真值表</a>
+    <a href="../reference/glossary-D.html#sequence">序列</a>
+    <a href="../reference/glossary-D.html#selection">選擇</a>
+    <a href="../reference/glossary-D.html#iteration">迭代</a>
+    <a href="../reference/glossary-D.html#indentation">縮排</a>
+    <a href="../reference/glossary-D.html#control-structure">控制結構</a>
+  </p>
+
+  <section class="quiz">
+    <h2>🧠 即時測驗</h2>
+
+    <div class="q">
+      <div class="stem">流程圖中表示「判斷 / 決策」的符號是哪一個？</div>
+      <button class="opt" data-correct="false">橢圓形的符號</button>
+      <button class="opt" data-correct="false">矩形的長方形</button>
+      <button class="opt" data-correct="true">菱形的符號</button>
+      <button class="opt" data-correct="false">平行四邊形</button>
+      <div class="explain">菱形代表判斷／決策；橢圓是開始/結束、矩形是處理、平行四邊形是輸入/輸出。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">要交換變量 X 和 Y 的值，正確做法是？</div>
+      <button class="opt" data-correct="false">直接 X ← Y 後 Y ← X</button>
+      <button class="opt" data-correct="true">借 temp 暫存其中一個值</button>
+      <button class="opt" data-correct="false">把 X 與 Y 相加再除</button>
+      <button class="opt" data-correct="false">輸出 X 然後重新輸入</button>
+      <div class="explain">必須用第三個暫存變量 temp，否則先被覆蓋的那個值會丟失。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">當 X 為 True、Y 為 False 時，X OR Y 的結果是？</div>
+      <button class="opt" data-correct="true">結果為 True</button>
+      <button class="opt" data-correct="false">結果為 False</button>
+      <button class="opt" data-correct="false">結果未能確定</button>
+      <button class="opt" data-correct="false">兩者皆有可能</button>
+      <div class="explain">OR 只要至少一個運算元為 True，結果便是 True。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">後測循環（如 repeat-until）的循環體最少會執行多少次？</div>
+      <button class="opt" data-correct="false">最少執行零次</button>
+      <button class="opt" data-correct="true">最少執行一次</button>
+      <button class="opt" data-correct="false">最少執行兩次</button>
+      <button class="opt" data-correct="false">最少執行十次</button>
+      <div class="explain">後測循環先執行循環體才判斷條件，所以最少執行一次；前測循環則最少零次。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">已知要重複固定的次數（例如跑十圈），最適合用哪種循環？</div>
+      <button class="opt" data-correct="true">使用 for 循環</button>
+      <button class="opt" data-correct="false">使用 while 循環</button>
+      <button class="opt" data-correct="false">使用無限的循環</button>
+      <button class="opt" data-correct="false">不需要用循環</button>
+      <div class="explain">for 循環適用於已知固定次數；while 循環則適用於未知次數的情況。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">布爾運算符的優先運算次序是？</div>
+      <button class="opt" data-correct="false">OR &gt; AND &gt; NOT</button>
+      <button class="opt" data-correct="true">NOT &gt; AND &gt; OR</button>
+      <button class="opt" data-correct="false">AND &gt; OR &gt; NOT</button>
+      <button class="opt" data-correct="false">OR &gt; NOT &gt; AND</button>
+      <div class="explain">優先次序是 NOT 最高、其次 AND、最後 OR。</div>
+    </div>
+
+  </section>
+
+  <h2>延伸閱讀</h2>
+  <p class="muted">
+    原文細節可閱讀教科書：《明德資訊及通訊科技 — 計算思維與程式編寫（必修部分 D1）》第 2 章；
+    備考重點可參考 ICT Vault 的 <em>D2_算法設計一</em> 源頁。
+  </p>
+
+  <nav class="nav">
+    <a href="./0015-d1-問題建構和分析.html">← 上一課：D1 問題建構和分析</a>
+    <a href="../index.html">課程目錄</a>
+    <a href="./0017-d3-算法設計二.html">下一課：D3 算法設計二 →</a>
+  </nav>
+
+  <div class="ask">💬 有不明白？可以叫「<strong>自學課程agent</strong>」幫你再講深入一點或出多些練習。</div>
+
+</main>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

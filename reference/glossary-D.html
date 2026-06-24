@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>單元 D 詞彙速查｜ICT 自學課程</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main class="wrap">
+
+  <div class="crumb">ICT 自學課程 · 單元 D 計算思維與程式編寫 · 詞彙速查</div>
+  <h1>單元 D　詞彙速查表</h1>
+  <p class="muted">本表收錄單元 D（計算思維與程式編寫，D1–D6）的關鍵詞與定義，全部使用標準書面中文。各課的「關鍵詞」會連結到此表對應的詞條。</p>
+
+  <h2>D1　問題建構和分析</h2>
+
+  <h3 id="computational-thinking">計算思維（Computational Thinking）</h3>
+  <p>運用一套有系統的方法去分析和解決問題，最終可用電腦程式實現的思維方式。由周以真於 2006 年提出，包含四大要素：拆解問題、模式識別、抽象化及算法設計。</p>
+
+  <h3 id="define-problem">界定問題（Define a Problem）</h3>
+  <p>解難程序的<strong>第一步</strong>，即清楚界定問題及其範圍（scope），弄清楚要解決甚麼，才能有效地分析及設計程式。</p>
+
+  <h3 id="5w1h">六何法（5W1H）</h3>
+  <p>透過 Who、What、When、Where、Why、How 六條問題，從各個角度幫助界定問題範圍的思考工具。</p>
+
+  <h3 id="ipo">輸入—處理—輸出周期（IPO Cycle）</h3>
+  <p>分析問題的常用框架，把問題拆成輸入（Input，所需數據）、處理（Process，採用的方法或步驟）、輸出（Output，傳回的資訊）三部分。複雜問題可多次運用，前一次的輸出可成為後一次的輸入。</p>
+
+  <h3 id="decomposition">拆解問題（Decomposition）</h3>
+  <p>把一個大問題分拆成數個細小而容易處理的子問題，使複雜問題變得易於處理，並加快測試、提高開發效率。</p>
+
+  <h3 id="top-down">由上而下（Top-Down）</h3>
+  <p>又稱「分而治之」（Divide-and-Conquer），把大問題逐層往下分拆成子問題，再分拆成模組的策略。</p>
+
+  <h3 id="stepwise-refinement">逐步求精法（Stepwise Refinement）</h3>
+  <p>又稱精益求精法，把已拆開的模組進一步分拆，讓每個模組都更易處理的方法。</p>
+
+  <h3 id="pattern-recognition">模式識別（Pattern Recognition）</h3>
+  <p>發掘不同問題中相似的規律與共同元素，從而運用相近方法解決問題。採用由下而上策略，把多個相似問題歸納成一個大問題。</p>
+
+  <h3 id="bottom-up">由下而上（Bottom-Up）</h3>
+  <p>與由上而下相反的策略，把多個相似的小問題歸納、整合成一個較大的問題來處理。</p>
+
+  <h3 id="abstraction">抽象化（Abstraction）</h3>
+  <p>過濾不必要的資訊、化繁為簡，只保留解決問題所需重點的計算思維要素。港鐵路綫圖把真實地形簡化成清晰路綫圖，正是抽象化的例子。</p>
+
+  <h3 id="module">模組（Module）</h3>
+  <p>把程式細分而成、可獨立並重複使用的部分，有助提高管理程式的效率。</p>
+
+  <h3 id="sub-problem">子問題（Sub-problem）</h3>
+  <p>由一個大問題拆解出來、較細小而容易處理的問題。</p>
+
+  <h2>D2　算法設計（一）</h2>
+
+  <h3 id="algorithm">算法（Algorithm）</h3>
+  <p>按照特定次序解決問題的步驟。可用偽代碼或流程圖表達。</p>
+
+  <h3 id="pseudocode">偽代碼（Pseudocode）</h3>
+  <p>用近似自然語言的文字描述算法步驟的方式，不拘泥於特定程式語言的語法。</p>
+
+  <h3 id="flowchart">流程圖（Flowchart）</h3>
+  <p>用圖形符號表示算法步驟的方式。四種主要符號：橢圓（開始／結束）、矩形（處理）、菱形（判斷）、平行四邊形（輸入／輸出）。</p>
+
+  <h3 id="dry-run">空運行（Dry Run）</h3>
+  <p>逐步追蹤算法、理解其目的和輸出的過程，常配合追蹤表進行。</p>
+
+  <h3 id="variable">變量（Variable）</h3>
+  <p>電腦記憶體內用於儲存數據的位置，每個變量有一個遵守命名規則的名稱。</p>
+
+  <h3 id="assignment">賦值（Assignment）</h3>
+  <p>把一個值放進變量的操作。偽代碼用 ←，Python 用 =。賦值是<strong>複製</strong>，例如 new ← price 後 price 的值仍然存在。</p>
+
+  <h3 id="data-type">數據類型（Data Type）</h3>
+  <p>數據的類別，常見有整數（int）、實數／浮點數（float）、字符（char）、布爾（bool）、字串（str）。選擇原則：用作計算的用數字類別，不作運算的資料用文字類別。</p>
+
+  <h3 id="boolean-expression">布爾算式（Boolean Expression）</h3>
+  <p>只會判斷出真（True）或假（False）兩種結果的算式，常用於控制程式的選擇和循環。</p>
+
+  <h3 id="relational-operator">關係運算符（Relational Operator）</h3>
+  <p>比較兩個值關係的運算符，包括等於、不等於、小於、大於、小於等於、大於等於，運算結果為真或假。</p>
+
+  <h3 id="boolean-operator">布爾運算符（Boolean Operator）</h3>
+  <p>又稱邏輯運算符，包括 AND、OR、NOT。優先運算次序為 <strong>NOT &gt; AND &gt; OR</strong>。</p>
+
+  <h3 id="truth-table">真值表（Truth Table）</h3>
+  <p>列出布爾運算所有輸入組合及其結果的表格。AND 須兩者皆真才為真；OR 只要至少一個為真即為真；NOT 取反值。</p>
+
+  <h3 id="sequence">序列（Sequence）</h3>
+  <p>基本控制結構之一，程式按照編寫次序順序執行每一句語句。</p>
+
+  <h3 id="selection">選擇（Selection）</h3>
+  <p>基本控制結構之一，根據條件決定執行哪個分支，包括 if…then、if…then…else 及 if…elseif 等形式。</p>
+
+  <h3 id="iteration">迭代（Iteration）</h3>
+  <p>又稱循環（Loop），重複執行某段語句（循環體），直至條件不再成立。分前測循環（for、while，最少執行 0 次）與後測循環（do-while、repeat-until，最少執行 1 次）。</p>
+
+  <h3 id="indentation">縮排（Indentation）</h3>
+  <p>用於顯示哪些語句屬於哪個分支或循環體。在 Python 中，縮排是強制的語法要求。</p>
+
+  <h3 id="control-structure">控制結構（Control Structure）</h3>
+  <p>控制程式執行流程的結構，三種基本類型為序列、選擇及迭代（循環）。</p>
+
+  <h2>D3　算法設計（二）</h2>
+
+  <h3 id="trace-table">追蹤表（Trace Table）</h3>
+  <p>逐步記錄各變量在算法執行過程中變化的表格，有助理解算法、追蹤輸入輸出，並發現錯誤。技巧是只更新有改變的變量值，並在輸出語句時記下當時數值。</p>
+
+  <h3 id="data-structure">數據結構（Data Structure）</h3>
+  <p>整理數據以便運用的方式，陣列（Array）是其中一種線性數據結構。</p>
+
+  <h3 id="array">陣列（Array）</h3>
+  <p>一種線性數據結構，把一組<strong>同類型</strong>數據有次序地儲存在一連續的變量內，每個位置以索引標示。</p>
+
+  <h3 id="index">索引（Index）</h3>
+  <p>標示陣列中各個項目位置的編號。偽代碼陣列索引由 <strong>1</strong> 開始，Python 列表索引由 <strong>0</strong> 開始。</p>
+
+  <h3 id="linear-search">線性檢索（Linear Search）</h3>
+  <p>由第一個索引開始逐一搜尋，直至到達最後索引或找到目標值。for 循環版本必檢查所有項目；while 循環版本找到後立即停止，效率較高。</p>
+
+  <h3 id="flag">旗標（Flag）</h3>
+  <p>用於記錄某狀態（如是否找到目標）的變量，通常使用布爾數據類型，初始設為 False，達成條件後改為 True。</p>
+
+  <h3 id="logic-error">邏輯錯誤（Logic Error）</h3>
+  <p>程式雖能執行但結果不正確的錯誤，IDE 不能偵測，最難發現，須以測試數據及追蹤表找出。常見成因包括運算符用錯、無限循環、嵌套條件次序錯等。</p>
+
+  <h3 id="debugging">除錯（Debugging）</h3>
+  <p>找出並糾正程式錯誤的步驟，方法包括使用測試數據、追蹤表（空運行）及 IDE 除錯模式。</p>
+
+  <h3 id="modularity">模組化（Modularity）</h3>
+  <p>把程式或算法分拆成獨立而較易處理的模組。三大優點：易於理解、便於重複使用、提升開發效率（可獨立開發及測試）。</p>
+
+  <h2>D4　Python 編程入門</h2>
+
+  <h3 id="ide">整合開發環境（IDE）</h3>
+  <p>Integrated Development Environment，附有程式碼編輯器及各種編程功能的應用程式，例如 Thonny，能以顏色顯示關鍵字並提示語法錯誤。</p>
+
+  <h3 id="python">Python</h3>
+  <p>一種高階編程語言，會自動為變量標籤數據類型，語法簡潔，並以縮排作為強制的語法要求。</p>
+
+  <h3 id="type-casting">類型轉換（Type Casting）</h3>
+  <p>把數據由一種類型轉換成另一種類型，如 int()、float()、str()。注意 int("12.1") 會出錯，須先 float() 再 int()；float → int 為向下截斷，不是四捨五入。</p>
+
+  <h3 id="input-function">input()</h3>
+  <p>Python 接收用戶輸入的函數，傳回值<strong>永遠是字串</strong>（str），須手動以 int() 或 float() 轉換才能進行數學運算。</p>
+
+  <h3 id="range">range()</h3>
+  <p>Python 產生數列的函數，常配合 for 循環使用。<strong>不包含</strong>最終值，例如 range(1, 6) 產生 1,2,3,4,5。可加第三個參數作步長（如 range(5, 0, -1)）。</p>
+
+  <h3 id="integer-division">整數除法（//）</h3>
+  <p>Python 中傳回商數的除法運算符，對應偽代碼的 DIV，例如 10 // 3 得 3。</p>
+
+  <h3 id="modulus">模數（%）</h3>
+  <p>Python 中取餘數的運算符，對應偽代碼的 MOD，例如 10 % 3 得 1。</p>
+
+  <h3 id="equality-operator">相等運算符（==）</h3>
+  <p>判斷兩者是否相等的關係運算符，傳回 True 或 False；與賦值運算符 = 截然不同。寫成 if x = 5: 會造成語法錯誤。</p>
+
+  <h2>D5　Python 綜合解難</h2>
+
+  <h3 id="list">列表（List）</h3>
+  <p>Python 中一連串有次序排列的項目，項目不必屬於同一種數據類型，索引由 <strong>0</strong> 開始。可用於實踐陣列相關算法。</p>
+
+  <h3 id="append">append()</h3>
+  <p>把新項目加到列表末端的方法，效果等同 list = list + [item]，用於動態增加列表項目。</p>
+
+  <h3 id="len">len()</h3>
+  <p>傳回列表或字串長度（項目／字符數目）的函數。長度為 N 的列表，最後一個索引是 N-1。</p>
+
+  <h3 id="string">字串（String）</h3>
+  <p>Python 中可視為字符列表的數據類型，索引由 0 開始，且<strong>不可修改</strong>，要更改須建立新字串。</p>
+
+  <h3 id="substring">子字串（Substring）</h3>
+  <p>字串中的一段連續字符。可用 for 循環逐字拼接，或用切片語法（如 word[5:7]，不含索引 7）提取。</p>
+
+  <h3 id="ascii">ASCII</h3>
+  <p>字符的編碼標準。大寫字母 A–Z 為 65–90，小寫字母 a–z 為 97–122，數字 0–9 為 48–57，可用於比較與判斷字符類別。ord() 函數可取得字符的 ASCII 值。</p>
+
+  <h3 id="index-out-of-range">索引越界（Index Out of Range）</h3>
+  <p>存取列表或字串中不存在的索引（如只有 5 項卻取 list[5]）所造成的執行時錯誤，程式會中途崩潰。</p>
+
+  <h3 id="initialisation">初始化（Initialisation）</h3>
+  <p>建立列表並賦予預設值的步驟，如 [0] * 10。必須先初始化才能存取相關項目，否則會出錯。</p>
+
+  <h2>D6　程式測試和除錯</h2>
+
+  <h3 id="test-data">測試數據（Test Data）</h3>
+  <p>特別挑選用於驗證程式準確性的數據。先代入數據運行程式，再把測試結果與預期結果比較。分為正常、錯誤、邊界三類。</p>
+
+  <h3 id="normal-data">正常數據值（Normal Data）</h3>
+  <p>程式預期處理的有效輸入，例如 0–100 分系統中的 50、70、90。</p>
+
+  <h3 id="erroneous-data">錯誤數據值（Erroneous Data）</h3>
+  <p>無效或超出範圍的輸入，例如 0–100 分系統中的 -5、150，用以測試程式能否處理不合法輸入。</p>
+
+  <h3 id="boundary-data">邊界數據值（Boundary Data）</h3>
+  <p>範圍分界點本身及其<strong>兩側</strong>的數值，例如 -1、0、1、99、100、101。包括正常與錯誤範圍的分界值，以及影響條件判斷結果的分界值。</p>
+
+  <h3 id="syntax-error">語法錯誤（Syntax Error）</h3>
+  <p>違反編程語言規則而使程式碼無法編譯及執行的錯誤，IDE <strong>能偵測</strong>。例如缺少引號、括號或冒號、誤用大小寫。</p>
+
+  <h3 id="runtime-error">執行時錯誤（Runtime Error）</h3>
+  <p>程式在執行過程中遇到問題而意外終止的錯誤，IDE 會顯示錯誤信息。常見成因有除以零（ZeroDivisionError）、索引越界（IndexError）、計算負數平方根（ValueError）等。</p>
+
+  <h3 id="best-case">最好情況（Best Case）</h3>
+  <p>算法需要最少步數的情況。例如線性檢索的最好情況是目標在第一個位置，只需 1 次比較。</p>
+
+  <h3 id="worst-case">最差情況（Worst Case）</h3>
+  <p>算法需要最多步數的情況。例如線性檢索的最差情況是目標在最後位置或不存在，需 N 次比較。</p>
+
+  <nav class="nav">
+    <span>&nbsp;</span>
+    <a href="../index.html">課程目錄</a>
+    <span>&nbsp;</span>
+  </nav>
+
+</main>
+</body>
+</html>

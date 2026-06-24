@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>運用SQL管理數據｜ICT 自學課程</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<main class="wrap">
+
+  <div class="crumb">ICT 自學課程 · 選修部分 A 數據庫 · 第 24 / 36 課</div>
+  <h1>選A1　運用 SQL 管理數據</h1>
+
+  <div class="goals">
+    <div class="label">📌 學習重點</div>
+    <ul>
+      <li>認識數據庫、DBMS 與 SQL 的概念，以及欄位、記錄、數據表的結構關係。</li>
+      <li>分辨 DDL 與 DML 兩類語句，掌握建立及刪除數據庫和數據表的指令。</li>
+      <li>為欄位選擇合適的數據類型（INT、FLOAT、CHAR、VARCHAR、BOOL、DATE 等）。</li>
+      <li>運用限制（PRIMARY KEY、FOREIGN KEY、NOT NULL、UNIQUE、DEFAULT、CHECK）保證數據有效。</li>
+      <li>編寫 INSERT、SELECT、UPDATE、DELETE 等基本 DML 語句操作數據。</li>
+    </ul>
+  </div>
+
+  <h2>一、數據庫、DBMS 與 SQL</h2>
+  <p>把資料整齊存進電腦，再隨時快速找出來，就需要<strong>數據庫</strong>。可以把數據庫想像成一個井然有序的檔案櫃：抽屜是數據表，每張卡片是一項記錄，卡片上的每個格子是一個欄位。</p>
+
+  <div class="callout">
+    <span class="label">必記定義</span>
+    <strong>數據庫（Database）</strong>：電腦系統中有結構的數據集合，方便有系統地儲存和檢索數據。<br>
+    <strong>DBMS（數據庫管理系統）</strong>：協助管理數據庫的軟件系統，例如 MySQL、Microsoft Access。<br>
+    <strong>SQL（結構化查詢語言，Structured Query Language）</strong>：用於管理 DBMS 中數據的標準語言。
+  </div>
+
+  <h3>數據庫的結構</h3>
+  <p>數據庫由大至小可分為四層：數據庫包含多張數據表，每張數據表包含多項記錄，每項記錄包含多個欄位。</p>
+  <table>
+    <tr><th>概念</th><th>說明</th><th>例子</th></tr>
+    <tr><td>欄位（Field）</td><td>單一的數據項目（一個直行）</td><td>SID、NAME、CLASS</td></tr>
+    <tr><td>記錄（Record）</td><td>集合所有欄位的一行數據</td><td>一位學生的完整資料</td></tr>
+    <tr><td>數據表（Table）</td><td>集合多項記錄</td><td>STUDENT 數據表</td></tr>
+  </table>
+  <pre><code>數據庫 Database
+   └── 數據表 Table
+          └── 記錄 Record（一行）
+                 └── 欄位 Field（一格）</code></pre>
+
+  <div class="callout">
+    <span class="label">小提示</span>
+    MySQL 通常不區分大小寫，但慣例上 SQL 關鍵字（如 SELECT、FROM）一律使用大寫，以保持格式一致、容易閱讀。
+  </div>
+
+  <h2>二、DDL 與 DML 兩類語句</h2>
+  <p>SQL 語句可大致分為兩類：<strong>DDL</strong>（數據定義語言）負責定義數據庫的「結構」，<strong>DML</strong>（數據操作語言）負責處理數據表內的「數據」。簡單記法：DDL 動的是「骨架」，DML 動的是「內容」。</p>
+  <table>
+    <tr><th>類別</th><th>用途</th><th>常見語句</th></tr>
+    <tr><td>DDL（數據定義語言）</td><td>定義或修改結構</td><td>CREATE、ALTER、DROP</td></tr>
+    <tr><td>DML（數據操作語言）</td><td>查詢或更改數據</td><td>SELECT、INSERT、UPDATE、DELETE</td></tr>
+  </table>
+
+  <h2>三、建立數據庫及數據表</h2>
+  <h3>SHOW、CREATE DATABASE 與 USE</h3>
+  <pre><code>-- 列出所有數據庫
+SHOW DATABASES;
+
+-- 列出當前數據庫的所有數據表
+SHOW TABLES;
+
+-- 顯示建立某數據表的 SQL 語句
+SHOW CREATE TABLE student;
+
+-- 建立新數據庫
+CREATE DATABASE school;
+
+-- 選擇要使用的數據庫（每次開啟 MySQL 都需要執行）
+USE school;</code></pre>
+
+  <h3>CREATE TABLE</h3>
+  <p>建立數據表時，要為每個欄位指定名稱、數據類型，並可加上限制。</p>
+  <pre><code>-- 基本語法
+CREATE TABLE table_name (
+    field1 data_type [constraints],
+    field2 data_type [constraints],
+    ...
+    [table_constraints]
+);
+
+-- 實例：建立學生數據表
+CREATE TABLE student (
+    sid   CHAR(5)      PRIMARY KEY,
+    name  VARCHAR(40)  NOT NULL,
+    sex   CHAR(1)      CHECK (sex IN ('M', 'F')),
+    class CHAR(2),
+    cno   INT          CHECK (cno BETWEEN 1 AND 30),
+    score FLOAT        DEFAULT 0,
+    dob   DATE,
+    email VARCHAR(100) UNIQUE
+);</code></pre>
+
+  <h3>DROP TABLE 與 DROP DATABASE</h3>
+  <pre><code>-- 刪除整個數據表
+DROP TABLE student;
+
+-- 刪除整個數據庫
+DROP DATABASE school;</code></pre>
+
+  <h2>四、數據類型</h2>
+  <p>選擇合適的數據類型可以節省儲存空間，並確保數據有效。下表列出常用的數據類型。</p>
+  <table>
+    <tr><th>類別</th><th>關鍵字</th><th>大小</th><th>例子</th><th>備註</th></tr>
+    <tr><td>整數</td><td>INT / INTEGER</td><td>4 字節</td><td>0, 283, -19</td><td>不含小數</td></tr>
+    <tr><td>浮點數</td><td>FLOAT</td><td>4 字節</td><td>569.1, -30.0</td><td>實數，近似值</td></tr>
+    <tr><td>雙精度</td><td>DOUBLE</td><td>8 字節</td><td>3.14159265</td><td>更精確的實數</td></tr>
+    <tr><td>定點數</td><td>DECIMAL(m,d)</td><td>可變</td><td>99.99</td><td>精確的小數</td></tr>
+    <tr><td>固定字串</td><td>CHAR(n)</td><td>n 字節</td><td>'1A', '007'</td><td>適合固定長度字串</td></tr>
+    <tr><td>可變字串</td><td>VARCHAR(n)</td><td>可變</td><td>'Peter Chan'</td><td>適合不定長度字串</td></tr>
+    <tr><td>布爾</td><td>BOOL / BOOLEAN</td><td>1 字節</td><td>0(FALSE) / 1(TRUE)</td><td>不是 YES/NO</td></tr>
+    <tr><td>日期</td><td>DATE</td><td>3 字節</td><td>'2025-12-31'</td><td></td></tr>
+    <tr><td>時間</td><td>TIME</td><td>&gt;3 字節</td><td>'11:30:00'</td><td></td></tr>
+    <tr><td>日期時間</td><td>DATETIME</td><td>&gt;5 字節</td><td>'2025-12-31 11:30:00'</td><td></td></tr>
+  </table>
+
+  <div class="callout">
+    <span class="label">必考點：CHAR 還是 VARCHAR</span>
+    長度<strong>固定</strong>的字串用 <code>CHAR(n)</code>（如班別 '1A'、'2B'）；長度<strong>不定</strong>的字串用 <code>VARCHAR(n)</code>（如姓名 'Ben'、'Benedict Timothy'）。CHAR 速度快但浪費空間，VARCHAR 節省空間。
+  </div>
+
+  <div class="callout">
+    <span class="label">必考點：前置零</span>
+    含前置零的數字（如學生 ID '000123'）應儲存為 CHAR 或 VARCHAR，<strong>不可</strong>用 INT，否則前置零會被移除。同樣，有小數的數值（如費用）應用 FLOAT，不用 INT。
+  </div>
+
+  <h2>五、限制（Constraints）</h2>
+  <div class="callout">
+    <span class="label">定義</span>
+    <strong>限制（Constraint）</strong>：在數據表中設定的規則，確保數據的有效性和完整性。
+  </div>
+  <table>
+    <tr><th>限制</th><th>用途</th><th>關鍵字</th></tr>
+    <tr><td>主關鍵碼</td><td>唯一識別每項記錄</td><td>PRIMARY KEY</td></tr>
+    <tr><td>外鍵碼</td><td>連接另一數據表的主鍵</td><td>FOREIGN KEY ... REFERENCES</td></tr>
+    <tr><td>非空</td><td>不允許留空</td><td>NOT NULL</td></tr>
+    <tr><td>唯一</td><td>值必須唯一</td><td>UNIQUE</td></tr>
+    <tr><td>預設值</td><td>未提供時採用預設值</td><td>DEFAULT value</td></tr>
+    <tr><td>檢查</td><td>自訂條件限制</td><td>CHECK (condition)</td></tr>
+  </table>
+
+  <h3>主關鍵碼與外鍵碼</h3>
+  <pre><code>-- 主關鍵碼：欄位定義時設定
+CREATE TABLE student (
+    sid CHAR(5) PRIMARY KEY,
+    name VARCHAR(40)
+);
+
+-- 主關鍵碼：在末尾設定（適合複合主鍵）
+CREATE TABLE enrol (
+    sid   CHAR(5),
+    subid CHAR(6),
+    PRIMARY KEY (sid, subid)
+);
+
+-- 外鍵碼：參照 club 數據表的 cid
+CREATE TABLE student (
+    sid  CHAR(5) PRIMARY KEY,
+    name VARCHAR(40),
+    cid  INT,
+    FOREIGN KEY (cid) REFERENCES club(cid)
+);</code></pre>
+
+  <div class="callout">
+    <span class="label">必考點</span>
+    <strong>PRIMARY KEY</strong> 用於唯一識別本表的記錄，值唯一且不能為 NULL。<strong>FOREIGN KEY</strong> 則參照另一數據表的主鍵，用於連接兩個數據表，其值可以重複、亦可為 NULL。外鍵碼定義中 <code>REFERENCES</code> 後面須指明父數據表和欄位。
+  </div>
+
+  <h2>六、ALTER TABLE：修改數據表</h2>
+  <pre><code>-- 重新命名數據表
+ALTER TABLE old_table RENAME new_table;
+
+-- 重新命名欄位
+ALTER TABLE student RENAME COLUMN old_field TO new_field;
+
+-- 加入欄位
+ALTER TABLE student ADD email VARCHAR(100);
+
+-- 修改欄位數據類型
+ALTER TABLE student MODIFY score DOUBLE;
+
+-- 刪除欄位
+ALTER TABLE student DROP COLUMN email;
+
+-- 加入限制
+ALTER TABLE student ADD PRIMARY KEY (sid);
+ALTER TABLE student ADD FOREIGN KEY (cid) REFERENCES club(cid);
+
+-- 刪除限制
+ALTER TABLE student DROP PRIMARY KEY;
+ALTER TABLE student DROP FOREIGN KEY fk_name;</code></pre>
+
+  <h2>七、DML：INSERT、SELECT、UPDATE、DELETE</h2>
+  <h3>INSERT INTO（插入記錄）</h3>
+  <pre><code>-- 插入單項記錄（指定欄位）
+INSERT INTO student (sid, name, class) VALUES ('03001', 'Ada', '3A');
+
+-- 插入多項記錄
+INSERT INTO student VALUES
+    ('03001', 'Ada', 'F', '3A', 1, 85.5, '2010-09-21'),
+    ('03002', 'Ben', 'M', '3A', 2, 72.0, '2010-03-15'),
+    ('03003', 'Clem', 'F', '3B', 1, 91.5, '2010-11-08');</code></pre>
+
+  <h3>SELECT（基本查詢）</h3>
+  <pre><code>-- 查詢所有欄位
+SELECT * FROM student;
+
+-- 查詢特定欄位
+SELECT sid, name, class FROM student;
+
+-- 去除重複值
+SELECT DISTINCT class FROM student;
+
+-- 條件篩選
+SELECT * FROM student WHERE class = '3A' AND score >= 80;
+
+-- 排序（DESC 降序、ASC 升序）
+SELECT name, score FROM student ORDER BY score DESC;
+SELECT name, score FROM student ORDER BY class ASC, score DESC;</code></pre>
+
+  <h3>UPDATE 與 DELETE</h3>
+  <pre><code>-- 更新多個欄位
+UPDATE student
+    SET class = '3B', score = 90.0
+    WHERE sid = '03001';
+
+-- 刪除符合條件的記錄
+DELETE FROM student WHERE sid = '03001';</code></pre>
+
+  <div class="callout">
+    <span class="label">必記：忘記 WHERE 的後果</span>
+    <code>UPDATE student SET score = 0;</code> 沒有 WHERE，會把<strong>所有</strong>記錄的 score 改為 0；<code>DELETE FROM student;</code> 沒有 WHERE，會刪除<strong>所有</strong>記錄。執行 UPDATE 和 DELETE 前務必確認 WHERE 條件。
+  </div>
+
+  <h2>八、SELECT 語句的執行順序</h2>
+  <p>一條完整的查詢語句，DBMS 並非由上而下執行，而是按以下次序處理：</p>
+  <pre><code>FROM      指定數據表
+   ↓
+WHERE     篩選個別記錄
+   ↓
+GROUP BY  分組
+   ↓
+HAVING    篩選分組結果
+   ↓
+SELECT    選擇要輸出的欄位
+   ↓
+ORDER BY  排序最終結果</code></pre>
+
+  <h2>關鍵詞</h2>
+  <p class="keywords">
+    <a href="../reference/glossary-選A.html#database">數據庫</a>
+    <a href="../reference/glossary-選A.html#dbms">DBMS</a>
+    <a href="../reference/glossary-選A.html#sql">SQL</a>
+    <a href="../reference/glossary-選A.html#field">欄位</a>
+    <a href="../reference/glossary-選A.html#record">記錄</a>
+    <a href="../reference/glossary-選A.html#table">數據表</a>
+    <a href="../reference/glossary-選A.html#ddl">DDL</a>
+    <a href="../reference/glossary-選A.html#dml">DML</a>
+    <a href="../reference/glossary-選A.html#create-table">CREATE TABLE</a>
+    <a href="../reference/glossary-選A.html#alter-table">ALTER TABLE</a>
+    <a href="../reference/glossary-選A.html#drop">DROP</a>
+    <a href="../reference/glossary-選A.html#data-type">數據類型</a>
+    <a href="../reference/glossary-選A.html#char-varchar">CHAR 與 VARCHAR</a>
+    <a href="../reference/glossary-選A.html#constraint">限制</a>
+    <a href="../reference/glossary-選A.html#not-null">NOT NULL</a>
+    <a href="../reference/glossary-選A.html#unique">UNIQUE</a>
+    <a href="../reference/glossary-選A.html#default">DEFAULT</a>
+    <a href="../reference/glossary-選A.html#check">CHECK</a>
+    <a href="../reference/glossary-選A.html#primary-key">主關鍵碼</a>
+    <a href="../reference/glossary-選A.html#foreign-key">外鍵碼</a>
+    <a href="../reference/glossary-選A.html#insert">INSERT INTO</a>
+    <a href="../reference/glossary-選A.html#select">SELECT</a>
+    <a href="../reference/glossary-選A.html#update">UPDATE</a>
+    <a href="../reference/glossary-選A.html#delete">DELETE</a>
+  </p>
+
+  <section class="quiz">
+    <h2>🧠 即時測驗</h2>
+
+    <div class="q">
+      <div class="stem">下列哪一項最準確描述 SQL？</div>
+      <button class="opt" data-correct="false">一種數據庫管理系統軟件</button>
+      <button class="opt" data-correct="true">管理 DBMS 中數據的語言</button>
+      <button class="opt" data-correct="false">一種文字檔案的格式</button>
+      <button class="opt" data-correct="false">一款試算表應用程式</button>
+      <div class="explain">SQL 是結構化查詢語言，用於管理 DBMS 中的數據；MySQL、Access 才是 DBMS 軟件。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">學生 ID 為 '000123'，最適合用哪種數據類型儲存？</div>
+      <button class="opt" data-correct="false">用 INT 整數儲存</button>
+      <button class="opt" data-correct="true">用 CHAR 字串儲存</button>
+      <button class="opt" data-correct="false">用 FLOAT 儲存</button>
+      <button class="opt" data-correct="false">用 BOOL 儲存</button>
+      <div class="explain">含前置零的數字若用 INT 會把前置零移除，故應以 CHAR 或 VARCHAR 字串儲存。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">哪一個限制可確保欄位的值不會重複？</div>
+      <button class="opt" data-correct="false">採用 DEFAULT 限制</button>
+      <button class="opt" data-correct="false">採用 NOT NULL 限制</button>
+      <button class="opt" data-correct="true">採用 UNIQUE 限制</button>
+      <button class="opt" data-correct="false">採用 CHECK 限制</button>
+      <div class="explain">UNIQUE 要求欄位每個值都唯一；NOT NULL 只防止留空，DEFAULT 設預設值，CHECK 設條件。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">執行 <code>DELETE FROM student;</code>（沒有 WHERE）會怎樣？</div>
+      <button class="opt" data-correct="false">只刪除第一項記錄</button>
+      <button class="opt" data-correct="true">刪除全部記錄</button>
+      <button class="opt" data-correct="false">刪除整個數據庫</button>
+      <button class="opt" data-correct="false">不會有任何改變</button>
+      <div class="explain">沒有 WHERE 的 DELETE 會刪除數據表中的所有記錄，但保留數據表本身。刪表要用 DROP TABLE。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">下列哪一組全部都是 DDL 語句？</div>
+      <button class="opt" data-correct="false">SELECT、INSERT、UPDATE</button>
+      <button class="opt" data-correct="true">CREATE、ALTER、DROP</button>
+      <button class="opt" data-correct="false">INSERT、DELETE、UPDATE</button>
+      <button class="opt" data-correct="false">SELECT、DELETE、CREATE</button>
+      <div class="explain">DDL 定義結構：CREATE、ALTER、DROP；INSERT、SELECT、UPDATE、DELETE 都屬於 DML。</div>
+    </div>
+
+    <div class="q">
+      <div class="stem">一條 SELECT 語句中，下列哪一步最先被執行？</div>
+      <button class="opt" data-correct="true">FROM 指定數據表</button>
+      <button class="opt" data-correct="false">SELECT 選欄位</button>
+      <button class="opt" data-correct="false">ORDER BY 排序</button>
+      <button class="opt" data-correct="false">WHERE 篩記錄</button>
+      <div class="explain">執行順序為 FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY，FROM 最先執行。</div>
+    </div>
+
+  </section>
+
+  <h2>延伸閱讀</h2>
+  <p class="muted">
+    原文細節可參閱教科書：《明德資訊及通訊科技 — 數據庫（選修部分 A）》第 1 章；
+    備考重點可參考 ICT Vault 的 <em>選修A1_運用SQL管理數據</em> 源頁，以及 <em>comparisons/ddl-vs-dml</em>、<em>entities/sql-select-syntax</em>。
+  </p>
+
+  <nav class="nav">
+    <a href="./0023-e3-知識產權.html">← 上一課：E3 知識產權</a>
+    <a href="../index.html">課程目錄</a>
+    <a href="./0025-xa2-SQL運算符與函數.html">下一課：選A2 SQL運算符與函數 →</a>
+  </nav>
+
+  <div class="ask">💬 有不明白？可以叫「<strong>自學課程agent</strong>」幫你再講深入一點或出多些練習。</div>
+
+</main>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>
